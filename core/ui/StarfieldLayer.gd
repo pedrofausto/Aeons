@@ -55,7 +55,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var area := Vector2(maxf(size.x, 640.0), maxf(size.y, 360.0))
+	var area := Vector2(size.x if size.x > 1.0 else 640.0, size.y if size.y > 1.0 else 360.0)
 	for s: Dictionary in _stars:
 		var pos := (s["uv"] as Vector2) * area
 		var wave := 0.5 + 0.5 * sin(_time * float(s["speed"]) + float(s["phase"]))
