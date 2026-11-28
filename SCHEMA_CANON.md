@@ -35,7 +35,9 @@
 ```text
 res://
 ├── core/
-│   ├── autoloads/   EventBus.gd · WorldState.gd · EssenceState.gd          (NÃO "core/autoload/")
+│   ├── autoloads/   EventBus.gd · WorldState.gd · EssenceState.gd · SaveSystem.gd · SaveSerializer.gd (NÃO "core/autoload/")
+│   ├── narrative/   archon_trial_bridge.gd (ArchonTrialBridge) · ArchonTrialService.gd
+│   ├── ui/          TitleScreen · StormBackdrop · StarfieldLayer · ArchonTrialScreen · RpgCursorArrow · ProtagonistSelect · OptionsPanel · SaveLoadModal
 │   ├── data/        EraConfig · UnitClassData · UnitInstance · SquadData   (NÃO "core/resources/")
 │   │                MapNodeData · ActionSkillData · ItemData · PromotionRules
 │   ├── overworld/   OverworldMap.tscn · MapNode · SquadToken · MapGraph · PatrolAI · EncounterDirector
@@ -44,6 +46,7 @@ res://
 │   ├── combat/      BattleArena.tscn · CombatResolver · TurnBattleSession · SkillMath · CombatTargeting · TacticalOrder
 │   │                BattleConsequences · UnitCardView
 │   └── interlude/   InterludeRoom.tscn · InterludeController · InterludeManager · shaders/
+├── data/            archon_questions.json · archon_questions_db.tres
 ├── eras/act_0N_<slug>/
 │   ├── EraConfig_Act0N.tres · theme_act0N.tres
 │   ├── classes/ · map/ · encounters/ · dialogues/ · items/ · art/ (inclui interlude_backdrop.tscn)
@@ -104,6 +107,7 @@ fazem *clamp* e emitem `world_state_changed`.
 | `echo_values` | Dictionary | ecos com valor, `chave → String`, **primeiro registro vale** (`record_echo`/`get_echo`) |
 | `act_records` | Dictionary | `act_id → {protagonist, final_alignment, final_popular_support, final_doctrine, flags, faction_trust, false_defeat, + EraConfig.act_record_fields}` (`record_act_completion` mescla) |
 | `false_defeats` | Array[String] | ids das derrotas falsas vividas (`act2_montsegur_pyre`); `containment_level()` = 1 + tamanho |
+| `essence_lucidity` | int | 0..100 (inicia em 50; oculta até o Ato V; ajustada por `ArchonTrialBridge.apply_choice()` e serializada por `SaveSerializer`) |
 
 Transição de ato: **`EssenceState.archive_act_and_reset_visible(act_id)`** = `record_act(act_id)` + reset do visível +
 próxima era (não existe `EraManager`). Sem próximo ato configurado, a Derrota Falsa chama só `record_act` e mostra
@@ -113,6 +117,12 @@ próxima era (não existe `EraManager`). Sem próximo ato configurado, a Derrota
 Medidores próprios de uma era (Ato III: suprimento, decifração, cargas de artilharia, alcance de rádio; Ato IV:
 energia/banda…) entram como **`WorldState.era_meters: Dictionary`** (`meter_id → int`), declarados pelo
 **`EraConfig.meters: Dictionary`** (`meter_id → {label, min, max, start}`). Nunca como `var` dedicada no WorldState.
+
+### 3.5 `SaveSystem` (`SaveSerializer`)
+Autoload que gerencia `Autosave` (slot 0) e slots manuais `1..3` + `settings`. `SaveSerializer` serializa e restaura `WorldState` e `EssenceState` (incluindo `essence_lucidity`).
+
+### 3.6 `ArchonTrialService` (`ArchonTrialBridge`)
+Autoload que carrega `res://data/archon_questions_db.tres` (com *fallback* para `res://data/archon_questions.json`) e conecta `Dialogic.signal_event` a `ArchonTrialBridge.apply_choice()` com proteção contra conexões duplicadas. Variáveis registradas no Dialogic 2 (`project.godot` sob `[dialogic]`): `alignment = 50`, `popular_support = 50`, `doctrine = 0`, `essence_lucidity = 0`.
 
 ---
 
