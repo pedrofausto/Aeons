@@ -42,13 +42,17 @@ func _ready() -> void:
 	_show_prologue()
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if _transitioning or not _is_typing:
 		return
-	var is_skip := (
-		(event is InputEventMouseButton and event.pressed)
-		or (event is InputEventKey and event.pressed and not event.echo)
-	)
+	var is_skip: bool = false
+	if event is InputEventMouseButton:
+		is_skip = (event as InputEventMouseButton).pressed
+	elif event is InputEventKey:
+		var k := event as InputEventKey
+		is_skip = k.pressed and not k.echo
+	elif event is InputEventScreenTouch:
+		is_skip = (event as InputEventScreenTouch).pressed
 	if is_skip:
 		_finish_typing_immediately()
 		get_viewport().set_input_as_handled()
@@ -96,12 +100,12 @@ func _show_question(idx: int) -> void:
 	var choices: Array = (q.get("choices", []) as Array).duplicate()
 	choices.shuffle()
 	var q_id: String = String(q.get("id", ""))
-	for ch in choices:
-		var btn := _create_choice_button(q_id, ch)
+	for ch: Variant in choices:
+		var btn := _create_choice_button(q_id, ch as Dictionary)
 		_choices_box.add_child(btn)
 
 	_type_text(String(q.get("prompt", "")), func() -> void:
-		for child in _choices_box.get_children():
+		for child: Node in _choices_box.get_children():
 			if child is Button:
 				(child as Button).disabled = false
 		var tw := create_tween()
@@ -125,7 +129,7 @@ func _create_choice_button(q_id: String, ch: Dictionary) -> Button:
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.disabled = true
 	btn.flat = true
-	for state_name in ["normal", "hover", "pressed", "focus", "disabled"]:
+	for state_name: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		btn.add_theme_stylebox_override(state_name, _choice_style)
 	btn.add_theme_font_override("font", ITALIC_FONT)
 	btn.add_theme_font_size_override("font_size", 9)
@@ -170,14 +174,14 @@ func _finish_typing_immediately() -> void:
 		_continue_btn.modulate.a = 1.0
 		_continue_btn.visible = true
 	else:
-		for child in _choices_box.get_children():
+		for child: Node in _choices_box.get_children():
 			if child is Button:
 				(child as Button).disabled = false
 		_choices_box.modulate.a = 1.0
 
 
 func _clear_choices() -> void:
-	for child in _choices_box.get_children():
+	for child: Node in _choices_box.get_children():
 		child.queue_free()
 
 
