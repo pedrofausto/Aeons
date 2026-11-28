@@ -103,21 +103,16 @@ func _show_prologue() -> void:
 	)
 
 func _on_continue_intro() -> void:
-	if _transitioning:
-		return
-	_in_prologue = false
-	_continue_btn.visible = false
+	if _transitioning: return
+	_in_prologue = false; _continue_btn.visible = false
 	_show_question(0)
 
 func _show_question(idx: int) -> void:
 	_current_idx = idx
 	if _current_idx >= _questions.size():
-		_go_to_scene(PROTAGONIST_SCENE_PATH)
-		return
+		_go_to_scene(PROTAGONIST_SCENE_PATH); return
 	var q: Dictionary = _questions[_current_idx]
-	_clear_choices()
-	_choices_box.visible = true
-	_choices_box.modulate.a = 0.0
+	_clear_choices(); _choices_box.visible = true; _choices_box.modulate.a = 0.0
 	var choices: Array = (q.get("choices", []) as Array).duplicate()
 	choices.shuffle()
 	var q_id: String = String(q.get("id", ""))
@@ -133,10 +128,8 @@ func _reveal_choices() -> void:
 
 func _make_empty_button_style() -> StyleBoxEmpty:
 	var style := StyleBoxEmpty.new()
-	style.content_margin_left = 6.0
-	style.content_margin_top = 4.0
-	style.content_margin_right = 6.0
-	style.content_margin_bottom = 4.0
+	style.content_margin_left = 6.0; style.content_margin_right = 6.0
+	style.content_margin_top = 4.0; style.content_margin_bottom = 4.0
 	return style
 
 func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer:
@@ -224,17 +217,13 @@ func _update_word_fade(progress: float) -> void:
 	_prompt_label.text = "[center]%s[/center]" % " ".join(parts)
 
 func _finish_typing_immediately() -> void:
-	if _type_tween != null and _type_tween.is_valid():
-		_type_tween.kill()
+	if _type_tween != null and _type_tween.is_valid(): _type_tween.kill()
 	_prompt_label.text = "[center]%s[/center]" % _current_text
 	_is_typing = false
 	if _in_prologue:
-		_continue_btn.modulate.a = 1.0
-		_continue_btn.visible = true
-		_continue_btn.grab_focus()
+		_continue_btn.modulate.a = 1.0; _continue_btn.visible = true; _continue_btn.grab_focus()
 	else:
-		_reveal_choices()
-		_choices_box.modulate.a = 1.0
+		_reveal_choices(); _choices_box.modulate.a = 1.0
 
 func _clear_choices() -> void:
 	_selected_idx = -1
@@ -243,16 +232,13 @@ func _clear_choices() -> void:
 		child.queue_free()
 
 func _on_choice_selected(question_id: String, choice_key: String) -> void:
-	if _transitioning or _is_typing:
-		return
-	if _bank != null:
-		_bank.call("apply_choice", question_id, choice_key, WorldState, EssenceState)
+	if _transitioning or _is_typing: return
+	if _bank != null: _bank.call("apply_choice", question_id, choice_key, WorldState, EssenceState)
 	_show_question(_current_idx + 1)
 
 func _go_to_scene(path: String) -> void:
 	_transitioning = true
-	var tw := _fade_curtain(1.0, 0.45)
-	tw.finished.connect(func() -> void: get_tree().change_scene_to_file(path))
+	_fade_curtain(1.0, 0.45).finished.connect(func() -> void: get_tree().change_scene_to_file(path))
 
 func _fade_curtain(target_alpha: float, duration: float) -> Tween:
 	var tw := create_tween()
