@@ -14,6 +14,11 @@ const PROLOGUE_TEXT := (
 	+ "sobre o espírito. Antes que o caminho se abra, responde em silêncio: "
 	+ "qual será tua resolução diante das provações que a teia da vida te impõe?"
 )
+const CHOICE_COLORS: Dictionary = {
+	"font_color": Color(0.98, 0.98, 0.98, 1.0), "font_hover_color": Color(1.0, 0.97, 0.8, 1.0),
+	"font_focus_color": Color(1.0, 0.97, 0.8, 1.0), "font_pressed_color": Color(0.98, 0.85, 0.55, 1.0),
+	"font_disabled_color": Color(0.86, 0.84, 0.78, 0.6), "font_outline_color": Color(0.82, 0.66, 0.2, 0.9),
+}
 
 @onready var _prompt_label: RichTextLabel = $Panel/Margin/VBox/PromptLabel
 @onready var _continue_btn: Button = $Panel/Margin/VBox/ContinueIntroButton
@@ -38,7 +43,8 @@ func _ready() -> void:
 	randomize()
 	_choice_style = _make_empty_button_style()
 	_continue_btn.pressed.connect(_on_continue_intro)
-	_back_btn.pressed.connect(_on_back_pressed)
+	_back_btn.pressed.connect(func() -> void:
+		if not _transitioning: _go_to_scene(TITLE_SCENE_PATH))
 	_fade_curtain(0.0, 0.55)
 	_bank = _load_bank()
 	if _bank != null:
@@ -54,26 +60,22 @@ func _input(event: InputEvent) -> void:
 	if _transitioning:
 		return
 	if _is_typing:
-		var is_skip: bool = false
-		if event is InputEventMouseButton:
-			is_skip = (event as InputEventMouseButton).pressed
-		elif event is InputEventKey:
-			var k := event as InputEventKey
-			is_skip = k.pressed and not k.echo
-		elif event is InputEventScreenTouch:
-			is_skip = (event as InputEventScreenTouch).pressed
+		var is_skip: bool = (
+			(event is InputEventMouseButton and (event as InputEventMouseButton).pressed)
+			or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed)
+			or (event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo)
+		)
 		if is_skip:
 			_finish_typing_immediately()
 			get_viewport().set_input_as_handled()
 		return
 	if _in_prologue or _choice_rows.is_empty():
 		return
-	var is_w: bool = event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_W
-	var is_s: bool = event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_S
-	if event.is_action_pressed("ui_up") or is_w:
+	var k_press: bool = event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo
+	if event.is_action_pressed("ui_up") or (k_press and (event as InputEventKey).keycode == KEY_W):
 		_set_selected_choice(posmod(_selected_idx - 1, _choice_rows.size()))
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_down") or is_s:
+	elif event.is_action_pressed("ui_down") or (k_press and (event as InputEventKey).keycode == KEY_S):
 		_set_selected_choice(posmod(_selected_idx + 1, _choice_rows.size()))
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept") and _selected_idx >= 0 and _selected_idx < _choice_rows.size():
@@ -97,8 +99,7 @@ func _show_prologue() -> void:
 		_continue_btn.modulate.a = 0.0
 		_continue_btn.visible = true
 		_continue_btn.grab_focus()
-		var tw := create_tween()
-		tw.tween_property(_continue_btn, "modulate:a", 1.0, 0.25)
+		create_tween().tween_property(_continue_btn, "modulate:a", 1.0, 0.25)
 	)
 
 func _on_continue_intro() -> void:
@@ -128,8 +129,7 @@ func _reveal_choices() -> void:
 	for row: Dictionary in _choice_rows:
 		(row["btn"] as Button).disabled = false
 	_set_selected_choice(0)
-	var tw := create_tween()
-	tw.tween_property(_choices_box, "modulate:a", 1.0, 0.22)
+	create_tween().tween_property(_choices_box, "modulate:a", 1.0, 0.22)
 
 func _make_empty_button_style() -> StyleBoxEmpty:
 	var style := StyleBoxEmpty.new()
@@ -169,16 +169,8 @@ func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer
 		btn.add_theme_stylebox_override(state_name, _choice_style)
 	btn.add_theme_font_override("font", ITALIC_FONT)
 	btn.add_theme_font_size_override("font_size", 11)
-	var colors: Dictionary = {
-		"font_color": Color(0.98, 0.98, 0.98, 1.0),
-		"font_hover_color": Color(1.0, 0.97, 0.8, 1.0),
-		"font_focus_color": Color(1.0, 0.97, 0.8, 1.0),
-		"font_pressed_color": Color(0.98, 0.85, 0.55, 1.0),
-		"font_disabled_color": Color(0.86, 0.84, 0.78, 0.6),
-		"font_outline_color": Color(0.82, 0.66, 0.2, 0.9),
-	}
-	for cname: Variant in colors.keys():
-		btn.add_theme_color_override(String(cname), colors[cname] as Color)
+	for cname: Variant in CHOICE_COLORS.keys():
+		btn.add_theme_color_override(String(cname), CHOICE_COLORS[cname] as Color)
 	btn.add_theme_constant_override("outline_size", 2)
 	var key: String = String(ch.get("key", ""))
 	btn.mouse_entered.connect(_set_selected_choice.bind(idx))
@@ -256,11 +248,6 @@ func _on_choice_selected(question_id: String, choice_key: String) -> void:
 	if _bank != null:
 		_bank.call("apply_choice", question_id, choice_key, WorldState, EssenceState)
 	_show_question(_current_idx + 1)
-
-func _on_back_pressed() -> void:
-	if _transitioning:
-		return
-	_go_to_scene(TITLE_SCENE_PATH)
 
 func _go_to_scene(path: String) -> void:
 	_transitioning = true
