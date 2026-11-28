@@ -35,6 +35,7 @@ var _attract_tween: Tween
 
 
 func _ready() -> void:
+	get_window().title = "Aeons"
 	_storm.flash_changed.connect(_on_storm_flash)
 	_continue_btn.pressed.connect(_on_continue_pressed)
 	%NewGameButton.pressed.connect(func() -> void: _transition_to("res://core/ui/ArchonTrialScreen.tscn"))
@@ -114,7 +115,9 @@ func _enter_attract_mode() -> void:
 	_attract_tween.tween_callback(_enter_idle_press_start)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if _state == State.MENU_ACTIVE or _state == State.TRANSITION_OUT:
+		return
 	var is_press: bool = false
 	if event is InputEventKey:
 		var k := event as InputEventKey

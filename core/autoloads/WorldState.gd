@@ -48,8 +48,7 @@ func load_era(config_path: String) -> EraConfig:
 	era_config = config
 	current_act = config.act_number
 	get_tree().root.theme = config.ui_theme
-	if not config.window_title.is_empty():
-		get_window().title = config.window_title
+	get_window().title = "Aeons"
 	EventBus.era_loaded.emit(config)
 	_notify()
 	return config
