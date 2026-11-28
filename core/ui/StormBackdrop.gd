@@ -107,7 +107,6 @@ func _build_layers() -> void:
 	_dim_rect.color = Color(0.02, 0.02, 0.04, 0.0)
 	add_child(_dim_rect)
 
-
 func _load_custom_silhouettes() -> Array[Texture2D]:
 	var found: Array[Texture2D] = []
 	for path: String in SILHOUETTE_PATHS:
@@ -145,11 +144,12 @@ func _init_rain() -> void:
 	for i: int in 45:
 		_rain_drops.append(Vector3(randf_range(0.0, 640.0), randf_range(0.0, 360.0), randf_range(160.0, 250.0)))
 
-
 func _process(delta: float) -> void:
 	_elapsed_sec += delta
 	_cloud_offset += delta * 10.0
-	_clouds.size = Vector2(maxf(size.x, 640.0) + 320.0, maxf(size.y, 360.0))
+	var vp: Vector2 = get_viewport_rect().size
+	_clouds.size = Vector2(maxf(size.x, vp.x) + 320.0, maxf(size.y, vp.y))
+	_starfield.size = Vector2(maxf(size.x, vp.x), maxf(size.y, vp.y))
 	_clouds.position.x = -fmod(_cloud_offset, 320.0)
 	_next_flash_timer -= delta
 	if _next_flash_timer <= 0.0:

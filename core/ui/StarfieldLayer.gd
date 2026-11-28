@@ -12,7 +12,8 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	clip_contents = false
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_generate_stars()
 
 
@@ -38,7 +39,7 @@ func _generate_stars() -> void:
 			"size": 1.0,
 		})
 	var x_zones: Array[float] = [0.11, 0.24, 0.37, 0.50, 0.63, 0.76, 0.89]
-	var y_zones: Array[float] = [0.18, 0.32, 0.28, 0.39, 0.29, 0.30, 0.20]
+	var y_zones: Array[float] = [0.18, 0.32, 0.34, 0.39, 0.35, 0.30, 0.20]
 	for i: int in BRIGHT_STAR_COUNT:
 		_stars.append({
 			"uv": Vector2(x_zones[i] + rng.randf_range(-0.025, 0.025), y_zones[i] + rng.randf_range(-0.04, 0.04)),
@@ -55,7 +56,8 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var area := Vector2(size.x if size.x > 1.0 else 640.0, size.y if size.y > 1.0 else 360.0)
+	var vp: Vector2 = get_viewport_rect().size
+	var area := Vector2(maxf(size.x, vp.x), maxf(size.y, vp.y))
 	for s: Dictionary in _stars:
 		var pos := (s["uv"] as Vector2) * area
 		var wave := 0.5 + 0.5 * sin(_time * float(s["speed"]) + float(s["phase"]))

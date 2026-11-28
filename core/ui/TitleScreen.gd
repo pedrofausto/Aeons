@@ -6,7 +6,6 @@ extends Control
 enum State { BOOT_SILENCE, INTRO_REVEAL, IDLE_PRESS_START, ATTRACT_MODE, MENU_ACTIVE, TRANSITION_OUT }
 
 const IDLE_TO_ATTRACT_SEC := 30.0
-const TITLE_BASE_Y := 34.0
 const EPIGRAPHIES: Array[String] = [
 	"\"O Céu não responde a decretos; observa quem mantém a mão firme na tempestade.\"",
 	"\"Muralhas caem pela lâmina ou pela fome; mas um reino só cai quando perde a própria alma.\"",
@@ -62,7 +61,6 @@ func _start_boot_sequence() -> void:
 	_state = State.INTRO_REVEAL
 	_curtain.modulate.a = 1.0
 	_title.modulate.a = 0.0
-	_title.offset_top = TITLE_BASE_Y
 	_press_label.modulate.a = 0.0
 	_menu_box.visible = false
 	_kill_tween(_phase_tween)
@@ -77,7 +75,6 @@ func _enter_idle_press_start() -> void:
 	_idle_timer = 0.0
 	_curtain.modulate.a = 0.0
 	_title.modulate.a = 1.0
-	_title.offset_top = TITLE_BASE_Y
 	_attract_overlay.modulate.a = 0.0
 	_storm.set_intro_dim(1.0, 0.6)
 	_start_idle_loops()
