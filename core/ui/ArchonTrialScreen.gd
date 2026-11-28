@@ -7,14 +7,15 @@ const DB_TRES_PATH := "res://data/archon_questions_db.tres"
 const DB_JSON_PATH := "res://data/archon_questions.json"
 const TITLE_SCENE_PATH := "res://core/ui/TitleScreen.tscn"
 const PROTAGONIST_SCENE_PATH := "res://core/ui/ProtagonistSelect.tscn"
-const CHARS_PER_SEC := 45.0
+const WORDS_PER_SEC := 5.5
+const WORD_FADE_SPAN := 1.6
 const PROLOGUE_TEXT := (
 	"A jornada do andarilho é tecida de sombras, percalços e escolhas que pesam "
 	+ "sobre o espírito. Antes que o caminho se abra, responde em silêncio: "
 	+ "qual será tua resolução diante das provações que a teia da vida te impõe?"
 )
 
-@onready var _prompt_label: Label = $Panel/Margin/VBox/PromptLabel
+@onready var _prompt_label: RichTextLabel = $Panel/Margin/VBox/PromptLabel
 @onready var _continue_btn: Button = $Panel/Margin/VBox/ContinueIntroButton
 @onready var _choices_box: VBoxContainer = $Panel/Margin/VBox/ChoicesBox
 @onready var _back_btn: Button = $Panel/Margin/VBox/BackButton
@@ -22,12 +23,16 @@ const PROLOGUE_TEXT := (
 
 var _bank: Resource
 var _questions: Array = []
+var _choice_rows: Array[Dictionary] = []
 var _current_idx: int = -1
+var _selected_idx: int = -1
 var _in_prologue: bool = true
 var _is_typing: bool = false
 var _transitioning: bool = false
 var _type_tween: Tween
 var _choice_style: StyleBoxEmpty
+var _current_text: String = ""
+var _current_words: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
@@ -42,19 +47,41 @@ func _ready() -> void:
 	_show_prologue()
 
 
+func _process(_delta: float) -> void:
+	if _selected_idx >= 0 and _selected_idx < _choice_rows.size():
+		var arrow: Label = _choice_rows[_selected_idx]["arrow"] as Label
+		arrow.position.x = 2.0 * sin(float(Time.get_ticks_msec()) * 0.008)
+
+
 func _input(event: InputEvent) -> void:
-	if _transitioning or not _is_typing:
+	if _transitioning:
 		return
-	var is_skip: bool = false
-	if event is InputEventMouseButton:
-		is_skip = (event as InputEventMouseButton).pressed
-	elif event is InputEventKey:
-		var k := event as InputEventKey
-		is_skip = k.pressed and not k.echo
-	elif event is InputEventScreenTouch:
-		is_skip = (event as InputEventScreenTouch).pressed
-	if is_skip:
-		_finish_typing_immediately()
+	if _is_typing:
+		var is_skip: bool = false
+		if event is InputEventMouseButton:
+			is_skip = (event as InputEventMouseButton).pressed
+		elif event is InputEventKey:
+			var k := event as InputEventKey
+			is_skip = k.pressed and not k.echo
+		elif event is InputEventScreenTouch:
+			is_skip = (event as InputEventScreenTouch).pressed
+		if is_skip:
+			_finish_typing_immediately()
+			get_viewport().set_input_as_handled()
+		return
+	if _in_prologue or _choice_rows.is_empty():
+		return
+	var is_w: bool = event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_W
+	var is_s: bool = event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_S
+	if event.is_action_pressed("ui_up") or is_w:
+		_set_selected_choice(posmod(_selected_idx - 1, _choice_rows.size()))
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_down") or is_s:
+		_set_selected_choice(posmod(_selected_idx + 1, _choice_rows.size()))
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept") and _selected_idx >= 0 and _selected_idx < _choice_rows.size():
+		var row: Dictionary = _choice_rows[_selected_idx]
+		_on_choice_selected(String(row["q_id"]), String(row["key"]))
 		get_viewport().set_input_as_handled()
 
 
@@ -74,6 +101,7 @@ func _show_prologue() -> void:
 	_type_text(PROLOGUE_TEXT, func() -> void:
 		_continue_btn.modulate.a = 0.0
 		_continue_btn.visible = true
+		_continue_btn.grab_focus()
 		var tw := create_tween()
 		tw.tween_property(_continue_btn, "modulate:a", 1.0, 0.25)
 	)
@@ -96,21 +124,21 @@ func _show_question(idx: int) -> void:
 	_clear_choices()
 	_choices_box.visible = true
 	_choices_box.modulate.a = 0.0
-
 	var choices: Array = (q.get("choices", []) as Array).duplicate()
 	choices.shuffle()
 	var q_id: String = String(q.get("id", ""))
-	for ch: Variant in choices:
-		var btn := _create_choice_button(q_id, ch as Dictionary)
-		_choices_box.add_child(btn)
+	for i: int in range(choices.size()):
+		var row := _create_choice_row(i, q_id, choices[i] as Dictionary)
+		_choices_box.add_child(row)
+	_type_text(String(q.get("prompt", "")), _reveal_choices)
 
-	_type_text(String(q.get("prompt", "")), func() -> void:
-		for child: Node in _choices_box.get_children():
-			if child is Button:
-				(child as Button).disabled = false
-		var tw := create_tween()
-		tw.tween_property(_choices_box, "modulate:a", 1.0, 0.22)
-	)
+
+func _reveal_choices() -> void:
+	for row: Dictionary in _choice_rows:
+		(row["btn"] as Button).disabled = false
+	_set_selected_choice(0)
+	var tw := create_tween()
+	tw.tween_property(_choices_box, "modulate:a", 1.0, 0.22)
 
 
 func _make_empty_button_style() -> StyleBoxEmpty:
@@ -122,9 +150,29 @@ func _make_empty_button_style() -> StyleBoxEmpty:
 	return style
 
 
-func _create_choice_button(q_id: String, ch: Dictionary) -> Button:
+func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_theme_constant_override("separation", 6)
+
+	var slot := Control.new()
+	slot.custom_minimum_size = Vector2(14, 16)
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(slot)
+
+	var arrow := Label.new()
+	arrow.text = "▶"
+	arrow.modulate.a = 0.0
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arrow.add_theme_font_size_override("font_size", 11)
+	arrow.add_theme_color_override("font_color", Color(1.0, 0.88, 0.3, 1.0))
+	arrow.add_theme_color_override("font_outline_color", Color(0.15, 0.1, 0.0, 0.95))
+	arrow.add_theme_constant_override("outline_size", 2)
+	slot.add_child(arrow)
+
 	var btn := Button.new()
 	btn.text = String(ch.get("text", ""))
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.disabled = true
@@ -132,55 +180,86 @@ func _create_choice_button(q_id: String, ch: Dictionary) -> Button:
 	for state_name: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		btn.add_theme_stylebox_override(state_name, _choice_style)
 	btn.add_theme_font_override("font", ITALIC_FONT)
-	btn.add_theme_font_size_override("font_size", 9)
-	btn.add_theme_color_override("font_color", Color(0.9, 0.87, 0.8, 1.0))
-	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.94, 0.75, 1.0))
-	btn.add_theme_color_override("font_focus_color", Color(1.0, 0.94, 0.75, 1.0))
+	btn.add_theme_font_size_override("font_size", 11)
+	btn.add_theme_color_override("font_color", Color(0.98, 0.98, 0.98, 1.0))
+	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.97, 0.8, 1.0))
+	btn.add_theme_color_override("font_focus_color", Color(1.0, 0.97, 0.8, 1.0))
 	btn.add_theme_color_override("font_pressed_color", Color(0.98, 0.85, 0.55, 1.0))
 	btn.add_theme_color_override("font_disabled_color", Color(0.86, 0.84, 0.78, 0.6))
-	btn.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	btn.add_theme_color_override("font_outline_color", Color(0.82, 0.66, 0.2, 0.9))
 	btn.add_theme_constant_override("outline_size", 2)
-	var key := String(ch.get("key", ""))
+	var key: String = String(ch.get("key", ""))
+	btn.mouse_entered.connect(_set_selected_choice.bind(idx))
+	btn.focus_entered.connect(_set_selected_choice.bind(idx))
 	btn.pressed.connect(_on_choice_selected.bind(q_id, key))
-	return btn
+	row.add_child(btn)
+	_choice_rows.append({"arrow": arrow, "btn": btn, "q_id": q_id, "key": key})
+	return row
+
+
+func _set_selected_choice(idx: int) -> void:
+	if idx < 0 or idx >= _choice_rows.size():
+		return
+	_selected_idx = idx
+	for i: int in range(_choice_rows.size()):
+		var arrow: Label = _choice_rows[i]["arrow"] as Label
+		arrow.modulate.a = 1.0 if i == idx else 0.0
+		arrow.position.x = 0.0
+	var active_btn: Button = _choice_rows[idx]["btn"] as Button
+	if not active_btn.disabled and not active_btn.has_focus():
+		active_btn.grab_focus()
 
 
 func _type_text(text_content: String, on_done: Callable) -> void:
 	if _type_tween != null and _type_tween.is_valid():
 		_type_tween.kill()
-	_prompt_label.text = text_content
-	_prompt_label.visible_characters = 0
-	var total := text_content.length()
-	if total <= 0:
+	_current_text = text_content
+	_current_words = text_content.split(" ", false)
+	if _current_words.is_empty():
 		_is_typing = false
+		_prompt_label.text = ""
 		on_done.call()
 		return
 	_is_typing = true
-	var duration := maxf(0.35, float(total) / CHARS_PER_SEC)
+	_update_word_fade(0.0)
+	var total_span: float = float(_current_words.size()) + WORD_FADE_SPAN
+	var duration: float = maxf(0.45, float(_current_words.size()) / WORDS_PER_SEC)
 	_type_tween = create_tween()
-	_type_tween.tween_property(_prompt_label, "visible_characters", total, duration)
+	_type_tween.tween_method(_update_word_fade, 0.0, total_span, duration)
 	_type_tween.finished.connect(func() -> void:
 		_is_typing = false
+		_prompt_label.text = "[center]%s[/center]" % _current_text
 		on_done.call()
 	)
+
+
+func _update_word_fade(progress: float) -> void:
+	var parts := PackedStringArray()
+	for i: int in range(_current_words.size()):
+		var t: float = clampf((progress - float(i)) / WORD_FADE_SPAN, 0.0, 1.0)
+		var alpha: float = t * t * (3.0 - 2.0 * t)
+		var alpha_byte: int = clampi(int(roundf(alpha * 255.0)), 0, 255)
+		parts.append("[color=#ffffff%02x]%s[/color]" % [alpha_byte, _current_words[i]])
+	_prompt_label.text = "[center]%s[/center]" % " ".join(parts)
 
 
 func _finish_typing_immediately() -> void:
 	if _type_tween != null and _type_tween.is_valid():
 		_type_tween.kill()
-	_prompt_label.visible_characters = -1
+	_prompt_label.text = "[center]%s[/center]" % _current_text
 	_is_typing = false
 	if _in_prologue:
 		_continue_btn.modulate.a = 1.0
 		_continue_btn.visible = true
+		_continue_btn.grab_focus()
 	else:
-		for child: Node in _choices_box.get_children():
-			if child is Button:
-				(child as Button).disabled = false
+		_reveal_choices()
 		_choices_box.modulate.a = 1.0
 
 
 func _clear_choices() -> void:
+	_selected_idx = -1
+	_choice_rows.clear()
 	for child: Node in _choices_box.get_children():
 		child.queue_free()
 
