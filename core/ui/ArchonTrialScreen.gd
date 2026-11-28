@@ -2,22 +2,23 @@ extends Control
 ## Tela pré-seleção com prólogo filosófico e 7 perguntas sorteadas (1 por domínio).
 
 const BridgeScript := preload("res://core/narrative/archon_trial_bridge.gd")
+const RpgCursorArrowScript := preload("res://core/ui/RpgCursorArrow.gd")
 const ITALIC_FONT := preload("res://core/ui/fonts/LiberationSerif-Italic.ttf")
 const DB_TRES_PATH := "res://data/archon_questions_db.tres"
 const DB_JSON_PATH := "res://data/archon_questions.json"
 const TITLE_SCENE_PATH := "res://core/ui/TitleScreen.tscn"
 const PROTAGONIST_SCENE_PATH := "res://core/ui/ProtagonistSelect.tscn"
-const WORDS_PER_SEC := 5.5
-const WORD_FADE_SPAN := 1.6
+const WORDS_PER_SEC := 6.0
+const WORD_FADE_SPAN := 3.4
 const PROLOGUE_TEXT := (
 	"A jornada do andarilho é tecida de sombras, percalços e escolhas que pesam "
 	+ "sobre o espírito. Antes que o caminho se abra, responde em silêncio: "
 	+ "qual será tua resolução diante das provações que a teia da vida te impõe?"
 )
 const CHOICE_COLORS: Dictionary = {
-	"font_color": Color(0.98, 0.98, 0.98, 1.0), "font_hover_color": Color(1.0, 0.97, 0.8, 1.0),
-	"font_focus_color": Color(1.0, 0.97, 0.8, 1.0), "font_pressed_color": Color(0.98, 0.85, 0.55, 1.0),
-	"font_disabled_color": Color(0.86, 0.84, 0.78, 0.6), "font_outline_color": Color(0.82, 0.66, 0.2, 0.9),
+	"font_color": Color(1.0, 1.0, 1.0, 1.0), "font_hover_color": Color(1.0, 1.0, 0.94, 1.0),
+	"font_focus_color": Color(1.0, 1.0, 0.94, 1.0), "font_pressed_color": Color(1.0, 0.95, 0.78, 1.0),
+	"font_disabled_color": Color(0.95, 0.95, 0.95, 0.65), "font_outline_color": Color(0.95, 0.85, 0.45, 0.4),
 }
 
 @onready var _prompt_label: RichTextLabel = $Panel/Margin/VBox/PromptLabel
@@ -33,6 +34,7 @@ var _current_idx: int = -1
 var _selected_idx: int = -1
 var _in_prologue: bool = true
 var _is_typing: bool = false
+var _fading_step: bool = false
 var _transitioning: bool = false
 var _type_tween: Tween
 var _choice_style: StyleBoxEmpty
@@ -53,11 +55,11 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _selected_idx >= 0 and _selected_idx < _choice_rows.size():
-		var arrow: Label = _choice_rows[_selected_idx]["arrow"] as Label
+		var arrow: Control = _choice_rows[_selected_idx]["arrow"] as Control
 		arrow.position.x = 2.0 * sin(float(Time.get_ticks_msec()) * 0.008)
 
 func _input(event: InputEvent) -> void:
-	if _transitioning:
+	if _transitioning or _fading_step:
 		return
 	if _is_typing:
 		var is_skip: bool = (
@@ -92,20 +94,23 @@ func _load_bank() -> Resource:
 
 func _show_prologue() -> void:
 	_in_prologue = true
-	_clear_choices()
-	_choices_box.visible = false
-	_continue_btn.visible = false
+	_clear_choices(); _choices_box.visible = false; _continue_btn.visible = false
+	_prompt_label.modulate.a = 1.0
 	_type_text(PROLOGUE_TEXT, func() -> void:
-		_continue_btn.modulate.a = 0.0
-		_continue_btn.visible = true
-		_continue_btn.grab_focus()
+		_continue_btn.modulate.a = 0.0; _continue_btn.visible = true; _continue_btn.grab_focus()
 		create_tween().tween_property(_continue_btn, "modulate:a", 1.0, 0.25)
 	)
 
 func _on_continue_intro() -> void:
-	if _transitioning: return
-	_in_prologue = false; _continue_btn.visible = false
-	_show_question(0)
+	if _transitioning or _fading_step: return
+	_fading_step = true
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(_prompt_label, "modulate:a", 0.0, 0.22)
+	tw.tween_property(_continue_btn, "modulate:a", 0.0, 0.22)
+	tw.chain().tween_callback(func() -> void:
+		_fading_step = false; _in_prologue = false; _continue_btn.visible = false
+		_prompt_label.modulate.a = 1.0; _show_question(0)
+	)
 
 func _show_question(idx: int) -> void:
 	_current_idx = idx
@@ -113,6 +118,7 @@ func _show_question(idx: int) -> void:
 		_go_to_scene(PROTAGONIST_SCENE_PATH); return
 	var q: Dictionary = _questions[_current_idx]
 	_clear_choices(); _choices_box.visible = true; _choices_box.modulate.a = 0.0
+	_prompt_label.modulate.a = 1.0
 	var choices: Array = (q.get("choices", []) as Array).duplicate()
 	choices.shuffle()
 	var q_id: String = String(q.get("id", ""))
@@ -141,14 +147,8 @@ func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(slot)
 
-	var arrow := Label.new()
-	arrow.text = "▶"
+	var arrow: Control = RpgCursorArrowScript.new()
 	arrow.modulate.a = 0.0
-	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	arrow.add_theme_font_size_override("font_size", 11)
-	arrow.add_theme_color_override("font_color", Color(1.0, 0.88, 0.3, 1.0))
-	arrow.add_theme_color_override("font_outline_color", Color(0.15, 0.1, 0.0, 0.95))
-	arrow.add_theme_constant_override("outline_size", 2)
 	slot.add_child(arrow)
 
 	var btn := Button.new()
@@ -156,15 +156,14 @@ func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	btn.disabled = true
-	btn.flat = true
+	btn.disabled = true; btn.flat = true
 	for state_name: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		btn.add_theme_stylebox_override(state_name, _choice_style)
 	btn.add_theme_font_override("font", ITALIC_FONT)
 	btn.add_theme_font_size_override("font_size", 11)
 	for cname: Variant in CHOICE_COLORS.keys():
 		btn.add_theme_color_override(String(cname), CHOICE_COLORS[cname] as Color)
-	btn.add_theme_constant_override("outline_size", 2)
+	btn.add_theme_constant_override("outline_size", 1)
 	var key: String = String(ch.get("key", ""))
 	btn.mouse_entered.connect(_set_selected_choice.bind(idx))
 	btn.focus_entered.connect(_set_selected_choice.bind(idx))
@@ -174,11 +173,10 @@ func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer
 	return row
 
 func _set_selected_choice(idx: int) -> void:
-	if idx < 0 or idx >= _choice_rows.size():
-		return
+	if idx < 0 or idx >= _choice_rows.size(): return
 	_selected_idx = idx
 	for i: int in range(_choice_rows.size()):
-		var arrow: Label = _choice_rows[i]["arrow"] as Label
+		var arrow: Control = _choice_rows[i]["arrow"] as Control
 		arrow.modulate.a = 1.0 if i == idx else 0.0
 		arrow.position.x = 0.0
 	var active_btn: Button = _choice_rows[idx]["btn"] as Button
@@ -186,15 +184,11 @@ func _set_selected_choice(idx: int) -> void:
 		active_btn.grab_focus()
 
 func _type_text(text_content: String, on_done: Callable) -> void:
-	if _type_tween != null and _type_tween.is_valid():
-		_type_tween.kill()
+	if _type_tween != null and _type_tween.is_valid(): _type_tween.kill()
 	_current_text = text_content
 	_current_words = text_content.split(" ", false)
 	if _current_words.is_empty():
-		_is_typing = false
-		_prompt_label.text = ""
-		on_done.call()
-		return
+		_is_typing = false; _prompt_label.text = ""; on_done.call(); return
 	_is_typing = true
 	_update_word_fade(0.0)
 	var total_span: float = float(_current_words.size()) + WORD_FADE_SPAN
@@ -202,9 +196,7 @@ func _type_text(text_content: String, on_done: Callable) -> void:
 	_type_tween = create_tween()
 	_type_tween.tween_method(_update_word_fade, 0.0, total_span, duration)
 	_type_tween.finished.connect(func() -> void:
-		_is_typing = false
-		_prompt_label.text = "[center]%s[/center]" % _current_text
-		on_done.call()
+		_is_typing = false; _prompt_label.text = "[center]%s[/center]" % _current_text; on_done.call()
 	)
 
 func _update_word_fade(progress: float) -> void:
@@ -226,15 +218,20 @@ func _finish_typing_immediately() -> void:
 		_reveal_choices(); _choices_box.modulate.a = 1.0
 
 func _clear_choices() -> void:
-	_selected_idx = -1
-	_choice_rows.clear()
+	_selected_idx = -1; _choice_rows.clear()
 	for child: Node in _choices_box.get_children():
 		child.queue_free()
 
 func _on_choice_selected(question_id: String, choice_key: String) -> void:
-	if _transitioning or _is_typing: return
+	if _transitioning or _is_typing or _fading_step: return
+	_fading_step = true
 	if _bank != null: _bank.call("apply_choice", question_id, choice_key, WorldState, EssenceState)
-	_show_question(_current_idx + 1)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(_prompt_label, "modulate:a", 0.0, 0.22)
+	tw.tween_property(_choices_box, "modulate:a", 0.0, 0.22)
+	tw.chain().tween_callback(func() -> void:
+		_fading_step = false; _prompt_label.modulate.a = 1.0; _show_question(_current_idx + 1)
+	)
 
 func _go_to_scene(path: String) -> void:
 	_transitioning = true
