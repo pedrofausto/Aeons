@@ -34,7 +34,6 @@ var _choice_style: StyleBoxEmpty
 var _current_text: String = ""
 var _current_words: PackedStringArray = PackedStringArray()
 
-
 func _ready() -> void:
 	randomize()
 	_choice_style = _make_empty_button_style()
@@ -46,12 +45,10 @@ func _ready() -> void:
 		_questions = _bank.call("draw_seven_archon_trial")
 	_show_prologue()
 
-
 func _process(_delta: float) -> void:
 	if _selected_idx >= 0 and _selected_idx < _choice_rows.size():
 		var arrow: Label = _choice_rows[_selected_idx]["arrow"] as Label
 		arrow.position.x = 2.0 * sin(float(Time.get_ticks_msec()) * 0.008)
-
 
 func _input(event: InputEvent) -> void:
 	if _transitioning:
@@ -84,14 +81,12 @@ func _input(event: InputEvent) -> void:
 		_on_choice_selected(String(row["q_id"]), String(row["key"]))
 		get_viewport().set_input_as_handled()
 
-
 func _load_bank() -> Resource:
 	if ResourceLoader.exists(DB_TRES_PATH):
 		var loaded := ResourceLoader.load(DB_TRES_PATH)
 		if loaded != null:
 			return loaded
 	return BridgeScript.load_from_json(DB_JSON_PATH)
-
 
 func _show_prologue() -> void:
 	_in_prologue = true
@@ -106,14 +101,12 @@ func _show_prologue() -> void:
 		tw.tween_property(_continue_btn, "modulate:a", 1.0, 0.25)
 	)
 
-
 func _on_continue_intro() -> void:
 	if _transitioning:
 		return
 	_in_prologue = false
 	_continue_btn.visible = false
 	_show_question(0)
-
 
 func _show_question(idx: int) -> void:
 	_current_idx = idx
@@ -128,10 +121,8 @@ func _show_question(idx: int) -> void:
 	choices.shuffle()
 	var q_id: String = String(q.get("id", ""))
 	for i: int in range(choices.size()):
-		var row := _create_choice_row(i, q_id, choices[i] as Dictionary)
-		_choices_box.add_child(row)
+		_choices_box.add_child(_create_choice_row(i, q_id, choices[i] as Dictionary))
 	_type_text(String(q.get("prompt", "")), _reveal_choices)
-
 
 func _reveal_choices() -> void:
 	for row: Dictionary in _choice_rows:
@@ -139,7 +130,6 @@ func _reveal_choices() -> void:
 	_set_selected_choice(0)
 	var tw := create_tween()
 	tw.tween_property(_choices_box, "modulate:a", 1.0, 0.22)
-
 
 func _make_empty_button_style() -> StyleBoxEmpty:
 	var style := StyleBoxEmpty.new()
@@ -149,12 +139,10 @@ func _make_empty_button_style() -> StyleBoxEmpty:
 	style.content_margin_bottom = 4.0
 	return style
 
-
 func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.add_theme_constant_override("separation", 6)
-
 	var slot := Control.new()
 	slot.custom_minimum_size = Vector2(14, 16)
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -181,12 +169,16 @@ func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer
 		btn.add_theme_stylebox_override(state_name, _choice_style)
 	btn.add_theme_font_override("font", ITALIC_FONT)
 	btn.add_theme_font_size_override("font_size", 11)
-	btn.add_theme_color_override("font_color", Color(0.98, 0.98, 0.98, 1.0))
-	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.97, 0.8, 1.0))
-	btn.add_theme_color_override("font_focus_color", Color(1.0, 0.97, 0.8, 1.0))
-	btn.add_theme_color_override("font_pressed_color", Color(0.98, 0.85, 0.55, 1.0))
-	btn.add_theme_color_override("font_disabled_color", Color(0.86, 0.84, 0.78, 0.6))
-	btn.add_theme_color_override("font_outline_color", Color(0.82, 0.66, 0.2, 0.9))
+	var colors: Dictionary = {
+		"font_color": Color(0.98, 0.98, 0.98, 1.0),
+		"font_hover_color": Color(1.0, 0.97, 0.8, 1.0),
+		"font_focus_color": Color(1.0, 0.97, 0.8, 1.0),
+		"font_pressed_color": Color(0.98, 0.85, 0.55, 1.0),
+		"font_disabled_color": Color(0.86, 0.84, 0.78, 0.6),
+		"font_outline_color": Color(0.82, 0.66, 0.2, 0.9),
+	}
+	for cname: Variant in colors.keys():
+		btn.add_theme_color_override(String(cname), colors[cname] as Color)
 	btn.add_theme_constant_override("outline_size", 2)
 	var key: String = String(ch.get("key", ""))
 	btn.mouse_entered.connect(_set_selected_choice.bind(idx))
@@ -195,7 +187,6 @@ func _create_choice_row(idx: int, q_id: String, ch: Dictionary) -> HBoxContainer
 	row.add_child(btn)
 	_choice_rows.append({"arrow": arrow, "btn": btn, "q_id": q_id, "key": key})
 	return row
-
 
 func _set_selected_choice(idx: int) -> void:
 	if idx < 0 or idx >= _choice_rows.size():
@@ -208,7 +199,6 @@ func _set_selected_choice(idx: int) -> void:
 	var active_btn: Button = _choice_rows[idx]["btn"] as Button
 	if not active_btn.disabled and not active_btn.has_focus():
 		active_btn.grab_focus()
-
 
 func _type_text(text_content: String, on_done: Callable) -> void:
 	if _type_tween != null and _type_tween.is_valid():
@@ -232,7 +222,6 @@ func _type_text(text_content: String, on_done: Callable) -> void:
 		on_done.call()
 	)
 
-
 func _update_word_fade(progress: float) -> void:
 	var parts := PackedStringArray()
 	for i: int in range(_current_words.size()):
@@ -241,7 +230,6 @@ func _update_word_fade(progress: float) -> void:
 		var alpha_byte: int = clampi(int(roundf(alpha * 255.0)), 0, 255)
 		parts.append("[color=#ffffff%02x]%s[/color]" % [alpha_byte, _current_words[i]])
 	_prompt_label.text = "[center]%s[/center]" % " ".join(parts)
-
 
 func _finish_typing_immediately() -> void:
 	if _type_tween != null and _type_tween.is_valid():
@@ -256,13 +244,11 @@ func _finish_typing_immediately() -> void:
 		_reveal_choices()
 		_choices_box.modulate.a = 1.0
 
-
 func _clear_choices() -> void:
 	_selected_idx = -1
 	_choice_rows.clear()
 	for child: Node in _choices_box.get_children():
 		child.queue_free()
-
 
 func _on_choice_selected(question_id: String, choice_key: String) -> void:
 	if _transitioning or _is_typing:
@@ -271,20 +257,15 @@ func _on_choice_selected(question_id: String, choice_key: String) -> void:
 		_bank.call("apply_choice", question_id, choice_key, WorldState, EssenceState)
 	_show_question(_current_idx + 1)
 
-
 func _on_back_pressed() -> void:
 	if _transitioning:
 		return
 	_go_to_scene(TITLE_SCENE_PATH)
 
-
 func _go_to_scene(path: String) -> void:
 	_transitioning = true
 	var tw := _fade_curtain(1.0, 0.45)
-	tw.finished.connect(func() -> void:
-		get_tree().change_scene_to_file(path)
-	)
-
+	tw.finished.connect(func() -> void: get_tree().change_scene_to_file(path))
 
 func _fade_curtain(target_alpha: float, duration: float) -> Tween:
 	var tw := create_tween()
