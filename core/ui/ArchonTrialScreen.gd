@@ -33,12 +33,12 @@ var _choice_style: StyleBoxEmpty
 func _ready() -> void:
 	randomize()
 	_choice_style = _make_empty_button_style()
-	_bank = _load_bank()
-	if _bank != null:
-		_questions = _bank.call("draw_seven_archon_trial")
 	_continue_btn.pressed.connect(_on_continue_intro)
 	_back_btn.pressed.connect(_on_back_pressed)
 	_fade_curtain(0.0, 0.55)
+	_bank = _load_bank()
+	if _bank != null:
+		_questions = _bank.call("draw_seven_archon_trial")
 	_show_prologue()
 
 

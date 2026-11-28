@@ -42,13 +42,13 @@ static func bake_tres_from_json(
 func draw_seven_archon_trial(exclude_ids: Array[String] = []) -> Array[Dictionary]:
 	var selected: Array[Dictionary] = []
 	for aid: String in ARCHON_ORDER:
-		var pool: Array[Dictionary] = questions.filter(
+		var pool: Array = questions.filter(
 			func(item: Dictionary) -> bool: return String(item["archon_id"]) == aid and not exclude_ids.has(String(item["id"]))
 		)
 		if pool.is_empty():
 			pool = questions.filter(func(item: Dictionary) -> bool: return String(item["archon_id"]) == aid)
 		if not pool.is_empty():
-			selected.append(pool.pick_random())
+			selected.append(pool.pick_random() as Dictionary)
 	return selected
 
 
