@@ -4,29 +4,13 @@
 [ext_resource type="Script" path="res://core/ui/StarfieldLayer.gd" id="2_starfield"]
 [ext_resource type="FontFile" path="res://core/ui/fonts/LiberationSerif-Italic.ttf" id="3_italic_font"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.04, 0.04, 0.07, 0.78)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.42, 0.36, 0.25, 0.55)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-bg_color = Color(0.08, 0.08, 0.13, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.45, 0.39, 0.28, 0.65)
-content_margin_left = 8.0
-content_margin_top = 5.0
-content_margin_right = 8.0
-content_margin_bottom = 5.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
 
 [node name="ArchonTrialScreen" type="Control"]
 layout_mode = 3
@@ -65,7 +49,7 @@ anchor_right = 0.92
 anchor_bottom = 0.91
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
@@ -76,12 +60,15 @@ theme_override_constants/margin_bottom = 14
 
 [node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 14
 alignment = 1
 
 [node name="PromptLabel" type="Label" parent="Panel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.91, 0.89, 0.83, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("3_italic_font")
 theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
@@ -92,22 +79,39 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.91, 0.88, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.75, 1)
+theme_override_colors/font_pressed_color = Color(0.98, 0.85, 0.55, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.75, 1)
 theme_override_fonts/font = ExtResource("3_italic_font")
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "Prosseguir"
+flat = true
 
 [node name="ChoicesBox" type="VBoxContainer" parent="Panel/Margin/VBox"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="BackButton" type="Button" parent="Panel/Margin/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.7, 0.68, 0.63, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.75, 1)
+theme_override_colors/font_pressed_color = Color(0.98, 0.85, 0.55, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.75, 1)
 theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "Voltar"
+flat = true
 
 [node name="BlackCurtain" type="ColorRect" parent="."]
 layout_mode = 1

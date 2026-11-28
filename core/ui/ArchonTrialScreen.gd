@@ -27,10 +27,12 @@ var _in_prologue: bool = true
 var _is_typing: bool = false
 var _transitioning: bool = false
 var _type_tween: Tween
+var _choice_style: StyleBoxEmpty
 
 
 func _ready() -> void:
 	randomize()
+	_choice_style = _make_empty_button_style()
 	_bank = _load_bank()
 	if _bank != null:
 		_questions = _bank.call("draw_seven_archon_trial")
@@ -107,15 +109,33 @@ func _show_question(idx: int) -> void:
 	)
 
 
+func _make_empty_button_style() -> StyleBoxEmpty:
+	var style := StyleBoxEmpty.new()
+	style.content_margin_left = 6.0
+	style.content_margin_top = 4.0
+	style.content_margin_right = 6.0
+	style.content_margin_bottom = 4.0
+	return style
+
+
 func _create_choice_button(q_id: String, ch: Dictionary) -> Button:
 	var btn := Button.new()
 	btn.text = String(ch.get("text", ""))
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.disabled = true
+	btn.flat = true
+	for state_name in ["normal", "hover", "pressed", "focus", "disabled"]:
+		btn.add_theme_stylebox_override(state_name, _choice_style)
 	btn.add_theme_font_override("font", ITALIC_FONT)
 	btn.add_theme_font_size_override("font_size", 9)
 	btn.add_theme_color_override("font_color", Color(0.9, 0.87, 0.8, 1.0))
+	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.94, 0.75, 1.0))
+	btn.add_theme_color_override("font_focus_color", Color(1.0, 0.94, 0.75, 1.0))
+	btn.add_theme_color_override("font_pressed_color", Color(0.98, 0.85, 0.55, 1.0))
+	btn.add_theme_color_override("font_disabled_color", Color(0.86, 0.84, 0.78, 0.6))
+	btn.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	btn.add_theme_constant_override("outline_size", 2)
 	var key := String(ch.get("key", ""))
 	btn.pressed.connect(_on_choice_selected.bind(q_id, key))
 	return btn
