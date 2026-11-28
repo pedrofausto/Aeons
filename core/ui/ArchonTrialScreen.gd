@@ -50,7 +50,9 @@ func _ready() -> void:
 	_fade_curtain(0.0, 0.55)
 	_bank = _load_bank()
 	if _bank != null:
-		_questions = _bank.call("draw_seven_archon_trial")
+		var prev_ids: Array[String] = BridgeScript.load_last_drawn_ids()
+		_questions = _bank.call("draw_seven_archon_trial", prev_ids)
+		BridgeScript.save_last_drawn_ids(_questions)
 	_show_prologue()
 
 func _process(_delta: float) -> void:
