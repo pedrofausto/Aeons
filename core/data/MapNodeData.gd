@@ -27,3 +27,5 @@ enum NodeType { CITY, FORTRESS, RESOURCE, SERVER, PASS, SEA }  # SEA: rota marí
 @export var map_icon: Texture2D
 @export var location_backdrop: Texture2D
 @export var location_npc_sprite: Texture2D
+## Retrato de diálogo do guardião/NPC local. Opcional; fallback: location_npc_sprite.
+@export var location_npc_portrait: Texture2D

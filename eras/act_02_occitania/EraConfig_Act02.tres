@@ -64,8 +64,11 @@
 [ext_resource type="Resource" path="res://eras/act_02_occitania/items/obj_a2_pilgrim_cloak_brown.tres" id="9_pilgrim_cloak"]
 [ext_resource type="Resource" path="res://eras/act_02_occitania/items/obj_a2_faydit_cloak_green.tres" id="9_faydit_cloak"]
 
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/portraits/dlg_abade_arnaut.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_era")
+dialogue_portraits = {"abade_arnaut": ExtResource("dlg_portrait")}
 act_number = 2
 era_title = "Cidadela de Carcassonne"
 window_title = "Occitânia — Cidadela de Carcassonne"

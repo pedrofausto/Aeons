@@ -66,8 +66,11 @@
 [ext_resource type="Resource" path="res://eras/act_01_tianxu/items/obj_a1_lacquer_armor_iron.tres" id="9_lacquer_iron"]
 [ext_resource type="Resource" path="res://eras/act_01_tianxu/items/obj_a1_reserve_armor.tres" id="9_reserve_armor"]
 
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/portraits/dlg_gao_shen.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_era")
+dialogue_portraits = {"gao_shen": ExtResource("dlg_portrait")}
 act_number = 1
 era_title = "Vales de Nanlu"
 window_title = "Tianxu — Vales de Nanlu"

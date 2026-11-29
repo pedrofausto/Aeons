@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
 [ext_resource type="Texture2D" path="res://eras/act_05_technocracy/art/archons/00_yaldabaoth/boss_act05_demiurge_sheet_4x2.jpg" id="2_sheet"]
 
+[ext_resource type="Texture2D" path="res://eras/act_05_technocracy/art/portraits/dlg_yaldabaoth.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_boss")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 boss_id = &"act5_yaldabaoth_demiurge"
 display_name = "Yaldabaoth"
 title_epithet = "O Demiurgo — Soberano das Cinco Eras"

@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
 [ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/bosses/boss_act02_sheet_4x2.jpg" id="2_sheet"]
 
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/portraits/dlg_abade_arnaut.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_boss")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 boss_id = &"act2_abade_arnaut"
 display_name = "Abade Arnaut"
 title_epithet = "Inquisidor da Pira de Ferro"

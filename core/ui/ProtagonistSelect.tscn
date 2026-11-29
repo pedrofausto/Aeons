@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://core/ui/StormBackdrop.gd" id="2_storm"]
 [ext_resource type="Script" path="res://core/ui/avatar/AvatarPreview25D.gd" id="3_prev"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
 [node name="ProtagonistSelect" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -23,6 +25,20 @@ grow_vertical = 2
 script = ExtResource("2_storm")
 calm_mode = true
 
+[node name="Backdrop" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(0.78, 0.78, 0.82, 1)
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Panel" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
@@ -36,6 +52,7 @@ offset_right = 300.0
 offset_bottom = 172.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2

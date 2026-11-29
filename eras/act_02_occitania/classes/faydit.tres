@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/characters/portrait_a2_knight.png" id="99_portrait"]
 [ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/characters/sheet_faydit_4x4.png" id="100_sheet"]
 
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/portraits/dlg_faydit.png" id="dlg_portrait"]
+
 [sub_resource type="Resource" id="front"]
 script = ExtResource("2_skill")
 skill_id = "guerrilla_cut"
@@ -31,6 +33,7 @@ ally_buff_attack_pct = 20
 
 [resource]
 script = ExtResource("1_class")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 class_id = "faydit"
 display_name = "Faydit"
 era_id = 2

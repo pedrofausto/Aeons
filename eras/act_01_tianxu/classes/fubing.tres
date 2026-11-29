@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/characters/sprite_a1_vanguard.png" id="99_sprite"]
 [ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/characters/portrait_a1_vanguard.png" id="99_portrait"]
 
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/portraits/dlg_fubing.png" id="dlg_portrait"]
+
 [sub_resource type="Resource" id="front"]
 script = ExtResource("2_skill")
 skill_id = "dao_strike"
@@ -28,6 +30,7 @@ morale_power = 0
 
 [resource]
 script = ExtResource("1_class")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 class_id = "fubing"
 display_name = "Fubing"
 era_id = 1

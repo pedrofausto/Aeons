@@ -5,6 +5,8 @@ extends Control
 ## A pré-visualização 2.5D (AvatarPreview25D) atualiza a cada escolha.
 ## Puramente estético: nenhuma opção altera atributos.
 
+## Fundo da tela (arte do guerreiro solitário); sem o arquivo, fica a tempestade animada.
+const BACKGROUND_PATH := "res://core/ui/art/backgrounds/protagonist_creation_bg.jpg"
 const SWATCH_KEYS: Array[String] = ["hair_color", "eye_color", "outfit_color"]
 const ROWS: Array[Dictionary] = [
 	{"key": "gender", "label": "Gênero", "kind": "buttons"},
@@ -39,7 +41,25 @@ func _ready() -> void:
 	%BackButton.pressed.connect(func() -> void:
 		get_tree().change_scene_to_file("res://core/ui/TitleScreen.tscn"))
 	%StartButton.pressed.connect(_on_start_pressed)
+	if ResourceLoader.exists(BACKGROUND_PATH):
+		%Backdrop.texture = load(BACKGROUND_PATH) as Texture2D
+		%Backdrop.visible = true
+		$StormBackdrop.visible = false
+	_flatten(self)
 	_refresh()
+
+
+## Sem caixas: botões e campos planos, texto com contorno escuro para ler sobre a arte.
+func _flatten(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is Button:
+			(child as Button).flat = true
+		elif child is LineEdit:
+			(child as LineEdit).flat = true
+		if child is Label or child is Button or child is LineEdit:
+			(child as Control).add_theme_constant_override("outline_size", 4)
+			(child as Control).add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.04, 0.9))
+		_flatten(child)
 
 
 ## API pública (usada também pelos testes).
@@ -104,7 +124,9 @@ func _build_row(key: String, label_text: String, kind: String) -> void:
 				b.custom_minimum_size = Vector2(20, 16)
 				b.toggle_mode = true
 				b.tooltip_text = String((table[i] as Dictionary)["name"])
-				b.icon = _swatch_icon((table[i] as Dictionary)["color"] as Color)
+				var col := (table[i] as Dictionary)["color"] as Color
+				b.set_meta("icon_on", _swatch_icon(col, true))
+				b.set_meta("icon_off", _swatch_icon(col, false))
 				b.pressed.connect(set_choice.bind(key, i))
 				box.add_child(b)
 				sws.append(b)
@@ -116,12 +138,11 @@ func _build_row(key: String, label_text: String, kind: String) -> void:
 			_controls[key] = sws
 
 
-func _swatch_icon(col: Color) -> Texture2D:
-	var img := Image.create(12, 10, false, Image.FORMAT_RGBA8)
-	img.fill(col)
-	for x: int in 12:
-		img.set_pixel(x, 0, col.lightened(0.3))
-		img.set_pixel(x, 9, col.darkened(0.4))
+## Pastilha de cor sem moldura; a selecionada ganha um anel dourado de 1 px.
+func _swatch_icon(col: Color, selected: bool) -> Texture2D:
+	var img := Image.create(14, 12, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.92, 0.78, 0.36) if selected else Color(0, 0, 0, 0))
+	img.fill_rect(Rect2i(1, 1, 12, 10), col)
 	return ImageTexture.create_from_image(img)
 
 
@@ -137,7 +158,9 @@ func _refresh() -> void:
 				var b := btns[i] as Button
 				var on := i == idx
 				b.set_pressed_no_signal(on)
-				if not (key in SWATCH_KEYS):
+				if key in SWATCH_KEYS:
+					b.icon = b.get_meta("icon_on" if on else "icon_off") as Texture2D
+				else:
 					b.modulate = Color(1.0, 0.88, 0.45) if on else Color(0.7, 0.7, 0.76)
 	for key: String in _value_labels.keys():
 		var entry: Dictionary = AvatarOptions.table_for(key)[int(_sel[key])]

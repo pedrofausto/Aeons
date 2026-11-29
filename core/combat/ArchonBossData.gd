@@ -99,6 +99,7 @@ enum CombatDomain {
 @export_group("Visual e Áudio (Opcional)")
 @export var sprite_texture: Texture2D
 @export var normal_map_texture: Texture2D ## Gerado no Laigter para reagir a PointLight2D
+@export var dialogue_portrait_texture: Texture2D ## Retrato de diálogo 192×192 (opcional)
 @export var accent_light_color: Color = Color(0.95, 0.72, 0.32, 1.0)
 @export var phase_shift_light_color: Color = Color(1.0, 0.72, 0.28, 1.0)
 @export var boss_music_track_id: StringName = &"bgm_act1_archon"

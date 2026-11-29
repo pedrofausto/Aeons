@@ -42,6 +42,8 @@ var interlude_style: String = "camp"
 @export var dialogue_font_size: int = 9
 @export var dialogue_box_size: Vector2 = Vector2(520, 70)
 @export var dialogue_box_margin_bottom: int = 8
+## Retratos de personagens nomeados fora de uma classe fixa (speaker_id → Texture2D).
+@export var dialogue_portraits: Dictionary = {}
 
 @export_group("Regras Extras")
 @export var enable_siege_water_rule: bool = false    # Ato II (Carcassonne)

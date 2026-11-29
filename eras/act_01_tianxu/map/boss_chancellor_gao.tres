@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
 [ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/bosses/boss_act01_sheet_4x2.jpg" id="2_sheet"]
 
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/portraits/dlg_gao_shen.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_boss")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 boss_id = &"act1_chancellor_gao"
 display_name = "Chanceler Gao Shen"
 title_epithet = "Regente do Selo de Ferro"

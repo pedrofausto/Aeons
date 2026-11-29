@@ -31,6 +31,12 @@ func _ready() -> void:
 		_backdrop.texture = node_data.location_backdrop if node_data.location_backdrop != null else (era.battle_backdrop if era else null)
 		_info.text = "%s  |  Renda: +%d %s/dia" % [node_data.terrain.capitalize(), node_data.gold_per_tick, era.resource_label if era else "Ouro"]
 		_spawn_characters()
+		var stage := DialoguePortraitStage.new()  # Guardião local em destaque (quando houver retrato)
+		_ui_root.add_child(stage)
+		_ui_root.move_child(stage, 0)
+		stage.configure(era)
+		stage.show_portrait("right", node_data.location_npc_portrait)
+		stage.set_active("right")
 	_rest_btn.pressed.connect(_on_rest)
 	_close_btn.pressed.connect(func() -> void: closed.emit())
 	if OS.is_debug_build() and node_data != null:

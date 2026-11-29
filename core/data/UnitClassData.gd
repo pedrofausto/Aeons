@@ -86,3 +86,9 @@ func matches_doctrine(doctrine: int) -> bool:
 @export var sprite_texture: Texture2D
 @export var portrait_texture: Texture2D
 @export var anim_sheet_4x4: Texture2D
+## Retrato de diálogo HD (128×128, olhando à direita). Opcional; fallback: portrait_texture.
+@export var dialogue_portrait_texture: Texture2D
+
+
+func get_dialogue_portrait() -> Texture2D:
+	return dialogue_portrait_texture if dialogue_portrait_texture != null else portrait_texture

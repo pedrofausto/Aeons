@@ -140,7 +140,7 @@ Autoload que carrega `res://data/archon_questions_db.tres` (com *fallback* para 
 | Ações | `front_action: ActionSkillData` · `back_action: ActionSkillData` |
 | Promoção | `promotion_good: Resource` · `promotion_evil: Resource` · `promotes_to: Array[Resource]` · `preferred_doctrine: String = "any"` (any/pacifist/revolutionary — informativo) |
 | Requisitos **para entrar nesta classe** | `min_level` · `min_alignment` · `max_alignment` · `min_charisma` · `min_doctrine = -100` · `max_doctrine = 100` · `forbidden_flag: String` · `required_item_id: StringName` (consome 1) |
-| Visuais (opcionais) | `sprite_texture: Texture2D` · `portrait_texture: Texture2D` |
+| Visuais (opcionais) | `sprite_texture: Texture2D` · `portrait_texture: Texture2D` · `anim_sheet_4x4: Texture2D` · `dialogue_portrait_texture: Texture2D` (retrato HD 128×128; `get_dialogue_portrait()` cai em `portrait_texture`) |
 
 ### 4.2 `ActionSkillData`
 `skill_id` · `display_name` · `effect: Effect` (PHYSICAL, MAGIC, MORALE_ONLY, HEAL, BUFF) · `targeting: Targeting`
@@ -177,14 +177,14 @@ Moral" se modela com `honor_rule` (ex.: o rito de paz da Tarasca). Em runtime (n
 (`.dtl`, dispara na 1ª vez sob controle aliado) · `liberation_title` · cerco: `water_source_node` · `sortie_squad` ·
 `siege_reinforcements` · `label_side: String = "below"` (`"above"`/`"left"`/`"right"` quando o rótulo colidiria com vizinhos ou com o rótulo de uma guarnição) ·
 `visit_timeline` (`.dtl`, dispara na 1ª chegada de um esquadrão do jogador; flag `visited_<nó>`) ·
-`map_icon: Texture2D` · `location_backdrop: Texture2D` · `location_npc_sprite: Texture2D`.
+`map_icon: Texture2D` · `location_backdrop: Texture2D` · `location_npc_sprite: Texture2D` · `location_npc_portrait: Texture2D` (retrato de diálogo do guardião local; opcional).
 Interlúdios nunca se sobrepõem: pedidos durante outro interlúdio/batalha entram na fila do `EncounterDirector`.
 
 ### 4.6 `EraConfig`
 Identidade (`act_number`, `era_title`, `window_title`, `ui_theme`, `palette_shader`, `reality_layer`, `interlude_style`) ·
 vocabulário (`resource_label`, `hp_label`, `morale_label`, `alignment_label`, `support_label`, `doctrine_label`,
 `day_label`, `time_of_day_labels`, `order_labels`, `outcome_labels` e todas as mensagens de UI `*_message`/`promotion_*`) ·
-paleta (`color_*`) · interlúdio (`interlude_backdrop`, `dialogue_*`, `dissolve_interlude_shader`) · regras
+paleta (`color_*`) · interlúdio (`interlude_backdrop`, `dialogue_*`, `dialogue_portraits: Dictionary` = `speaker_id → Texture2D`, `dissolve_interlude_shader`) · regras
 (`enable_siege_water_rule`, `enable_offmap_artillery`, `enable_network_hack`) · conteúdo (`map_nodes`, `unit_classes`,
 `starting_squads`, `enemy_patrols`, `encounter_tables`, `item_catalog`, `max_roaming_squads`) · XP (`xp_per_victory`,
 `xp_per_defeat`, `xp_per_level_gap`) · `victory_text` · clímax (`protagonist_name`, `climax_timelines` — tocadas em
@@ -218,6 +218,8 @@ As timelines aplicam efeitos com `[signal arg="effect|chave=valor|chave=valor"]`
 | `essence_echo` | `chave:valor` | `EssenceState.record_echo` (primeiro valor vale) |
 | `item` | `res://…/item.tres` | `WorldState.add_item` |
 | `recruit` | `class_id:Nome` | unidade no 1º esquadrão do jogador com vaga (nível = média); sem vaga, forma esquadrão próprio no nó |
+
+**Retratos de diálogo** (fora de `effect|`, tratados por `DialoguePortraitStage`): `[signal arg="portrait|slot=left|right|id=<speaker_id ou class_id>|expr=neutral|stern|sorrow|resolve"]` — mostra o retrato no slot e o torna o falante ativo (`id` omitido = só troca o destaque). `id` resolve em `EraConfig.dialogue_portraits` e depois em `UnitClassData.class_id`. Arquivos: `eras/act_0N_<slug>/art/portraits/dlg_<id>.png` (128×128; chefes 192×192), gerados por `tools/portraits/build_portraits.py`. `ArchonBossData.dialogue_portrait_texture` guarda o retrato do chefe.
 
 Recompensa de batalha (`SquadData.outcome_rewards[tipo]`) aceita `interlude` (`.dtl` aberto ao fim da batalha), além
 de `flag`, `item`, `requires_flag`, `requires_class`.

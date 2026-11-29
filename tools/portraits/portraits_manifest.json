@@ -1,0 +1,325 @@
+{
+ "spec": "docs/references/Spec_Retratos_Dialogo_HD_Ogre_Battle.md",
+ "note": "Retratos derivados da arte 2.5D existente. 'bust' = [x0,y0,x1,y1] no quadro (opcional; sem ele o busto é detectado). Arte nova por IA: tools/portraits/inbox/<id>.png.",
+ "portraits": [
+  {
+   "id": "youxia",
+   "source": "eras/act_01_tianxu/art/characters/sheet_youxia_4x4.png",
+   "grid": [
+    4,
+    4
+   ],
+   "frame": 0,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_youxia.png",
+   "bust": [
+    80,
+    28,
+    180,
+    128
+   ]
+  },
+  {
+   "id": "ji_halberdier",
+   "source": "eras/act_01_tianxu/art/characters/sheet_ji_halberdier_4x4.png",
+   "grid": [
+    4,
+    4
+   ],
+   "frame": 0,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_ji_halberdier.png",
+   "bust": [
+    78,
+    40,
+    184,
+    146
+   ]
+  },
+  {
+   "id": "fangshi",
+   "source": "eras/act_01_tianxu/art/characters/sheet_fangshi_4x4.png",
+   "grid": [
+    4,
+    4
+   ],
+   "frame": 0,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_fangshi.png",
+   "bust": [
+    86,
+    34,
+    182,
+    130
+   ],
+   "min_share": 0.25
+  },
+  {
+   "id": "fubing",
+   "source": "eras/act_01_tianxu/art/battle_25d/sprites/fubing_sheet.png",
+   "grid": [
+    3,
+    1
+   ],
+   "frame": 0,
+   "colors": 32,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_fubing.png",
+   "bust": [
+    46,
+    24,
+    84,
+    62
+   ]
+  },
+  {
+   "id": "nubing_crossbow",
+   "source": "eras/act_01_tianxu/art/battle_25d/sprites/nubing_sheet.png",
+   "grid": [
+    3,
+    1
+   ],
+   "frame": 0,
+   "colors": 32,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_nubing_crossbow.png",
+   "bust": [
+    52,
+    26,
+    86,
+    60
+   ]
+  },
+  {
+   "id": "faydit",
+   "source": "eras/act_02_occitania/art/characters/sheet_faydit_4x4.png",
+   "grid": [
+    4,
+    4
+   ],
+   "frame": 0,
+   "flip": true,
+   "out": "eras/act_02_occitania/art/portraits/dlg_faydit.png",
+   "bust": [
+    85,
+    20,
+    185,
+    120
+   ]
+  },
+  {
+   "id": "gao_shen",
+   "source": "eras/act_01_tianxu/art/bosses/boss_act01_sheet_4x2.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 40,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_gao_shen.png",
+   "bust": [
+    49,
+    21,
+    95,
+    67
+   ]
+  },
+  {
+   "id": "abade_arnaut",
+   "source": "eras/act_02_occitania/art/bosses/boss_act02_sheet_4x2.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 40,
+   "flip": true,
+   "out": "eras/act_02_occitania/art/portraits/dlg_abade_arnaut.png",
+   "bust": [
+    48,
+    10,
+    90,
+    52
+   ]
+  },
+  {
+   "id": "von_krell",
+   "source": "eras/act_03_ash_and_steel/art/bosses/boss_act03_sheet_4x2.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 40,
+   "out": "eras/act_03_ash_and_steel/art/portraits/dlg_von_krell.png",
+   "bust": [
+    47,
+    13,
+    95,
+    61
+   ]
+  },
+  {
+   "id": "diretor_panoptico",
+   "source": "eras/act_04_modern/art/bosses/boss_act04_sheet_4x2.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 40,
+   "out": "eras/act_04_modern/art/portraits/dlg_diretor_panoptico.png",
+   "bust": [
+    50,
+    8,
+    88,
+    46
+   ]
+  },
+  {
+   "id": "yaldabaoth",
+   "source": "eras/act_05_technocracy/art/archons/00_yaldabaoth/yaldabaoth_portrait.jpg",
+   "grid": [
+    1,
+    1
+   ],
+   "frame": 0,
+   "size": 192,
+   "bust": [
+    360,
+    10,
+    840,
+    490
+   ],
+   "mask": "ellipse",
+   "colors": 48,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_yaldabaoth.png"
+  },
+  {
+   "id": "athoth",
+   "source": "eras/act_05_technocracy/art/archons/01_athoth/athoth_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_athoth.png",
+   "bust": [
+    62,
+    24,
+    182,
+    144
+   ]
+  },
+  {
+   "id": "eloaiou",
+   "source": "eras/act_05_technocracy/art/archons/02_eloaiou/eloaiou_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_eloaiou.png",
+   "bust": [
+    85,
+    15,
+    205,
+    135
+   ]
+  },
+  {
+   "id": "astaphaios",
+   "source": "eras/act_05_technocracy/art/archons/03_astaphaios/astaphaios_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_astaphaios.png",
+   "bust": [
+    115,
+    50,
+    225,
+    160
+   ]
+  },
+  {
+   "id": "yao",
+   "source": "eras/act_05_technocracy/art/archons/04_yao/yao_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_yao.png",
+   "bust": [
+    70,
+    40,
+    185,
+    155
+   ]
+  },
+  {
+   "id": "sabaoth",
+   "source": "eras/act_05_technocracy/art/archons/05_sabaoth/sabaoth_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_sabaoth.png",
+   "bust": [
+    60,
+    30,
+    175,
+    145
+   ]
+  },
+  {
+   "id": "adonin",
+   "source": "eras/act_05_technocracy/art/archons/06_adonin/adonin_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "flip": true,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_adonin.png",
+   "bust": [
+    75,
+    28,
+    185,
+    138
+   ]
+  },
+  {
+   "id": "sabbede",
+   "source": "eras/act_05_technocracy/art/archons/07_sabbede/sabbede_spritesheet.jpg",
+   "grid": [
+    4,
+    2
+   ],
+   "frame": 0,
+   "size": 192,
+   "bg_tol": 30,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_sabbede.png",
+   "bust": [
+    60,
+    14,
+    175,
+    129
+   ]
+  }
+ ]
+}

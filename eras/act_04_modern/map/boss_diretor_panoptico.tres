@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
 [ext_resource type="Texture2D" path="res://eras/act_04_modern/art/bosses/boss_act04_sheet_4x2.jpg" id="2_sheet"]
 
+[ext_resource type="Texture2D" path="res://eras/act_04_modern/art/portraits/dlg_diretor_panoptico.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_boss")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 boss_id = &"act4_diretor_panoptico"
 display_name = "Diretor do Panóptico"
 title_epithet = "Diretor do Consenso"

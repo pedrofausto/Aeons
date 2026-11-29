@@ -22,6 +22,7 @@ var _time: float = 0.0
 @onready var _ui_root: Control = %UIRoot
 @onready var _overlay: ColorRect = %EphemeralOverlay
 @onready var _backdrop: Node2D = %Backdrop
+var portraits: DialoguePortraitStage  # Retratos HD acima do cenário, atrás da caixa do Dialogic
 
 
 func setup(p_timeline_path: String, p_title: String = "", p_node_id: String = "") -> void:
@@ -39,6 +40,10 @@ func _ready() -> void:
 			_setup_location_backdrop(node_data)
 		elif era.interlude_backdrop:
 			_backdrop.add_child(era.interlude_backdrop.instantiate())
+	portraits = DialoguePortraitStage.new()
+	add_child(portraits)
+	move_child(portraits, _backdrop.get_index() + 1)
+	portraits.setup_defaults(era, node_data)
 	_overlay.material = InterludeManager.overlay_material(era)
 	_overlay.visible = _overlay.material != null
 	_title_label.text = title
@@ -135,7 +140,7 @@ func apply_signal_argument(argument: String) -> void:
 
 
 func _on_dialogic_signal(argument: Variant) -> void:
-	if argument is String:
+	if argument is String and not portraits.handle_signal(argument, WorldState.era_config):
 		apply_signal_argument(argument)
 
 

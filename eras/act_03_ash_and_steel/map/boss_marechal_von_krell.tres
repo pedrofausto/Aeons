@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
 [ext_resource type="Texture2D" path="res://eras/act_03_ash_and_steel/art/bosses/boss_act03_sheet_4x2.jpg" id="2_sheet"]
 
+[ext_resource type="Texture2D" path="res://eras/act_03_ash_and_steel/art/portraits/dlg_von_krell.png" id="dlg_portrait"]
+
 [resource]
 script = ExtResource("1_boss")
+dialogue_portrait_texture = ExtResource("dlg_portrait")
 boss_id = &"act3_marechal_von_krell"
 display_name = "Marechal Von Krell"
 title_epithet = "Marechal de Ferro e Cinza"
