@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MapNodeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/nodes/node_abbey.png" id="99_icon"]
+
+[resource]
+script = ExtResource("1_node")
+node_id = "abadia_saint_hilaire"
+display_name = "Abadia de Saint-Hilaire"
+node_type = 0
+faction = "neutral"
+region_id = "act2_albi"
+terrain = "forest"
+required_for_victory = false
+gold_per_tick = 20
+map_position = Vector2(1380, 420)
+neighbors = Array[String](["vinhedos_lauragais", "castelo_cabaret", "montagne_noire"])
+map_icon = ExtResource("99_icon")

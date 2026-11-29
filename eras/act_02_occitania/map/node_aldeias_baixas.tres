@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MapNodeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/nodes/node_occitan_city.png" id="99_icon"]
+
+[resource]
+script = ExtResource("1_node")
+node_id = "aldeias_baixas"
+display_name = "Aldeias do Vale Baixo"
+node_type = 0
+faction = "neutral"
+region_id = "act2_toulouse"
+terrain = "plains"
+required_for_victory = false
+gold_per_tick = 15
+map_position = Vector2(1100, 1940)
+neighbors = Array[String](["toulouse", "burgo_sao_vicente", "passo_neves"])
+map_icon = ExtResource("99_icon")

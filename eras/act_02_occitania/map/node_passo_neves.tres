@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MapNodeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/nodes/node_stone_bridge.png" id="99_icon"]
+
+[resource]
+script = ExtResource("1_node")
+node_id = "passo_neves"
+display_name = "Posto da Subida"
+node_type = 4
+faction = "neutral"
+region_id = "act2_montsegur"
+terrain = "mountain"
+required_for_victory = false
+gold_per_tick = 15
+map_position = Vector2(2020, 2100)
+neighbors = Array[String](["aldeias_baixas", "pontes_aude", "montsegur"])
+map_icon = ExtResource("99_icon")

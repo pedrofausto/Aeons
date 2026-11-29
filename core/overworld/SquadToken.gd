@@ -4,11 +4,12 @@ extends Node2D
 
 signal arrived(token: SquadToken, node_id: String)
 
-const HIT_RADIUS: float = 16.0
+const BASE_HIT_RADIUS: float = 16.0
 const MOUNTAIN_FACTOR: float = 0.7  # Infantaria em montanha (SquadData.TERRAIN_FACTORS)
 
 var squad: SquadData
 var path: Array[String] = []                 # Próximos nós a visitar
+var world_scale: float = 1.0
 var selected: bool = false:
 	set(value):
 		selected = value
@@ -20,6 +21,8 @@ var _walk_phase: float = 0.0
 
 func setup(p_squad: SquadData, start_position: Vector2) -> void:
 	squad = p_squad
+	var era: EraConfig = WorldState.era_config
+	world_scale = 2.0 if (era != null and era.map_canvas_size.x > 1000.0) else 1.0
 	position = start_position + _offset()
 	z_index = 20 if squad != null and squad.is_airborne() else 0
 	var leader: UnitInstance = squad.get_leader() if squad != null else null
@@ -28,19 +31,19 @@ func setup(p_squad: SquadData, start_position: Vector2) -> void:
 		_sprite.texture = leader.class_data.sprite_texture
 		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		var tex_h: float = maxf(_sprite.texture.get_size().y, 1.0)
-		var sc: float = 26.0 / tex_h
+		var sc: float = (26.0 * world_scale) / tex_h
 		_sprite.scale = Vector2(sc, sc)
-		_sprite.position = Vector2(0.0, -13.0 if z_index > 0 else -7.0)
+		_sprite.position = Vector2(0.0, (-13.0 if z_index > 0 else -7.0) * world_scale)
 		_sprite.flip_h = not is_player()
 		add_child(_sprite)
 	_label = Label.new()
 	_label.text = squad.display_name
-	_label.size = Vector2(160, 11)
-	_label.position = Vector2(-80, -27) if position.y > 75.0 else Vector2(-80, 9)  # Perto do HUD: rótulo embaixo
+	_label.size = Vector2(160.0 * world_scale, 11.0 * world_scale)
+	_label.position = Vector2(-80.0 * world_scale, (-27.0 if position.y > 75.0 * world_scale else 9.0) * world_scale)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 7)
+	_label.add_theme_font_size_override("font_size", int(7 * world_scale))
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_label.add_theme_constant_override("outline_size", 3)
+	_label.add_theme_constant_override("outline_size", int(3 * world_scale))
 	add_child(_label)
 
 
@@ -72,10 +75,10 @@ func march_speed(base: float, terrain: String = "plains") -> float:
 func _process(delta: float) -> void:
 	visible = not (squad != null and squad.roaming_until_day and not WorldState.reveals_night_encounters())
 	if _sprite != null:
-		var base_y: float = -13.0 if z_index > 0 else -7.0
+		var base_y: float = (-13.0 if z_index > 0 else -7.0) * world_scale
 		if is_moving() and not WorldState.is_paused:
 			_walk_phase += delta * 14.0
-			_sprite.position.y = base_y - absf(sin(_walk_phase)) * 2.5
+			_sprite.position.y = base_y - absf(sin(_walk_phase)) * 2.5 * world_scale
 			_sprite.rotation = sin(_walk_phase) * 0.07
 		else:
 			_walk_phase = 0.0
@@ -107,7 +110,7 @@ func teleport_to(node_id: String, node_position: Vector2) -> void:
 
 
 func contains_point(world_point: Vector2) -> bool:
-	return world_point.distance_to(position) <= HIT_RADIUS
+	return world_point.distance_to(position) <= BASE_HIT_RADIUS * world_scale
 
 
 ## Posição lógica no grafo (sem o deslocamento visual) — usada nas colisões.
@@ -117,7 +120,8 @@ func get_anchor() -> Vector2:
 
 ## Tokens ficam na diagonal do nó para não cobrir o ícone; patrulhas, na diagonal oposta.
 func _offset() -> Vector2:
-	return Vector2(-30, -4) if squad != null and squad.is_patrol() else Vector2(20, -19)
+	var base: Vector2 = Vector2(-30, -4) if squad != null and squad.is_patrol() else Vector2(20, -19)
+	return base * world_scale
 
 
 func _draw() -> void:
@@ -125,13 +129,14 @@ func _draw() -> void:
 		return
 	var era: EraConfig = WorldState.era_config
 	var color: Color = era.color_for_faction(squad.faction) if era else Color.WHITE
+	var s: float = world_scale
 	if selected:
-		draw_arc(Vector2.ZERO, HIT_RADIUS, 0.0, TAU, 24, Color.WHITE, 1.5)
+		draw_arc(Vector2.ZERO, BASE_HIT_RADIUS * s, 0.0, TAU, 24, Color.WHITE, 1.5 * s)
 	if _sprite != null:
-		draw_circle(Vector2(0, 6), 7.0, Color(0, 0, 0, 0.45))
-		draw_arc(Vector2(0, 6), 7.0, 0.0, TAU, 16, color, 1.5)
+		draw_circle(Vector2(0, 6 * s), 7.0 * s, Color(0, 0, 0, 0.45))
+		draw_arc(Vector2(0, 6 * s), 7.0 * s, 0.0, TAU, 16, color, 1.5 * s)
 		return
-	draw_line(Vector2(-5, 9), Vector2(-5, -15), Color(0.15, 0.1, 0.05), 2.0)
-	draw_colored_polygon(PackedVector2Array([Vector2(-4, -15), Vector2(9, -11), Vector2(-4, -6)]), color)
-	draw_circle(Vector2(0, 5), 6.0, color.darkened(0.3))
-	draw_arc(Vector2(0, 5), 6.0, 0.0, TAU, 16, Color.BLACK, 1.0)
+	draw_line(Vector2(-5 * s, 9 * s), Vector2(-5 * s, -15 * s), Color(0.15, 0.1, 0.05), 2.0 * s)
+	draw_colored_polygon(PackedVector2Array([Vector2(-4 * s, -15 * s), Vector2(9 * s, -11 * s), Vector2(-4 * s, -6 * s)]), color)
+	draw_circle(Vector2(0, 5 * s), 6.0 * s, color.darkened(0.3))
+	draw_arc(Vector2(0, 5 * s), 6.0 * s, 0.0, TAU, 16, Color.BLACK, 1.0 * s)

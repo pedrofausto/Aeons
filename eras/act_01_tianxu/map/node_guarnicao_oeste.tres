@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MapNodeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/nodes/node_iron_fortress.png" id="99_icon"]
+
+[resource]
+script = ExtResource("1_node")
+node_id = "guarnicao_oeste"
+display_name = "Guarnição do Portal Oeste"
+node_type = 1
+faction = "neutral"
+region_id = "nanlu"
+terrain = "plains"
+required_for_victory = false
+gold_per_tick = 20
+map_position = Vector2(1780, 1300)
+neighbors = Array[String](["aldeia_terracos", "hanmen_pass", "forte_regencia", "portao_dragao"])
+map_icon = ExtResource("99_icon")

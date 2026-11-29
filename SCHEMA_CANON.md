@@ -40,7 +40,7 @@ res://
 │   ├── ui/          TitleScreen · StormBackdrop · StarfieldLayer · ArchonTrialScreen · RpgCursorArrow · ProtagonistSelect · OptionsPanel · SaveLoadModal
 │   ├── data/        EraConfig · UnitClassData · UnitInstance · SquadData   (NÃO "core/resources/")
 │   │                MapNodeData · ActionSkillData · ItemData · PromotionRules
-│   ├── overworld/   OverworldMap.tscn · MapNode · SquadToken · MapGraph · PatrolAI · EncounterDirector
+│   ├── overworld/   OverworldMap.tscn · MapNode · SquadToken · MapGraph · MapCamera · CartographyLoader · DangerMeter · PatrolAI · EncounterDirector
 │   │                RoamingSquadSpawner · EncounterTable · EncounterEntry · SiegeWaterRule
 │   │                DayNightTint · OverworldHUD · PromotionPanel · EquipmentPanel · LocationRoom.tscn
 │   ├── combat/      BattleArena.tscn · CombatResolver · TurnBattleSession · SkillMath · CombatTargeting · TacticalOrder
@@ -193,7 +193,7 @@ ordem ao vencer o ato, seguidas da Derrota Falsa —, `false_defeat_id`, `chroni
 
 ### 4.7 `ItemData` · `EncounterTable` · `EncounterEntry`
 - `ItemData`: `item_id` · `display_name` · `description` · `unique` · `march_speed_bonus_pct` · `reveals_night_encounters` · `promotion_seal` · `slot: SlotType` (`NONE`, `WEAPON_OR_TOOL`, `ARMOR_OR_RELIC`) · `category: Category` (`CAMPAIGN`, `WEAPON`, `ARMOR`, `RELIC_PROMOTION`, `SUPPORT_GEAR`, `ARTIFACT`) · `icon_texture: Texture2D` · `bonus_hp`/`bonus_attack`/`bonus_defense`/`bonus_intellect`/`bonus_agility`/`bonus_charisma` · `alignment_shift_on_equip` · `allowed_archetypes: Array[UnitClassData.Archetype]` · `unlocks_class_id`.
-- `EraConfig` (visuais/equipamento): `map_texture: Texture2D` · `battle_backdrop: Texture2D` · `equipment_title` · `equipment_button_label`.
+- `EraConfig` (visuais/equipamento): `map_texture: Texture2D` · `map_canvas_size: Vector2` (`Vector2(4800, 2700)` nos Atos I–II estendidos) · `cartography_json_path: String` · `battle_backdrop: Texture2D` · `equipment_title` · `equipment_button_label`.
 - `EncounterTable`: `region_id` · `spawn_nodes` · `spawn_chance` · `entries: Array[EncounterEntry]`.
 - `EncounterEntry`: `squad` · `weight` · `time_of_day` (any/day/night) · `min_party_level` · `max_party_level` · `until_defeated` · `required_region` · `required_flag` (só surge com a flag ativa, ex.: `liberated_<nó>`).
 

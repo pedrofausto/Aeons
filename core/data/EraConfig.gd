@@ -87,6 +87,8 @@ var interlude_style: String = "camp"
 
 @export_group("Artes de Cenário (opcionais)")
 @export var map_texture: Texture2D
+@export var map_canvas_size: Vector2 = Vector2(640, 360)
+@export_file("*.json") var cartography_json_path: String = ""
 @export var battle_backdrop: Texture2D
 
 

@@ -1,0 +1,778 @@
+{
+  "act_id": "act_02_occitania",
+  "title": "Terras d'Oc (Carcassonne e Montségur)",
+  "projection": "oblique_3_4_top_down",
+  "canvas_px": {
+    "width": 4800,
+    "height": 2700
+  },
+  "grid_tiles": {
+    "cols": 120,
+    "rows": 68,
+    "tile_size_px": 40
+  },
+  "nodes": [
+    {
+      "id": "abadia_fronteira",
+      "label": "Abadia da Fronteira",
+      "region": "act2_albi",
+      "faction": "neutral",
+      "terrain": "forest",
+      "tribute_gold": 25,
+      "grid_pos": [
+        90,
+        10
+      ],
+      "pixel_pos": [
+        3620,
+        420
+      ]
+    },
+    {
+      "id": "abadia_saint_hilaire",
+      "label": "Abadia de Saint-Hilaire",
+      "region": "act2_albi",
+      "faction": "neutral",
+      "terrain": "forest",
+      "tribute_gold": 20,
+      "grid_pos": [
+        34,
+        10
+      ],
+      "pixel_pos": [
+        1380,
+        420
+      ]
+    },
+    {
+      "id": "aldeias_baixas",
+      "label": "Aldeias do Vale Baixo",
+      "region": "act2_toulouse",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 15,
+      "grid_pos": [
+        27,
+        48
+      ],
+      "pixel_pos": [
+        1100,
+        1940
+      ]
+    },
+    {
+      "id": "beziers",
+      "label": "Ruínas de Béziers",
+      "region": "act2_beziers",
+      "faction": "neutral",
+      "terrain": "urban",
+      "tribute_gold": 30,
+      "grid_pos": [
+        88,
+        47
+      ],
+      "pixel_pos": [
+        3540,
+        1900
+      ]
+    },
+    {
+      "id": "burgo_sao_vicente",
+      "label": "Burgo de São Vicente",
+      "region": "act2_carcassonne",
+      "faction": "enemy",
+      "terrain": "urban",
+      "tribute_gold": 30,
+      "grid_pos": [
+        36,
+        36
+      ],
+      "pixel_pos": [
+        1460,
+        1460
+      ]
+    },
+    {
+      "id": "castelo_cabaret",
+      "label": "Castelo de Cabaret",
+      "region": "act2_albi",
+      "faction": "player",
+      "terrain": "forest",
+      "tribute_gold": 25,
+      "grid_pos": [
+        38,
+        21
+      ],
+      "pixel_pos": [
+        1540,
+        860
+      ]
+    },
+    {
+      "id": "cite_carcassonne",
+      "label": "Cité de Carcassonne",
+      "region": "act2_carcassonne",
+      "faction": "enemy",
+      "terrain": "urban",
+      "tribute_gold": 50,
+      "grid_pos": [
+        58,
+        29
+      ],
+      "pixel_pos": [
+        2340,
+        1180
+      ]
+    },
+    {
+      "id": "enseada_penhascos",
+      "label": "Enseada dos Penhascos",
+      "region": "act2_beziers",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 20,
+      "grid_pos": [
+        84,
+        61
+      ],
+      "pixel_pos": [
+        3380,
+        2460
+      ]
+    },
+    {
+      "id": "montagne_noire",
+      "label": "Abadia da Montagne Noire",
+      "region": "act2_albi",
+      "faction": "enemy",
+      "terrain": "forest",
+      "tribute_gold": 20,
+      "grid_pos": [
+        66,
+        10
+      ],
+      "pixel_pos": [
+        2660,
+        420
+      ]
+    },
+    {
+      "id": "montsegur",
+      "label": "Castrum de Montségur",
+      "region": "act2_montsegur",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 15,
+      "grid_pos": [
+        45,
+        60
+      ],
+      "pixel_pos": [
+        1820,
+        2420
+      ]
+    },
+    {
+      "id": "passo_neves",
+      "label": "Posto da Subida",
+      "region": "act2_montsegur",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 15,
+      "grid_pos": [
+        50,
+        52
+      ],
+      "pixel_pos": [
+        2020,
+        2100
+      ]
+    },
+    {
+      "id": "pontes_aude",
+      "label": "Pontes do Rio Aude",
+      "region": "act2_carcassonne",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 15,
+      "grid_pos": [
+        55,
+        42
+      ],
+      "pixel_pos": [
+        2220,
+        1700
+      ]
+    },
+    {
+      "id": "porto_delta",
+      "label": "Porto do Delta",
+      "region": "act2_tarascon",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 25,
+      "grid_pos": [
+        111,
+        39
+      ],
+      "pixel_pos": [
+        4460,
+        1580
+      ]
+    },
+    {
+      "id": "tarascon",
+      "label": "Pântanos de Tarascon",
+      "region": "act2_tarascon",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 25,
+      "grid_pos": [
+        93,
+        28
+      ],
+      "pixel_pos": [
+        3740,
+        1140
+      ]
+    },
+    {
+      "id": "toulouse",
+      "label": "Toulouse",
+      "region": "act2_toulouse",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 35,
+      "grid_pos": [
+        10,
+        36
+      ],
+      "pixel_pos": [
+        420,
+        1460
+      ]
+    },
+    {
+      "id": "vinhedos_lauragais",
+      "label": "Vinhedos de Lauragais",
+      "region": "act2_toulouse",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 20,
+      "grid_pos": [
+        24,
+        26
+      ],
+      "pixel_pos": [
+        980,
+        1060
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e2_01",
+      "from": "abadia_fronteira",
+      "to": "montagne_noire",
+      "bidirectional": true,
+      "terrain_type": "forest_trail",
+      "distance_tiles": 24,
+      "base_hours": 11,
+      "movement_cost_multiplier": 1.35,
+      "danger_rate_per_hour": 15,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_02",
+      "from": "abadia_fronteira",
+      "to": "tarascon",
+      "bidirectional": true,
+      "terrain_type": "marsh_delta",
+      "distance_tiles": 18,
+      "base_hours": 8,
+      "movement_cost_multiplier": 1.65,
+      "danger_rate_per_hour": 17,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_03",
+      "from": "abadia_fronteira",
+      "to": "porto_delta",
+      "bidirectional": true,
+      "terrain_type": "marsh_delta",
+      "distance_tiles": 36,
+      "base_hours": 16,
+      "movement_cost_multiplier": 1.7,
+      "danger_rate_per_hour": 18,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_04",
+      "from": "abadia_saint_hilaire",
+      "to": "vinhedos_lauragais",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 19,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_05",
+      "from": "abadia_saint_hilaire",
+      "to": "castelo_cabaret",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 12,
+      "base_hours": 5,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_06",
+      "from": "abadia_saint_hilaire",
+      "to": "montagne_noire",
+      "bidirectional": true,
+      "terrain_type": "dense_forest",
+      "distance_tiles": 32,
+      "base_hours": 14,
+      "movement_cost_multiplier": 1.45,
+      "danger_rate_per_hour": 16,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_07",
+      "from": "aldeias_baixas",
+      "to": "toulouse",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 21,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_08",
+      "from": "aldeias_baixas",
+      "to": "burgo_sao_vicente",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 15,
+      "base_hours": 7,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_09",
+      "from": "aldeias_baixas",
+      "to": "passo_neves",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 23,
+      "base_hours": 10,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_10",
+      "from": "beziers",
+      "to": "cite_carcassonne",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 35,
+      "base_hours": 16,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_11",
+      "from": "beziers",
+      "to": "pontes_aude",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 33,
+      "base_hours": 15,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_12",
+      "from": "beziers",
+      "to": "tarascon",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 20,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_13",
+      "from": "beziers",
+      "to": "porto_delta",
+      "bidirectional": true,
+      "terrain_type": "coastal_sea",
+      "distance_tiles": 24,
+      "base_hours": 11,
+      "movement_cost_multiplier": 1.1,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "naval",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_14",
+      "from": "beziers",
+      "to": "enseada_penhascos",
+      "bidirectional": true,
+      "terrain_type": "cliff_trail_or_sea",
+      "distance_tiles": 15,
+      "base_hours": 7,
+      "movement_cost_multiplier": 1.4,
+      "danger_rate_per_hour": 14,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "naval",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_15",
+      "from": "burgo_sao_vicente",
+      "to": "castelo_cabaret",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 15,
+      "base_hours": 7,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_16",
+      "from": "burgo_sao_vicente",
+      "to": "pontes_aude",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 20,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_17",
+      "from": "burgo_sao_vicente",
+      "to": "cite_carcassonne",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 23,
+      "base_hours": 10,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_18",
+      "from": "burgo_sao_vicente",
+      "to": "toulouse",
+      "bidirectional": true,
+      "terrain_type": "bridge_plains",
+      "distance_tiles": 26,
+      "base_hours": 12,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 9,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_19",
+      "from": "castelo_cabaret",
+      "to": "montagne_noire",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 30,
+      "base_hours": 14,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_20",
+      "from": "castelo_cabaret",
+      "to": "toulouse",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 32,
+      "base_hours": 14,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_21",
+      "from": "castelo_cabaret",
+      "to": "vinhedos_lauragais",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 15,
+      "base_hours": 7,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_22",
+      "from": "cite_carcassonne",
+      "to": "pontes_aude",
+      "bidirectional": true,
+      "terrain_type": "citadel_bridge_road",
+      "distance_tiles": 13,
+      "base_hours": 6,
+      "movement_cost_multiplier": 0.9,
+      "danger_rate_per_hour": 10,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_23",
+      "from": "cite_carcassonne",
+      "to": "montagne_noire",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 21,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_24",
+      "from": "enseada_penhascos",
+      "to": "montsegur",
+      "bidirectional": true,
+      "terrain_type": "mountain_pass",
+      "distance_tiles": 39,
+      "base_hours": 18,
+      "movement_cost_multiplier": 1.6,
+      "danger_rate_per_hour": 17,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_25",
+      "from": "montsegur",
+      "to": "pontes_aude",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 21,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_26",
+      "from": "montsegur",
+      "to": "toulouse",
+      "bidirectional": true,
+      "terrain_type": "foothills",
+      "distance_tiles": 42,
+      "base_hours": 19,
+      "movement_cost_multiplier": 1.35,
+      "danger_rate_per_hour": 14,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_27",
+      "from": "montsegur",
+      "to": "passo_neves",
+      "bidirectional": true,
+      "terrain_type": "snow_mountain_switchback",
+      "distance_tiles": 9,
+      "base_hours": 4,
+      "movement_cost_multiplier": 1.85,
+      "danger_rate_per_hour": 20,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_28",
+      "from": "passo_neves",
+      "to": "pontes_aude",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 11,
+      "base_hours": 5,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_29",
+      "from": "porto_delta",
+      "to": "tarascon",
+      "bidirectional": true,
+      "terrain_type": "marsh_causeway",
+      "distance_tiles": 21,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.65,
+      "danger_rate_per_hour": 17,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e2_30",
+      "from": "toulouse",
+      "to": "vinhedos_lauragais",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 17,
+      "base_hours": 8,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    }
+  ]
+}

@@ -28,6 +28,9 @@ func _ready() -> void:
 	_enter_button.pressed.connect(_on_enter_location)
 	%SaveButton.pressed.connect(func() -> void: _save_modal.open("save"))
 	%OptionsButton.pressed.connect(func() -> void: _options_panel.open())
+	%ZoomInButton.pressed.connect(func() -> void: _camera_call("zoom_in"))
+	%ZoomOutButton.pressed.connect(func() -> void: _camera_call("zoom_out"))
+	%CenterButton.pressed.connect(func() -> void: _center_on_selected())
 	_save_modal.slot_saved.connect(func(slot: int) -> void: show_banner("Campanha salva no Slot %d" % slot, 2.5))
 	_debug_button.visible = OS.is_debug_build()
 	EventBus.world_state_changed.connect(refresh)
@@ -62,6 +65,10 @@ func refresh() -> void:
 	_equip_button.visible = has_eq_inv or has_eq_unit
 	var tok: SquadToken = map.selected_token if map != null else null
 	_enter_button.visible = tok != null and not tok.is_moving() and WorldState.get_node_faction(tok.squad.current_node_id) == "player"
+	if map != null and tok != null and tok.is_moving() and map.danger_meter != null:
+		var d: float = map.danger_meter.get_value(tok.squad.squad_id)
+		if d > 0.0:
+			_stats.text += "   |   Perigo: %d%%" % int(round(d))
 
 
 ## `seconds` > 0: o aviso some sozinho (só se não tiver sido trocado por outro).
@@ -89,3 +96,15 @@ func show_banner(text: String, seconds: float = 0.0) -> void:
 		await get_tree().create_timer(seconds).timeout
 		if _banner.text == text:
 			_banner.visible = false
+
+
+func _camera_call(method: String) -> void:
+	var map := get_tree().current_scene as OverworldMap
+	if map != null and map.camera != null:
+		map.camera.call(method)
+
+
+func _center_on_selected() -> void:
+	var map := get_tree().current_scene as OverworldMap
+	if map != null and map.camera != null and map.selected_token != null:
+		map.camera.focus_world(map.selected_token.position)

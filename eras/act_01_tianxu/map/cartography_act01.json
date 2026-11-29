@@ -1,0 +1,813 @@
+{
+  "act_id": "act_01_tianxu",
+  "title": "Império de Tianxu",
+  "projection": "oblique_3_4_top_down",
+  "canvas_px": {
+    "width": 4800,
+    "height": 2700
+  },
+  "grid_tiles": {
+    "cols": 120,
+    "rows": 68,
+    "tile_size_px": 40
+  },
+  "nodes": [
+    {
+      "id": "acampamento_norte",
+      "label": "Acampamento do Norte",
+      "region": "zhonghe",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 20,
+      "grid_pos": [
+        64,
+        21
+      ],
+      "pixel_pos": [
+        2580,
+        860
+      ]
+    },
+    {
+      "id": "aldeia_terracos",
+      "label": "Aldeia dos Terraços",
+      "region": "nanlu",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 20,
+      "grid_pos": [
+        42,
+        46
+      ],
+      "pixel_pos": [
+        1700,
+        1860
+      ]
+    },
+    {
+      "id": "cais_neblina",
+      "label": "Cais da Neblina",
+      "region": "pengming",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 10,
+      "grid_pos": [
+        86,
+        34
+      ],
+      "pixel_pos": [
+        3460,
+        1380
+      ]
+    },
+    {
+      "id": "estreito_linhai",
+      "label": "Estreito de Linhai",
+      "region": "nanlu",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 0,
+      "grid_pos": [
+        88,
+        54
+      ],
+      "pixel_pos": [
+        3540,
+        2180
+      ]
+    },
+    {
+      "id": "forte_regencia",
+      "label": "Forte da Regência",
+      "region": "nanlu",
+      "faction": "enemy",
+      "terrain": "plains",
+      "tribute_gold": 40,
+      "grid_pos": [
+        60,
+        32
+      ],
+      "pixel_pos": [
+        2420,
+        1300
+      ]
+    },
+    {
+      "id": "gruta_jade",
+      "label": "Gruta dos Elixires de Jade",
+      "region": "pengming",
+      "faction": "enemy",
+      "terrain": "river",
+      "tribute_gold": 15,
+      "grid_pos": [
+        98,
+        30
+      ],
+      "pixel_pos": [
+        3940,
+        1220
+      ]
+    },
+    {
+      "id": "guarnicao_oeste",
+      "label": "Guarnição do Portal Oeste",
+      "region": "nanlu",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 20,
+      "grid_pos": [
+        44,
+        32
+      ],
+      "pixel_pos": [
+        1780,
+        1300
+      ]
+    },
+    {
+      "id": "hanmen_gate",
+      "label": "Portão de Hanmen",
+      "region": "hanmen",
+      "faction": "enemy",
+      "terrain": "mountain",
+      "tribute_gold": 35,
+      "grid_pos": [
+        19,
+        28
+      ],
+      "pixel_pos": [
+        780,
+        1140
+      ]
+    },
+    {
+      "id": "hanmen_pass",
+      "label": "Passagem de Hanmen",
+      "region": "hanmen",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 5,
+      "grid_pos": [
+        31,
+        37
+      ],
+      "pixel_pos": [
+        1260,
+        1500
+      ]
+    },
+    {
+      "id": "linhai",
+      "label": "Linhai dos Canais",
+      "region": "nanlu",
+      "faction": "player",
+      "terrain": "plains",
+      "tribute_gold": 25,
+      "grid_pos": [
+        66,
+        59
+      ],
+      "pixel_pos": [
+        2660,
+        2380
+      ]
+    },
+    {
+      "id": "nomade_leste",
+      "label": "Acampamento Nômade Oriental",
+      "region": "beisha",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 15,
+      "grid_pos": [
+        68,
+        6
+      ],
+      "pixel_pos": [
+        2720,
+        240
+      ]
+    },
+    {
+      "id": "nomade_oeste",
+      "label": "Acampamento Nômade Ocidental",
+      "region": "beisha",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 15,
+      "grid_pos": [
+        36,
+        7
+      ],
+      "pixel_pos": [
+        1460,
+        280
+      ]
+    },
+    {
+      "id": "observatorio_nove_ceus",
+      "label": "Observatório dos Nove Céus",
+      "region": "pengming",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 10,
+      "grid_pos": [
+        112,
+        18
+      ],
+      "pixel_pos": [
+        4500,
+        740
+      ]
+    },
+    {
+      "id": "ponte_mare",
+      "label": "Ponte da Maré",
+      "region": "pengming",
+      "faction": "enemy",
+      "terrain": "river",
+      "tribute_gold": 5,
+      "grid_pos": [
+        108,
+        22
+      ],
+      "pixel_pos": [
+        4340,
+        900
+      ]
+    },
+    {
+      "id": "portao_central",
+      "label": "Portão Central da Muralha",
+      "region": "beisha",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 25,
+      "grid_pos": [
+        58,
+        12
+      ],
+      "pixel_pos": [
+        2340,
+        500
+      ]
+    },
+    {
+      "id": "portao_dragao",
+      "label": "Portão do Dragão",
+      "region": "beisha",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 20,
+      "grid_pos": [
+        34,
+        17
+      ],
+      "pixel_pos": [
+        1380,
+        700
+      ]
+    },
+    {
+      "id": "santuarios_bambu",
+      "label": "Santuários do Bambu",
+      "region": "pengming",
+      "faction": "neutral",
+      "terrain": "mountain",
+      "tribute_gold": 10,
+      "grid_pos": [
+        104,
+        26
+      ],
+      "pixel_pos": [
+        4180,
+        1060
+      ]
+    },
+    {
+      "id": "templo_bambu",
+      "label": "Templo do Bambu Cinzento",
+      "region": "nanlu",
+      "faction": "neutral",
+      "terrain": "plains",
+      "tribute_gold": 10,
+      "grid_pos": [
+        28,
+        55
+      ],
+      "pixel_pos": [
+        1140,
+        2220
+      ]
+    },
+    {
+      "id": "torre_mar",
+      "label": "Torre do Mar",
+      "region": "dongwan",
+      "faction": "neutral",
+      "terrain": "river",
+      "tribute_gold": 20,
+      "grid_pos": [
+        84,
+        14
+      ],
+      "pixel_pos": [
+        3380,
+        580
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1_01",
+      "from": "acampamento_norte",
+      "to": "forte_regencia",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 12,
+      "base_hours": 5,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_02",
+      "from": "acampamento_norte",
+      "to": "portao_central",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 11,
+      "base_hours": 5,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_03",
+      "from": "acampamento_norte",
+      "to": "torre_mar",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 21,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_04",
+      "from": "aldeia_terracos",
+      "to": "linhai",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 27,
+      "base_hours": 12,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_05",
+      "from": "aldeia_terracos",
+      "to": "templo_bambu",
+      "bidirectional": true,
+      "terrain_type": "bamboo_forest",
+      "distance_tiles": 17,
+      "base_hours": 8,
+      "movement_cost_multiplier": 1.4,
+      "danger_rate_per_hour": 15,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_06",
+      "from": "aldeia_terracos",
+      "to": "forte_regencia",
+      "bidirectional": true,
+      "terrain_type": "imperial_bridge_road",
+      "distance_tiles": 23,
+      "base_hours": 10,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 12,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_07",
+      "from": "aldeia_terracos",
+      "to": "guarnicao_oeste",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 14,
+      "base_hours": 6,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_08",
+      "from": "cais_neblina",
+      "to": "estreito_linhai",
+      "bidirectional": true,
+      "terrain_type": "coastal_sea",
+      "distance_tiles": 20,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "naval",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_09",
+      "from": "cais_neblina",
+      "to": "forte_regencia",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 26,
+      "base_hours": 12,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_10",
+      "from": "cais_neblina",
+      "to": "gruta_jade",
+      "bidirectional": true,
+      "terrain_type": "open_sea",
+      "distance_tiles": 13,
+      "base_hours": 6,
+      "movement_cost_multiplier": 1.35,
+      "danger_rate_per_hour": 14,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "naval",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_11",
+      "from": "cais_neblina",
+      "to": "santuarios_bambu",
+      "bidirectional": true,
+      "terrain_type": "open_sea",
+      "distance_tiles": 20,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.4,
+      "danger_rate_per_hour": 15,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "naval",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_12",
+      "from": "cais_neblina",
+      "to": "torre_mar",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 20,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_13",
+      "from": "estreito_linhai",
+      "to": "linhai",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 23,
+      "base_hours": 10,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_14",
+      "from": "forte_regencia",
+      "to": "templo_bambu",
+      "bidirectional": true,
+      "terrain_type": "dirt_road",
+      "distance_tiles": 39,
+      "base_hours": 18,
+      "movement_cost_multiplier": 1.1,
+      "danger_rate_per_hour": 12,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_15",
+      "from": "forte_regencia",
+      "to": "guarnicao_oeste",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 16,
+      "base_hours": 7,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_16",
+      "from": "gruta_jade",
+      "to": "santuarios_bambu",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 7,
+      "base_hours": 4,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_17",
+      "from": "guarnicao_oeste",
+      "to": "hanmen_pass",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 14,
+      "base_hours": 6,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_18",
+      "from": "guarnicao_oeste",
+      "to": "portao_dragao",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 18,
+      "base_hours": 8,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_19",
+      "from": "hanmen_gate",
+      "to": "hanmen_pass",
+      "bidirectional": true,
+      "terrain_type": "mountain_gorge",
+      "distance_tiles": 15,
+      "base_hours": 7,
+      "movement_cost_multiplier": 1.75,
+      "danger_rate_per_hour": 18,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_20",
+      "from": "hanmen_gate",
+      "to": "portao_dragao",
+      "bidirectional": true,
+      "terrain_type": "mountain_pass",
+      "distance_tiles": 19,
+      "base_hours": 9,
+      "movement_cost_multiplier": 1.6,
+      "danger_rate_per_hour": 16,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_21",
+      "from": "hanmen_pass",
+      "to": "linhai",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 41,
+      "base_hours": 18,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_22",
+      "from": "linhai",
+      "to": "templo_bambu",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 38,
+      "base_hours": 17,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_23",
+      "from": "nomade_leste",
+      "to": "portao_central",
+      "bidirectional": true,
+      "terrain_type": "steppe_desert",
+      "distance_tiles": 12,
+      "base_hours": 5,
+      "movement_cost_multiplier": 1.3,
+      "danger_rate_per_hour": 17,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_24",
+      "from": "nomade_leste",
+      "to": "nomade_oeste",
+      "bidirectional": true,
+      "terrain_type": "steppe_desert",
+      "distance_tiles": 32,
+      "base_hours": 14,
+      "movement_cost_multiplier": 1.25,
+      "danger_rate_per_hour": 19,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_25",
+      "from": "nomade_oeste",
+      "to": "portao_dragao",
+      "bidirectional": true,
+      "terrain_type": "steppe_desert",
+      "distance_tiles": 11,
+      "base_hours": 5,
+      "movement_cost_multiplier": 1.3,
+      "danger_rate_per_hour": 17,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_26",
+      "from": "observatorio_nove_ceus",
+      "to": "ponte_mare",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 6,
+      "base_hours": 4,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_27",
+      "from": "ponte_mare",
+      "to": "santuarios_bambu",
+      "bidirectional": true,
+      "terrain_type": "plains_road",
+      "distance_tiles": 6,
+      "base_hours": 4,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 10,
+      "chokepoint": false,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_28",
+      "from": "portao_central",
+      "to": "portao_dragao",
+      "bidirectional": true,
+      "terrain_type": "wall_patrol_road",
+      "distance_tiles": 25,
+      "base_hours": 11,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 13,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    },
+    {
+      "id": "e1_29",
+      "from": "portao_central",
+      "to": "torre_mar",
+      "bidirectional": true,
+      "terrain_type": "wall_patrol_road",
+      "distance_tiles": 26,
+      "base_hours": 12,
+      "movement_cost_multiplier": 1.0,
+      "danger_rate_per_hour": 13,
+      "chokepoint": true,
+      "allowed_movement": [
+        "ground",
+        "cavalry",
+        "flying"
+      ]
+    }
+  ]
+}

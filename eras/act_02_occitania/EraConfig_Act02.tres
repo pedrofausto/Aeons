@@ -40,6 +40,13 @@
 [ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_beziers.tres" id="5_beziers"]
 [ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_tarascon.tres" id="5_tarascon"]
 [ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_montsegur.tres" id="5_montsegur"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_vinhedos_lauragais.tres" id="5_vinhedos_lauragais"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_abadia_saint_hilaire.tres" id="5_abadia_saint_hilaire"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_abadia_fronteira.tres" id="5_abadia_fronteira"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_aldeias_baixas.tres" id="5_aldeias_baixas"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_passo_neves.tres" id="5_passo_neves"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_porto_delta.tres" id="5_porto_delta"]
+[ext_resource type="Resource" path="res://eras/act_02_occitania/map/node_enseada_penhascos.tres" id="5_enseada_penhascos"]
 [ext_resource type="Resource" path="res://eras/act_02_occitania/classes/portador_consolamentum.tres" id="6_portador_consolamentum"]
 [ext_resource type="Resource" path="res://eras/act_02_occitania/classes/tarasca.tres" id="6_tarasca"]
 [ext_resource type="Resource" path="res://eras/act_02_occitania/classes/eco_beziers.tres" id="6_eco_beziers"]
@@ -79,7 +86,7 @@ color_neutral = Color(0.6, 0.58, 0.5, 1)
 color_background = Color(0.08, 0.08, 0.11, 1)
 color_road = Color(0.5, 0.45, 0.38, 1)
 enable_siege_water_rule = true
-map_nodes = Array[ExtResource("3_nodescript")]([ExtResource("5_castelo_cabaret"), ExtResource("5_burgo_sao_vicente"), ExtResource("5_pontes_aude"), ExtResource("5_cite_carcassonne"), ExtResource("5_toulouse"), ExtResource("5_montagne_noire"), ExtResource("5_beziers"), ExtResource("5_tarascon"), ExtResource("5_montsegur")])
+map_nodes = Array[ExtResource("3_nodescript")]([ExtResource("5_castelo_cabaret"), ExtResource("5_burgo_sao_vicente"), ExtResource("5_pontes_aude"), ExtResource("5_cite_carcassonne"), ExtResource("5_toulouse"), ExtResource("5_montagne_noire"), ExtResource("5_beziers"), ExtResource("5_tarascon"), ExtResource("5_montsegur"), ExtResource("5_vinhedos_lauragais"), ExtResource("5_abadia_saint_hilaire"), ExtResource("5_abadia_fronteira"), ExtResource("5_aldeias_baixas"), ExtResource("5_passo_neves"), ExtResource("5_porto_delta"), ExtResource("5_enseada_penhascos")])
 unit_classes = Array[ExtResource("3_classscript")]([ExtResource("6_sergent_darmes"), ExtResource("6_faydit"), ExtResource("6_cavaleiro_hospitalario"), ExtResource("6_routier"), ExtResource("6_lanceiro_escudeiro"), ExtResource("6_chevalier_languedoc"), ExtResource("6_quebra_muralhas"), ExtResource("6_arbaletrier"), ExtResource("6_batedor_pireneus"), ExtResource("6_sicario_inquisitorial"), ExtResource("6_erudito_boticario"), ExtResource("6_alquimista_hermetico"), ExtResource("6_ocultista"), ExtResource("6_irmao_caridade"), ExtResource("6_parfait"), ExtResource("6_inquisidor"), ExtResource("6_trovador"), ExtResource("6_menestrel_resistencia"), ExtResource("6_arauto_cruzada"), ExtResource("6_portador_consolamentum"), ExtResource("6_tarasca"), ExtResource("6_eco_beziers"), ExtResource("6_lobo_gigante"), ExtResource("6_urso_montanha")])
 starting_squads = Array[ExtResource("3_squadscript")]([ExtResource("4_squad")])
 enemy_patrols = Array[ExtResource("3_squadscript")]([ExtResource("7_patrol")])
@@ -87,6 +94,8 @@ encounter_tables = Array[Resource]([ExtResource("8_encounters"), ExtResource("8_
 max_roaming_squads = 2
 item_catalog = Array[ExtResource("9_itemscript")]([ExtResource("9_pergaminho"), ExtResource("9_cinza"), ExtResource("9_broadsword"), ExtResource("9_cathar_codex"), ExtResource("9_monastic_codex"), ExtResource("9_crusader_shield"), ExtResource("9_pilgrim_cloak"), ExtResource("9_faydit_cloak")])
 map_texture = ExtResource("10_map")
+map_canvas_size = Vector2(4800, 2700)
+cartography_json_path = "res://eras/act_02_occitania/map/cartography_act02.json"
 battle_backdrop = ExtResource("10_battle")
 xp_per_victory = 90
 xp_per_defeat = 25

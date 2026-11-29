@@ -155,6 +155,9 @@ func _set_map_visible(value: bool) -> void:
 	map.visible = value
 	(map.get_node("%HUDLayer") as CanvasLayer).visible = value
 	(map.get_node("%BackgroundLayer") as CanvasLayer).visible = value
+	var cam := map.get_node_or_null("%MapCamera") as Camera2D
+	if cam != null:
+		cam.enabled = value
 
 
 ## Nó aliado mais próximo para recuo após derrota.

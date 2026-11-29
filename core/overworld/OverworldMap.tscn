@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://core/overworld/EquipmentPanel.gd" id="8_equip"]
 [ext_resource type="Script" path="res://core/ui/OptionsPanel.gd" id="9_opts"]
 [ext_resource type="Script" path="res://core/ui/SaveLoadModal.gd" id="10_save"]
+[ext_resource type="Script" path="res://core/overworld/MapCamera.gd" id="11_cam"]
+[ext_resource type="Script" path="res://core/overworld/DangerMeter.gd" id="12_danger"]
 
 [node name="OverworldMap" type="Node2D"]
 script = ExtResource("1_map")
@@ -28,18 +30,21 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.07, 0.1, 0.09, 1)
 
-[node name="MapArt" type="TextureRect" parent="BackgroundLayer"]
+[node name="MapArt" type="Sprite2D" parent="."]
 unique_name_in_owner = true
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 6
-modulate = Color(0.5, 0.5, 0.5, 1)
+z_index = -100
+texture_filter = 1
+centered = false
+modulate = Color(0.78, 0.78, 0.78, 1)
+
+[node name="MapCamera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("11_cam")
+
+[node name="DangerMeter" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("12_danger")
 
 [node name="Roads" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -150,6 +155,57 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 13
 text = "▶"
+
+[node name="ZoomInButton" type="Button" parent="HUDLayer/HUD"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 26)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38
+offset_top = -132
+offset_right = -10
+offset_bottom = -106
+grow_horizontal = 0
+grow_vertical = 0
+text = "+"
+
+[node name="ZoomOutButton" type="Button" parent="HUDLayer/HUD"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 26)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38
+offset_top = -102
+offset_right = -10
+offset_bottom = -76
+grow_horizontal = 0
+grow_vertical = 0
+text = "−"
+
+[node name="CenterButton" type="Button" parent="HUDLayer/HUD"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 26)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38
+offset_top = -72
+offset_right = -10
+offset_bottom = -46
+grow_horizontal = 0
+grow_vertical = 0
+text = "⌖"
 
 [node name="DebugTransitionButton" type="Button" parent="HUDLayer/HUD"]
 unique_name_in_owner = true

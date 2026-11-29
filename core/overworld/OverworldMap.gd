@@ -1,18 +1,20 @@
 class_name OverworldMap
 extends Node2D
-## Mapa em tempo real com pausa tática (Space). Constrói nós e esquadrões a partir do
-## EraConfig ativo, move tokens pelo grafo e abre a BattleArena ao colidirem.
+## Mapa em tempo real com pausa tática (Space), câmera panorâmica, grafo ponderado e DangerMeter.
 
-const COLLISION_DISTANCE: float = 15.0
+const BASE_COLLISION_DISTANCE: float = 15.0
 const REST_PERCENT_PER_DAY: int = 10
 
-@export var march_speed: float = 55.0           # px/s (resolução lógica 640x360)
+@export var march_speed: float = 55.0
 @export var seconds_per_day: float = 6.0
-@export var auto_tick: bool = true              # false em testes (avança via step())
+@export var auto_tick: bool = true
 
-var nodes: Dictionary = {}                      # node_id -> MapNode
+var nodes: Dictionary = {}
 var tokens: Array[SquadToken] = []
 var selected_token: SquadToken
+var cartography: Dictionary = {}
+var edge_index: Dictionary = {}
+var world_scale: float = 1.0
 var _day_timer: float = 0.0
 
 @onready var _roads: Node2D = %Roads
@@ -22,20 +24,28 @@ var _day_timer: float = 0.0
 @onready var _director: EncounterDirector = %EncounterDirector
 @onready var spawner: RoamingSquadSpawner = %RoamingSquadSpawner
 @onready var siege_rule: SiegeWaterRule = %SiegeWaterRule
-
+@onready var camera: MapCamera = %MapCamera
+@onready var danger_meter: DangerMeter = %DangerMeter
 
 func _ready() -> void:
 	var era: EraConfig = WorldState.era_config
 	(%Background as ColorRect).color = era.color_background
-	var map_art: TextureRect = %MapArt
+	world_scale = 2.0 if era.map_canvas_size.x > 1000.0 else 1.0
+	var map_art := %MapArt as Sprite2D
 	map_art.texture = era.map_texture
 	map_art.visible = era.map_texture != null
+	if era.map_texture != null and era.map_texture.get_size().x > 0.0:
+		map_art.scale = era.map_canvas_size / era.map_texture.get_size()
+	cartography = CartographyLoader.load_json(era.cartography_json_path)
+	edge_index = CartographyLoader.index_edges(cartography)
 	_hud.pause_pressed.connect(toggle_pause)
 	_hud.debug_transition_pressed.connect(_on_debug_transition)
+	danger_meter.ambush_triggered.connect(func(tok: SquadToken, _e: Dictionary) -> void: danger_meter.spawn_ambush_if_ready(self, tok))
 	_director.setup(self)
 	spawner.setup(self)
 	siege_rule.setup(self)
 	_build_map(era)
+	camera.setup(era.map_canvas_size, selected_token.position if selected_token else era.map_canvas_size * 0.5)
 	_roads.draw.connect(_draw_roads)
 	_roads.queue_redraw()
 	_hud.show_banner("" if not era.map_nodes.is_empty() else era.era_title)
@@ -44,6 +54,7 @@ func _ready() -> void:
 	_director.check_liberations.call_deferred()
 	if OS.is_debug_build():
 		print("TEST_PASS|overworld_boot|nodes=%d|tokens=%d" % [nodes.size(), tokens.size()])
+
 func _build_map(era: EraConfig) -> void:
 	var fresh_act: bool = WorldState.captured_nodes.is_empty()
 	for data: MapNodeData in era.map_nodes:
@@ -74,7 +85,6 @@ func _build_map(era: EraConfig) -> void:
 			_select(token)
 			break
 
-
 func spawn_token(squad: SquadData) -> SquadToken:
 	var token := SquadToken.new()
 	_tokens_root.add_child(token)
@@ -83,27 +93,27 @@ func spawn_token(squad: SquadData) -> SquadToken:
 	tokens.append(token)
 	return token
 
-
-# --- Entrada ---------------------------------------------------------------
-
 func _unhandled_input(event: InputEvent) -> void:
 	if _is_busy():
 		return
 	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_SPACE:
 		toggle_pause()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and event.pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		_handle_click(get_canvas_transform().affine_inverse() * (event as InputEventMouseButton).position)
+	elif camera != null and camera.handle_input(event):
 		get_viewport().set_input_as_handled()
-	elif event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
-		_handle_click(get_canvas_transform().affine_inverse() * (event as InputEventScreenTouch).position)
-		get_viewport().set_input_as_handled()
-
+	else:
+		var click_pos: Vector2 = Vector2(-1, -1)
+		if event is InputEventMouseButton and not event.pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			click_pos = (event as InputEventMouseButton).position
+		elif event is InputEventScreenTouch and not (event as InputEventScreenTouch).pressed:
+			click_pos = (event as InputEventScreenTouch).position
+		if click_pos.x >= 0.0 and (camera == null or not camera.was_dragging()):
+			_handle_click(camera.screen_to_world(click_pos) if camera else click_pos)
+			get_viewport().set_input_as_handled()
 
 func toggle_pause() -> void:
 	if not _is_busy():
 		WorldState.set_paused(not WorldState.is_paused)
-
 
 func _handle_click(point: Vector2) -> void:
 	for token: SquadToken in tokens:
@@ -118,18 +128,16 @@ func _handle_click(point: Vector2) -> void:
 				WorldState.set_paused(false)
 			return
 
-
 func _select(token: SquadToken) -> void:
 	if selected_token:
 		selected_token.selected = false
 	selected_token = token
 	token.selected = true
 
-
-## Ordena a marcha até `target_id` pelo menor caminho do grafo (BFS determinística).
 func order_move(token: SquadToken, target_id: String) -> bool:
 	var origin: String = token.path[0] if token.is_moving() else token.squad.current_node_id
-	var route := MapGraph.find_path(_graph(), origin, target_id)
+	var route: Array[String] = MapGraph.find_weighted_path(nodes, edge_index, origin, target_id,
+		CartographyLoader.movement_category(token.squad), token.squad.march_factor(WorldState.time_of_day))
 	if route.is_empty() and origin != target_id:
 		return false
 	if origin != token.squad.current_node_id or token.is_moving():
@@ -137,13 +145,9 @@ func order_move(token: SquadToken, target_id: String) -> bool:
 	token.set_path(route)
 	return true
 
-
-# --- Marcha em tempo real -----------------------------------------------
-
 func _process(delta: float) -> void:
 	if auto_tick:
 		step(delta)
-
 
 func step(delta: float) -> void:
 	if WorldState.is_paused or _is_busy():
@@ -154,7 +158,11 @@ func step(delta: float) -> void:
 	for token: SquadToken in tokens.duplicate():
 		if token.squad.is_patrol() and not token.is_moving():
 			token.set_path(PatrolAI.next_leg(token.squad, _graph()))
-		token.advance(delta, token.march_speed(march_speed, _terrain_ahead(token)), positions)
+		var edge: Dictionary = CartographyLoader.get_edge(edge_index, token.squad.current_node_id, token.path[0]) if token.is_moving() else {}
+		var fallback: float = token.march_speed(march_speed * world_scale, _terrain_ahead(token))
+		token.advance(delta, CartographyLoader.edge_march_speed(token, edge, positions, fallback), positions)
+		if token.is_player() and not edge.is_empty() and danger_meter != null:
+			danger_meter.accumulate(token, edge, delta, WorldState.time_of_day)
 		if _is_busy():
 			return
 	_check_collisions()
@@ -183,26 +191,25 @@ func get_daily_net_income() -> int:
 	for squad: SquadData in WorldState.player_squads:
 		upkeep += squad.daily_upkeep()
 	return income - upkeep
+
 func _check_collisions() -> void:
+	var dist_limit: float = BASE_COLLISION_DISTANCE * world_scale
 	for ally: SquadToken in tokens:
 		if not ally.is_player():
 			continue
 		for foe: SquadToken in tokens:
-			if foe.squad.faction == "enemy" and ally.get_anchor().distance_to(foe.get_anchor()) <= COLLISION_DISTANCE:
+			if foe.squad.faction == "enemy" and ally.get_anchor().distance_to(foe.get_anchor()) <= dist_limit:
 				_director.start_battle(ally, foe)
 				return
-
 
 func _on_token_arrived(token: SquadToken, node_id: String) -> void:
 	if not token.is_player() or WorldState.get_node_faction(node_id) == "player":
 		return
 	for other: SquadToken in tokens:
 		if other.squad.faction == "enemy" and other.squad.current_node_id == node_id:
-			return  # Ainda defendido: a colisão resolve.
+			return
 	capture(node_id, token.squad)
 
-
-## Liberta o nó; o esquadrão libertador soma o bônus de reputação das suas classes.
 func capture(node_id: String, liberator: SquadData = null) -> void:
 	if liberator and WorldState.get_node_faction(node_id) != "player":
 		WorldState.change_support(liberator.liberation_bonus())
@@ -210,7 +217,6 @@ func capture(node_id: String, liberator: SquadData = null) -> void:
 	(nodes[node_id] as MapNode).set_faction("player")
 	_director.check_liberations()
 	_director.check_victory()
-
 
 func _terrain_ahead(token: SquadToken) -> String:
 	var next_id: String = token.path[0] if token.is_moving() else token.squad.current_node_id
@@ -223,27 +229,18 @@ func _graph() -> Dictionary:
 func _is_busy() -> bool:
 	return _director.is_busy()
 func _draw_roads() -> void:
-	MapGraph.draw_roads(_roads, nodes, WorldState.era_config)
+	MapGraph.draw_roads(_roads, nodes, WorldState.era_config, edge_index)
 func remove_token(token: SquadToken) -> void:
 	tokens.erase(token)
 	if selected_token == token:
 		selected_token = null
 	token.queue_free()
-
-
-## Chamado pelo EncounterDirector depois que a BattleArena fecha.
 func on_encounter_resolved() -> void:
 	_director.check_victory()
 	_hud.refresh()
-
-
 func show_banner(text: String, seconds: float = 0.0) -> void:
 	_hud.show_banner(text, seconds)
-
-
-## Debug (apenas desenvolvimento): "Derrota Falsa" -> arquiva o ato e recarrega o mapa.
 func _on_debug_transition() -> void:
-	if _is_busy():
-		return
-	EssenceState.archive_act_and_reset_visible(WorldState.current_act)
-	get_tree().reload_current_scene()
+	if not _is_busy():
+		EssenceState.archive_act_and_reset_visible(WorldState.current_act)
+		get_tree().reload_current_scene()
