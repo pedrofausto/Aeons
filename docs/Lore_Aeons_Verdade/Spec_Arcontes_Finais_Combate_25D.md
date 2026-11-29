@@ -49,3 +49,38 @@
   - Fundo astral (`Z -200`, parallax `0.2x` e `0.45x`): nuvens densas e anéis/astrolábios gigantes girando lentamente.
   - Piso base (`Z -50`) e elevação (`Z -40`): lajes de obsidiana rachada, círculos astrais ciano, degraus de pedra e altar do chefe.
   - Halos & sombras (`Z -10`), Entidades & pilares com `y_sort_enabled` (`Z 0`, braseiros com `LightOccluder2D`), VFX & `PointLight2D` (`Z +40`) e primeiro plano (`Z +100`, parallax `1.25x`).
+
+---
+
+## 5. Arconte Secreto: `00_yaldabaoth` — Yaldabaoth (O Demiurgo)
+- **Papel narrativo e de combate:** Entidade Suprema acima das 7 esferas, chefe secreto de **3 fases** no clímax do Ato V (oculto da Tela Inicial e dos Atos I–IV).
+- **Face e conceito:** Cabeça de Leão e Corpo de Serpente — *Onipotência Cega ("Não há outro deus além de mim")*.
+- **Atributos base (`3×2`):** `HP 420 · Moral 150 · ATQ 42 · DEF 32 · INT 44 · AGI 26`
+- **Habilidades `3×2`:**
+  - **Fileira da Frente:** *Decreto Leonino* (`LIGHT`)
+  - **Fileira de Trás:** *Colapso das Cinco Camadas* (`ARCANE`)
+- **Artes extraídas (Ato V):**
+  - Retrato principal: `eras/act_05_technocracy/art/archons/00_yaldabaoth/yaldabaoth_portrait.jpg`
+  - Spritesheet multi-pose: `eras/act_05_technocracy/art/archons/00_yaldabaoth/yaldabaoth_spritesheet.jpg`
+  - Silhueta (uso exclusivo Ato V): `eras/act_05_technocracy/art/archons/00_yaldabaoth/yaldabaoth_silhouette.jpg`
+
+---
+
+## 6. Atributos Base e Habilidades `3×2` dos Sete Arcontes (Referência Ato V)
+*(Preservados os IDs canônicos `02_eloaiou` e `07_sabbede`. Os elementos `PIERCE` e `ARCANE` ficam registrados como referência de design do Ato V sem alterar `core/combat/SkillMath.gd`.)*
+
+| ID Canônico | HP | Moral | ATQ | DEF | INT | AGI | Habilidade Frente | Habilidade Trás |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| `01_athoth` | 220 | 110 | 24 | 22 | 30 | 18 | *Cajado da Mansidão* (`SPIRITUAL`) | *Misericórdia Anestésica* (`LIGHT`) |
+| `02_eloaiou` | 240 | 105 | 26 | 28 | 28 | 16 | *Jugo de Pedra Rúnica* (`SIEGE`) | *Cálculo do Destino Falso* (`ARCANE`) |
+| `03_astaphaios` | 215 | 100 | 32 | 18 | 24 | 28 | *Garras do Fanatismo* (`SHADOW`) | *Riso da Tempestade* (`SHADOW`) |
+| `04_yao` | 265 | 115 | 30 | 26 | 32 | 22 | *Presas da Sétupla Tirania* (`PIERCE`) | *Domínio do Eclipse* (`SHADOW`) |
+| `05_sabaoth` | 280 | 125 | 36 | 30 | 26 | 20 | *Corte da Lâmina Ondulada* (`SIEGE`) | *Julgamento do Arrependido* (`PURIFY`) |
+| `06_adonin` | 230 | 115 | 22 | 22 | 36 | 24 | *Édito do Tomo Fechado* (`ARCANE`) | *Selo do Ciúme* (`SHADOW`) |
+| `07_sabbede` | 295 | 130 | 28 | 28 | 38 | 20 | *Chama Cegante do Trono* (`FIRE`) | *Supernova do Falso Entendimento* (`LIGHT`) |
+
+---
+
+## 7. Artes Conceituais de Meta-Lore (`docs/Lore_Aeons_Verdade/art_concepts/`)
+- `docs/Lore_Aeons_Verdade/art_concepts/concept_wanderer_citadel.jpg` — Andarilho solitário em penhasco observando cidadela enevoada sob tempestade.
+- `docs/Lore_Aeons_Verdade/art_concepts/concept_five_protagonists_rings.jpg` — Os 5 protagonistas dos Atos I–V diante dos anéis concêntricos de astrolábio (uso estrito fora dos Atos I–IV por sigilo narrativo).
