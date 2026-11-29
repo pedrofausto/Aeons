@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="ArchonBossData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://eras/act_05_technocracy/art/archons/00_yaldabaoth/boss_act05_demiurge_sheet_4x2.jpg" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_boss")
+boss_id = &"act5_yaldabaoth_demiurge"
+display_name = "Yaldabaoth"
+title_epithet = "O Demiurgo — Soberano das Cinco Eras"
+era_id = 5
+combat_domain = 2
+max_hp = 1500
+max_morale = 180
+attack_power = 72
+arcane_tech_power = 88
+physical_defense = 38
+ideological_defense = 42
+initiative = 18
+alignment = 0
+counter_revolutionary_mult = 1.2
+counter_pacifist_mult = 1.2
+archon_distortion_intensity = 1.0
+front_row_action = {
+"id": "lion_decree",
+"is_arcane": true,
+"morale_damage": 24,
+"name": "Decreto Leonino",
+"power_mult": 1.15,
+"status_effect": "neural_lock",
+"target_scope": "front"
+}
+back_row_action = {
+"id": "fracture_lance",
+"is_arcane": true,
+"morale_damage": 28,
+"name": "Lança da Fratura",
+"power_mult": 1.1,
+"target_scope": "column"
+}
+phase_protocols = Array[Dictionary]([{
+"id": "five_eras_collapse",
+"is_arcane": true,
+"morale_damage": 42,
+"name": "Colapso das Cinco Eras",
+"phase": 2,
+"power_mult": 1.35,
+"status_effect": "reality_desync",
+"target_scope": "all",
+"telegraph_text": "Ecos das quatro eras anteriores convergem sobre a arena."
+}, {
+"id": "blind_throne_judgment",
+"is_arcane": true,
+"morale_damage": 65,
+"name": "Julgamento do Trono Cego",
+"phase": 3,
+"power_mult": 1.6,
+"target_scope": "all",
+"telegraph_text": "Não há outro deus além de mim — o próprio horizonte se parte."
+}])
+triggers_false_defeat = false
+true_victory_timeline_id = &"act5_archon_shattered"
+essence_echo_key = &"act05_final_shattered"
+essence_echo_note = "O trono cego foi estilhaçado e a memória das cinco eras libertada."
+sprite_texture = ExtResource("2_sheet")
+accent_light_color = Color(0.32, 0.92, 0.98, 1)
+phase_shift_light_color = Color(0.96, 0.78, 0.34, 1)
+hframes = 4
+vframes = 2
+idle_row = 0
+attack_row = 1
+idle_fps = 7.0
+attack_fps = 12.0
+attack_impact_frame = 2
+face_left_in_battle = true
+false_defeat_quote = ""

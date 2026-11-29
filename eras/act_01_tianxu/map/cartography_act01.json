@@ -455,23 +455,6 @@
       ]
     },
     {
-      "id": "e1_09",
-      "from": "cais_neblina",
-      "to": "forte_regencia",
-      "bidirectional": true,
-      "terrain_type": "plains_road",
-      "distance_tiles": 26,
-      "base_hours": 12,
-      "movement_cost_multiplier": 1.0,
-      "danger_rate_per_hour": 10,
-      "chokepoint": false,
-      "allowed_movement": [
-        "ground",
-        "cavalry",
-        "flying"
-      ]
-    },
-    {
       "id": "e1_10",
       "from": "cais_neblina",
       "to": "gruta_jade",
@@ -502,23 +485,6 @@
       "allowed_movement": [
         "ground",
         "naval",
-        "flying"
-      ]
-    },
-    {
-      "id": "e1_12",
-      "from": "cais_neblina",
-      "to": "torre_mar",
-      "bidirectional": true,
-      "terrain_type": "plains_road",
-      "distance_tiles": 20,
-      "base_hours": 9,
-      "movement_cost_multiplier": 1.0,
-      "danger_rate_per_hour": 10,
-      "chokepoint": false,
-      "allowed_movement": [
-        "ground",
-        "cavalry",
         "flying"
       ]
     },

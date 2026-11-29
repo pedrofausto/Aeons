@@ -51,6 +51,8 @@ O projeto combina a macro-exploração estratégica em tempo real com pausa (*Og
     *   Legibilidade tática rápida por silhueta, postura de guarda e equipamento (ex.: Youxia com manto jade e *jian*, Alabardeiro Ji com armadura lamelar bronze-dourada, Fangshi com túnica índigo e talismãs).
 *   **Estados de Animação Obrigatórios:**
     *   `Idle_Combat`, `Walk/Dash_Tactical`, `Attack_Melee` (antecipação, golpe e retorno), `Attack_Ranged/Cast`, `Hit_Recoil`, `Guard/Parry`, `KO/Downed` e `Victory`.
+*   **Retratos de Diálogo HD (Perfis em Destaque):**
+    *   Em cenas de diálogo, interlúdios e salas de localidade, seguir integralmente [`Spec_Retratos_Dialogo_HD_Ogre_Battle.md`](Spec_Retratos_Dialogo_HD_Ogre_Battle.md) (busto `3/4` de `128×128 px` com mãos e adereços em cena, folha `4×1` de expressões e destaque do falante ativo).
 
 ### 2.3. Arquitetura de UI/UX (Interface e Experiência do Usuário)
 *   **Diegese e Feedback Visual:**

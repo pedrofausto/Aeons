@@ -45,5 +45,6 @@
 
 ## 4. Diretivas Táticas e Fluxo de Combate (`BattleArena`)
 - **Tela de Pré-Confronto:** exibe líderes, terreno, horário (Dia/Noite) e modificadores ativos.
+- **Retratos de Diálogo HD:** em cenas de diálogo e interlúdio (`InterludeRoom` / `LocationRoom`), seguir [`Spec_Retratos_Dialogo_HD_Ogre_Battle.md`](Spec_Retratos_Dialogo_HD_Ogre_Battle.md) (`128×128 px` busto `3/4` com mãos/adereços, folha `4×1` de expressões e destaque do falante ativo).
 - **Diretivas de Esquadrão (`TacticalOrder`):** *Sem Ordem*, *Focar Líder*, *Focar Fraco*, *Poupar/Render*, *Defender*.
 - **Parâmetros de Referência de Balanço:** confrontos equilibrados calibrados para durar `2 a 4` ciclos completos de turno; taxa base de recrutamento pós-batalha de `15%` (até `45%` com liderança de alto `CHA`).

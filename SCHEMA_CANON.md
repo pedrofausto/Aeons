@@ -328,6 +328,7 @@ Nova chave só com suporte em `WorldState.apply_effects`/`InterludeController` +
   `core/overworld/OffmapStrikeManager.gd` (barragens/transmissões), gancho `pre_round_hook` no `CombatResolver` e o
   status `SUPPRESSED` (perde iniciativa), shaders `core/interlude/shaders/rain_overlay_2d.gdshader` e
   `searchlight_cone.gdshader` (`canvas_item` simples, sem leitura de tela).
+- **Retratos de Diálogo HD (reservado — `docs/references/Spec_Retratos_Dialogo_HD_Ogre_Battle.md`):** `UnitClassData.dialogue_portrait_texture: Texture2D`, `MapNodeData.location_npc_portrait: Texture2D`, `EraConfig.dialogue_portraits: Dictionary` e `core/interlude/DialoguePortraitStage.gd` (`4×1` expressões + destaque do falante ativo).
 
 ---
 

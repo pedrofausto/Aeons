@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MapNodeData" format=3]
 
 [ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/environments/bg_pengming_observatory.png" id="99_bg"]
 [ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/nodes/node_sea_port.png" id="99_icon"]
 
 [resource]
@@ -14,5 +15,6 @@ terrain = "river"
 required_for_victory = false
 gold_per_tick = 20
 map_position = Vector2(3380, 580)
-neighbors = Array[String](["cais_neblina", "acampamento_norte", "portao_central"])
+neighbors = Array[String](["acampamento_norte", "portao_central"])
 map_icon = ExtResource("99_icon")
+location_backdrop = ExtResource("99_bg")

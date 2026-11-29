@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="ArchonBossData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/bosses/boss_act02_sheet_4x2.jpg" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_boss")
+boss_id = &"act2_abade_arnaut"
+display_name = "Abade Arnaut"
+title_epithet = "Inquisidor da Pira de Ferro"
+era_id = 2
+combat_domain = 0
+max_hp = 820
+max_morale = 120
+attack_power = 54
+arcane_tech_power = 56
+physical_defense = 28
+ideological_defense = 30
+initiative = 12
+alignment = 15
+counter_revolutionary_mult = 1.05
+counter_pacifist_mult = 1.25
+archon_distortion_intensity = 0.2
+front_row_action = {
+"id": "anathema_censer",
+"is_arcane": false,
+"morale_damage": 22,
+"name": "Turíbulo do Anátema",
+"power_mult": 1.15,
+"status_effect": "heresy_mark",
+"target_scope": "front"
+}
+back_row_action = {
+"id": "crusade_anathema",
+"is_arcane": true,
+"morale_damage": 32,
+"name": "Anátema da Cruzada",
+"power_mult": 1.0,
+"target_scope": "all"
+}
+phase_protocols = Array[Dictionary]([{
+"id": "montsegur_pyre",
+"is_arcane": true,
+"morale_damage": 42,
+"name": "Fogueira de Montségur",
+"phase": 2,
+"power_mult": 1.35,
+"status_effect": "inquisition_fire",
+"target_scope": "all",
+"telegraph_text": "O cheiro de incenso e ferro incandescente toma a encosta."
+}])
+triggers_false_defeat = true
+false_defeat_timeline_id = &"act2_montsegur_pyre"
+essence_echo_key = &"act02_montsegur_spark_escaped"
+essence_echo_note = "A pira consumiu as pedras de Montségur, mas a centelha da dúvida sobreviveu."
+sprite_texture = ExtResource("2_sheet")
+accent_light_color = Color(0.92, 0.28, 0.18, 1)
+phase_shift_light_color = Color(1, 0.35, 0.12, 1)
+hframes = 4
+vframes = 2
+idle_row = 0
+attack_row = 1
+idle_fps = 5.5
+attack_fps = 11.0
+attack_impact_frame = 2
+face_left_in_battle = true
+false_defeat_quote = "As cinzas da pedra apagam vossos nomes; nenhuma centelha escapa da matéria."

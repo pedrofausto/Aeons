@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MapNodeData" format=3]
 
 [ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/environments/bg_tarascon_marshes.png" id="99_bg"]
 [ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/nodes/node_marsh.png" id="99_icon"]
 
 [resource]
@@ -16,3 +17,4 @@ gold_per_tick = 25
 map_position = Vector2(4460, 1580)
 neighbors = Array[String](["abadia_fronteira", "tarascon", "beziers"])
 map_icon = ExtResource("99_icon")
+location_backdrop = ExtResource("99_bg")

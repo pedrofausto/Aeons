@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="ArchonBossData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/bosses/boss_act01_sheet_4x2.jpg" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_boss")
+boss_id = &"act1_chancellor_gao"
+display_name = "Chanceler Gao Shen"
+title_epithet = "Regente do Selo de Ferro"
+era_id = 1
+combat_domain = 0
+max_hp = 680
+max_morale = 100
+attack_power = 48
+arcane_tech_power = 42
+physical_defense = 24
+ideological_defense = 20
+initiative = 11
+alignment = 20
+counter_revolutionary_mult = 1.25
+counter_pacifist_mult = 1.05
+archon_distortion_intensity = 0.1
+front_row_action = {
+"id": "bronze_mandate_arc",
+"is_arcane": false,
+"morale_damage": 16,
+"name": "Arco do Mandato de Bronze",
+"power_mult": 1.2,
+"target_scope": "front"
+}
+back_row_action = {
+"id": "iron_seal_edict",
+"is_arcane": true,
+"morale_damage": 24,
+"name": "Édito do Selo de Ferro",
+"power_mult": 0.95,
+"target_scope": "all"
+}
+phase_protocols = Array[Dictionary]([{
+"id": "closed_vault_eclipse",
+"is_arcane": true,
+"morale_damage": 35,
+"name": "Eclipse da Abóbada Fechada",
+"phase": 2,
+"power_mult": 1.4,
+"target_scope": "all",
+"telegraph_text": "Os sinos da capital congelam num clarão de bronze."
+}])
+triggers_false_defeat = true
+false_defeat_timeline_id = &"act1_tiandu_eclipse"
+essence_echo_key = &"act01_celestial_vault_sealed"
+essence_echo_note = "O regente foi vencido, mas o céu sobre Tiandu fechou-se antes da libertação."
+sprite_texture = ExtResource("2_sheet")
+accent_light_color = Color(0.95, 0.72, 0.22, 1)
+phase_shift_light_color = Color(1, 0.82, 0.35, 1)
+hframes = 4
+vframes = 2
+idle_row = 0
+attack_row = 1
+idle_fps = 5.5
+attack_fps = 10.0
+attack_impact_frame = 2
+face_left_in_battle = true
+false_defeat_quote = "O selo imperial permanece inteiro; o céu sobre o vale não cede a rebeliões."

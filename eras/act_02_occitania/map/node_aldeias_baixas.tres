@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MapNodeData" format=3]
 
 [ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/environments/bg_carcassonne_walls.png" id="99_bg"]
 [ext_resource type="Texture2D" path="res://eras/act_02_occitania/art/nodes/node_occitan_city.png" id="99_icon"]
 
 [resource]
@@ -16,3 +17,4 @@ gold_per_tick = 15
 map_position = Vector2(1100, 1940)
 neighbors = Array[String](["toulouse", "burgo_sao_vicente", "passo_neves"])
 map_icon = ExtResource("99_icon")
+location_backdrop = ExtResource("99_bg")

@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="ArchonBossData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://eras/act_03_ash_and_steel/art/bosses/boss_act03_sheet_4x2.jpg" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_boss")
+boss_id = &"act3_marechal_von_krell"
+display_name = "Marechal Von Krell"
+title_epithet = "Marechal de Ferro e Cinza"
+era_id = 3
+combat_domain = 0
+max_hp = 980
+max_morale = 130
+attack_power = 66
+arcane_tech_power = 48
+physical_defense = 36
+ideological_defense = 24
+initiative = 10
+alignment = 15
+counter_revolutionary_mult = 1.15
+counter_pacifist_mult = 1.15
+archon_distortion_intensity = 0.3
+front_row_action = {
+"id": "trench_barrage",
+"is_arcane": false,
+"morale_damage": 18,
+"name": "Barragem de Trincheira",
+"power_mult": 1.2,
+"status_effect": "SUPPRESSED",
+"target_scope": "front"
+}
+back_row_action = {
+"id": "heavy_artillery_fire",
+"is_arcane": false,
+"morale_damage": 24,
+"name": "Fogo de Artilharia Pesada",
+"power_mult": 1.05,
+"target_scope": "all"
+}
+phase_protocols = Array[Dictionary]([{
+"id": "steel_and_gas_storm",
+"is_arcane": true,
+"morale_damage": 36,
+"name": "Tempestade de Aço e Gás",
+"phase": 2,
+"power_mult": 1.3,
+"status_effect": "SUPPRESSED",
+"suppression_penalty": 4,
+"target_scope": "all",
+"telegraph_text": "Sirenes de artilharia cobrem toda a linha de trincheiras."
+}])
+triggers_false_defeat = true
+false_defeat_timeline_id = &"act3_citadel_collapse"
+essence_echo_key = &"act03_trench_silence_broken"
+essence_echo_note = "O posto de comando ruiu sob a explosão, silenciando o fronte."
+sprite_texture = ExtResource("2_sheet")
+accent_light_color = Color(0.95, 0.62, 0.24, 1)
+phase_shift_light_color = Color(1, 0.55, 0.18, 1)
+hframes = 4
+vframes = 2
+idle_row = 0
+attack_row = 1
+idle_fps = 6.0
+attack_fps = 12.0
+attack_impact_frame = 1
+face_left_in_battle = true
+false_defeat_quote = "A engrenagem industrial não sangra; ela apenas recruta a próxima geração."

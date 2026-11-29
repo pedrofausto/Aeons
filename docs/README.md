@@ -4,6 +4,7 @@
 |---|---|---|
 | `Lore_Simulacros/` | Atlas dos Atos I–III e matriz de classes **sem spoilers** | Única fonte permitida ao escrever diálogos/UI dos Atos I–IV. |
 | `Lore_Aeons_Verdade/` | Documentos completos, Espelho dos Três Centros, arquitetura de referência | Usar **apenas** ao programar `EssenceState.gd` e o Ato V. |
+| `references/` | Especificações de arte e sistemas (`Spec_Retratos_Dialogo_HD_Ogre_Battle.md`, mapas estendidos, ciclo da tela inicial, arena 2.5D) | Referência canônica de direção de arte e programação. |
 
 - Os `.md` foram convertidos dos HTML originais de world building (imagens omitidas).
 - As versões de `Lore_Simulacros/` removem linhas com termos proibidos; o teste

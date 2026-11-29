@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MapNodeData" format=3]
 
 [ext_resource type="Script" path="res://core/data/MapNodeData.gd" id="1_node"]
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/environments/act1_hanmen_pass.jpg" id="99_bg"]
 [ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/nodes/node_mountain_pass.png" id="99_icon"]
 
 [resource]
@@ -16,3 +17,4 @@ gold_per_tick = 20
 map_position = Vector2(1380, 700)
 neighbors = Array[String](["hanmen_gate", "guarnicao_oeste", "portao_central", "nomade_oeste"])
 map_icon = ExtResource("99_icon")
+location_backdrop = ExtResource("99_bg")

@@ -100,7 +100,19 @@ enum CombatDomain {
 @export var sprite_texture: Texture2D
 @export var normal_map_texture: Texture2D ## Gerado no Laigter para reagir a PointLight2D
 @export var accent_light_color: Color = Color(0.95, 0.72, 0.32, 1.0)
+@export var phase_shift_light_color: Color = Color(1.0, 0.72, 0.28, 1.0)
 @export var boss_music_track_id: StringName = &"bgm_act1_archon"
+
+@export_group("Animação 4x2 (Opcional)")
+@export var hframes: int = 4
+@export var vframes: int = 2
+@export var idle_row: int = 0
+@export var attack_row: int = 1
+@export var idle_fps: float = 6.0
+@export var attack_fps: float = 10.0
+@export var attack_impact_frame: int = 2
+@export var face_left_in_battle: bool = true
+@export_multiline var false_defeat_quote: String = ""
 
 
 func get_protocol_for_phase(phase_number: int) -> Dictionary:

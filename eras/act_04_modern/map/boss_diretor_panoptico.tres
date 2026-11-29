@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="ArchonBossData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/ArchonBossData.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://eras/act_04_modern/art/bosses/boss_act04_sheet_4x2.jpg" id="2_sheet"]
+
+[resource]
+script = ExtResource("1_boss")
+boss_id = &"act4_diretor_panoptico"
+display_name = "Diretor do Panóptico"
+title_epithet = "Diretor do Consenso"
+era_id = 4
+combat_domain = 1
+max_hp = 1100
+max_morale = 140
+attack_power = 58
+arcane_tech_power = 74
+physical_defense = 30
+ideological_defense = 38
+initiative = 16
+alignment = 10
+counter_revolutionary_mult = 1.1
+counter_pacifist_mult = 1.25
+archon_distortion_intensity = 0.5
+front_row_action = {
+"id": "telemetry_sweep",
+"is_arcane": true,
+"morale_damage": 24,
+"name": "Varredura de Telemetria",
+"power_mult": 1.0,
+"status_effect": "doxxed_target",
+"target_scope": "back"
+}
+back_row_action = {
+"id": "signal_lockdown",
+"is_arcane": true,
+"morale_damage": 28,
+"name": "Bloqueio de Sinal",
+"power_mult": 1.05,
+"target_scope": "all"
+}
+phase_protocols = Array[Dictionary]([{
+"id": "narrative_blackout",
+"is_arcane": true,
+"morale_damage": 40,
+"name": "Apagão de Narrativa",
+"phase": 2,
+"power_mult": 1.25,
+"status_effect": "signal_jammed",
+"target_scope": "all",
+"telegraph_text": "Todas as frequências da cidade caem em silêncio sincronizado."
+}])
+triggers_false_defeat = true
+false_defeat_timeline_id = &"act4_panopticon_blackout"
+essence_echo_key = &"act04_panopticon_signal_leaked"
+essence_echo_note = "Os servidores da torre apagaram o rastro público antes da queda."
+sprite_texture = ExtResource("2_sheet")
+accent_light_color = Color(0.22, 0.82, 0.92, 1)
+phase_shift_light_color = Color(0.15, 0.95, 1, 1)
+hframes = 4
+vframes = 2
+idle_row = 0
+attack_row = 1
+idle_fps = 6.5
+attack_fps = 12.0
+attack_impact_frame = 2
+face_left_in_battle = true
+false_defeat_quote = "Você não foi derrotado pela força — sua identidade foi simplesmente desindexada."
