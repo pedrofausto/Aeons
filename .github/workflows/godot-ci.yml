@@ -32,5 +32,5 @@ jobs:
       - name: Boot do jogo (regra 4 — --quit-after 60 emite TEST_PASS)
         run: |
           xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" $GODOT_ARGS --path . --quit-after 60 2>&1 | tee /tmp/boot.log
-          grep -q "TEST_PASS|overworld_boot" /tmp/boot.log
+          grep -q "TEST_PASS|title_screen_boot" /tmp/boot.log
           ! grep -E -q "SCRIPT ERROR|ERROR:" /tmp/boot.log
