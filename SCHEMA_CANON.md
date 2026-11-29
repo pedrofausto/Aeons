@@ -37,7 +37,7 @@ res://
 ├── core/
 │   ├── autoloads/   EventBus.gd · WorldState.gd · EssenceState.gd · SaveSystem.gd · SaveSerializer.gd (NÃO "core/autoload/")
 │   ├── narrative/   archon_trial_bridge.gd (ArchonTrialBridge) · ArchonTrialService.gd
-│   ├── ui/          TitleScreen · StormBackdrop · StarfieldLayer · ArchonTrialScreen · RpgCursorArrow · ProtagonistSelect · OptionsPanel · SaveLoadModal
+│   ├── ui/          TitleScreen · StormBackdrop · StarfieldLayer · ArchonTrialScreen · RpgCursorArrow · ProtagonistSelect · OptionsPanel · SaveLoadModal · avatar/ (AvatarOptions · AvatarRig · PixelCanvas · AvatarBodyPainter · AvatarHairPainter · AvatarOutfitPainter · AvatarComposer · AvatarPreview25D)
 │   ├── data/        EraConfig · UnitClassData · UnitInstance · SquadData   (NÃO "core/resources/")
 │   │                MapNodeData · ActionSkillData · ItemData · PromotionRules
 │   ├── overworld/   OverworldMap.tscn · MapNode · SquadToken · MapGraph · MapCamera · CartographyLoader · DangerMeter · PatrolAI · EncounterDirector
@@ -108,6 +108,7 @@ fazem *clamp* e emitem `world_state_changed`.
 | `act_records` | Dictionary | `act_id → {protagonist, final_alignment, final_popular_support, final_doctrine, flags, faction_trust, false_defeat, + EraConfig.act_record_fields}` (`record_act_completion` mescla) |
 | `false_defeats` | Array[String] | ids das derrotas falsas vividas (`act2_montsegur_pyre`); `containment_level()` = 1 + tamanho |
 | `essence_lucidity` | int | 0..100 (inicia em 50; oculta até o Ato V; ajustada por `ArchonTrialBridge.apply_choice()` e serializada por `SaveSerializer`) |
+| `protagonist_profile` | Dictionary | perfil da criação (`AvatarOptions.to_profile`): `name`, `silhouette_id` (= índice do gênero, compat.), `gender` (`masculino`/`feminino`/`androgino`), `hair_style` (7 ids), `hair_color`, `eye_color` (nome: `Verde`/`Azul`/`Castanho`), `outfit` (`artista_marcial`/`robe_general`/`armadura_completa`), `outfit_color`, `victory_pose` (nome), `appearance` (índices para `AvatarComposer`). **Só estética — nunca altera atributos.** |
 
 Transição de ato: **`EssenceState.archive_act_and_reset_visible(act_id)`** = `record_act(act_id)` + reset do visível +
 próxima era (não existe `EraManager`). Sem próximo ato configurado, a Derrota Falsa chama só `record_act` e mostra

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/ui/ProtagonistSelect.gd" id="1_sel"]
 [ext_resource type="Script" path="res://core/ui/StormBackdrop.gd" id="2_storm"]
+[ext_resource type="Script" path="res://core/ui/avatar/AvatarPreview25D.gd" id="3_prev"]
 
 [node name="ProtagonistSelect" type="Control"]
 layout_mode = 3
@@ -29,101 +30,135 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220
-offset_top = -152
-offset_right = 220
-offset_bottom = 152
+offset_left = -300.0
+offset_top = -172.0
+offset_right = 300.0
+offset_bottom = 172.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 7
-
-[node name="Title" type="Label" parent="Panel/Margin/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Escolha de Protagonista"
-horizontal_alignment = 1
-
-[node name="Hint" type="Label" parent="Panel/Margin/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 8
-text = "Selecione sua silhueta, nome e postura antes de iniciar a campanha"
-horizontal_alignment = 1
-
-[node name="SilhouettesBox" type="HBoxContainer" parent="Panel/Margin/VBox"]
-unique_name_in_owner = true
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="PreviewColumn" type="VBoxContainer" parent="Panel/Margin/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AvatarPreview" type="SubViewportContainer" parent="Panel/Margin/Columns/PreviewColumn"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(200, 226)
+layout_mode = 2
+stretch = true
+script = ExtResource("3_prev")
+
+[node name="RotateRow" type="HBoxContainer" parent="Panel/Margin/Columns/PreviewColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
 alignment = 1
 
-[node name="NameRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+[node name="RotateLeft" type="Button" parent="Panel/Margin/Columns/PreviewColumn/RotateRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 18)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "◀ Q"
+
+[node name="RotateHint" type="Label" parent="Panel/Margin/Columns/PreviewColumn/RotateRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Girar · arraste"
+
+[node name="RotateRight" type="Button" parent="Panel/Margin/Columns/PreviewColumn/RotateRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 18)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "E ▶"
+
+[node name="PortraitPreview" type="TextureRect" parent="Panel/Margin/Columns/PreviewColumn"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FormColumn" type="VBoxContainer" parent="Panel/Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Panel/Margin/Columns/FormColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Criação de Protagonista"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="Panel/Margin/Columns/FormColumn"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="NameLabel" type="Label" parent="Panel/Margin/VBox/NameRow"]
+[node name="NameLabel" type="Label" parent="Panel/Margin/Columns/FormColumn/NameRow"]
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = "Nome:"
+text = "Nome"
 
-[node name="NameInput" type="LineEdit" parent="Panel/Margin/VBox/NameRow"]
+[node name="NameInput" type="LineEdit" parent="Panel/Margin/Columns/FormColumn/NameRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Shen Yue"
 max_length = 20
 
-[node name="EyeRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="EyeLabel" type="Label" parent="Panel/Margin/VBox/EyeRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 9
-text = "Olhos: Âmbar"
-
-[node name="EyesBox" type="HBoxContainer" parent="Panel/Margin/VBox/EyeRow"]
+[node name="OptionsGrid" type="GridContainer" parent="Panel/Margin/Columns/FormColumn"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
 
-[node name="PoseRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+[node name="Hint" type="Label" parent="Panel/Margin/Columns/FormColumn"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_font_sizes/font_size = 8
+modulate = Color(0.78, 0.76, 0.7, 1)
+text = "A aparência é apenas estética: nenhuma escolha altera atributos."
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="PoseLabel" type="Label" parent="Panel/Margin/VBox/PoseRow"]
+[node name="Spacer" type="Control" parent="Panel/Margin/Columns/FormColumn"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 9
-text = "Postura:"
+size_flags_vertical = 3
 
-[node name="PoseSelect" type="OptionButton" parent="Panel/Margin/VBox/PoseRow"]
-unique_name_in_owner = true
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/Columns/FormColumn"]
 layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
 alignment = 1
 
-[node name="BackButton" type="Button" parent="Panel/Margin/VBox/Buttons"]
+[node name="BackButton" type="Button" parent="Panel/Margin/Columns/FormColumn/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 26)
+custom_minimum_size = Vector2(84, 24)
 layout_mode = 2
 text = "Voltar"
 
-[node name="StartButton" type="Button" parent="Panel/Margin/VBox/Buttons"]
+[node name="RandomButton" type="Button" parent="Panel/Margin/Columns/FormColumn/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 26)
+custom_minimum_size = Vector2(84, 24)
+layout_mode = 2
+text = "Aleatório"
+
+[node name="StartButton" type="Button" parent="Panel/Margin/Columns/FormColumn/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 24)
 layout_mode = 2
 text = "Iniciar Crônica"
