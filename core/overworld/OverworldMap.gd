@@ -78,6 +78,9 @@ func _build_map(era: EraConfig) -> void:
 			var leader: UnitInstance = WorldState.player_squads[0].get_leader()
 			if leader != null:
 				leader.unit_name = String(EssenceState.protagonist_profile["name"])
+				var art := String(EssenceState.protagonist_profile.get("battle_sheet", ""))
+				leader.appearance_sheet = load(art) as Texture2D if ResourceLoader.exists(art) else leader.appearance_sheet
+				leader.appearance_hair_color = AvatarOptions.profile_hair_tint(EssenceState.protagonist_profile)
 	for squad: SquadData in WorldState.player_squads:
 		spawn_token(squad)
 	for token: SquadToken in tokens:

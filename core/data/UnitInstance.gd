@@ -19,6 +19,8 @@ const STAT_PER_LEVEL: int = 2
 @export var morale: int = -1
 ## Visual próprio (sheet 4×4) que substitui o da classe — ex.: protagonista do ato. Só cosmético.
 @export var appearance_sheet: Texture2D
+## Cor do cabelo aplicada à appearance_sheet via HairTint (alfa 0 = cor original).
+@export var appearance_hair_color: Color = Color(0, 0, 0, 0)
 
 @export_group("Equipamentos")
 @export var equipped_weapon: ItemData

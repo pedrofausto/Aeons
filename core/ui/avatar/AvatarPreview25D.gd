@@ -31,14 +31,24 @@ func _ready() -> void:
 	_build_camera()
 
 
-func set_avatar(tex: Texture2D) -> void:
+## sole_y = linha dos pés no quadro; figure_h = altura do corpo em px (padrão: avatar procedural).
+## region (opcional) recorta um quadro de uma tira de poses.
+func set_avatar(tex: Texture2D, sole_y: float = AvatarRig.SOLE_Y, figure_h: float = AvatarRig.SOLE_Y - 4.0,
+		region: Rect2 = Rect2()) -> void:
 	if _sprite == null:
 		return
 	_sprite.texture = tex
-	var h: float = tex.get_size().y
-	_sprite.pixel_size = SPRITE_HEIGHT_M / (AvatarRig.SOLE_Y - 4.0)
-	# Pés (linha SOLE_Y do quadro) exatamente sobre o piso y = 0.
-	_sprite.position.y = (h * 0.5 - AvatarRig.SOLE_Y) * -_sprite.pixel_size
+	_sprite.region_enabled = region.has_area()
+	_sprite.region_rect = region
+	var h: float = region.size.y if region.has_area() else tex.get_size().y
+	_sprite.pixel_size = SPRITE_HEIGHT_M / figure_h
+	# Pés (linha sole_y do quadro) exatamente sobre o piso y = 0.
+	_sprite.position.y = (h * 0.5 - sole_y) * -_sprite.pixel_size
+
+
+## Recolore o cabelo da arte pintada (HairTint); alfa 0 remove.
+func set_hair_tint(color: Color) -> void:
+	HairTint.apply_3d(_sprite, color)
 
 
 func rotate_camera(step_dir: int) -> void:

@@ -97,6 +97,31 @@ static func sanitize(sel: Dictionary) -> Dictionary:
 	return out
 
 
+## Arte pintada por traje (tools/protagonist_art/build_hair_variants.py):
+## <ART_ROOT><pasta>/hair_<id>_{poses,4x4,bust}.png. Traje sem pasta usa o avatar procedural.
+const ART_ROOT := "res://core/ui/art/protagonist/"
+const ART_DIRS: Dictionary = {"artista_marcial": "martial", "armadura_completa": "armor", "robe_general": "robe"}
+
+## Caminho da arte pintada para a seleção ("" se o traje não tiver arte). kind: poses|4x4|bust.
+static func art_path(sel: Dictionary, kind: String) -> String:
+	var s := sanitize(sel)
+	var dir := String(ART_DIRS.get(String(OUTFITS[s["outfit"]]["id"]), ""))
+	if dir.is_empty():
+		return ""
+	var path := "%s%s/hair_%s_%s.png" % [ART_ROOT, dir, String(HAIR_STYLES[s["hair_style"]]["id"]), kind]
+	return path if ResourceLoader.exists(path) else ""
+
+
+## Cor de cabelo para HairTint a partir do perfil (sem arte pintada → alfa 0, sem recolorir).
+static func profile_hair_tint(profile: Dictionary) -> Color:
+	if String(profile.get("battle_sheet", "")).is_empty():
+		return Color(0, 0, 0, 0)
+	for entry: Dictionary in HAIR_COLORS:
+		if String(entry["id"]) == String(profile.get("hair_color", "")):
+			return entry["color"] as Color
+	return Color(0, 0, 0, 0)
+
+
 ## Perfil gravado em EssenceState.protagonist_profile (aditivo; chaves antigas preservadas).
 static func to_profile(p_name: String, sel: Dictionary) -> Dictionary:
 	var s := sanitize(sel)
@@ -111,6 +136,7 @@ static func to_profile(p_name: String, sel: Dictionary) -> Dictionary:
 		"outfit_color": String(OUTFIT_COLORS[s["outfit_color"]]["id"]),
 		"victory_pose": VICTORY_POSES[s["pose"]],
 		"appearance": s,
+		"battle_sheet": art_path(s, "4x4"),  # "" = sem arte pintada (fica a da classe)
 	}
 
 

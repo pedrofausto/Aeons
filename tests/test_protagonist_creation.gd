@@ -61,6 +61,37 @@ func run(t: Node) -> void:
 	t.check("protagonist_profile_additive", profile.has("name") and profile.has("silhouette_id")
 		and profile.has("eye_color") and profile.has("victory_pose") and profile["gender"] == "feminino"
 		and profile["outfit"] == "armadura_completa" and AvatarOptions.from_profile(profile) == AvatarOptions.sanitize(screen.get_selection()))
+	var art_ok := true
+	for i: int in AvatarOptions.HAIR_STYLES.size():
+		for outfit: int in [0, 1, 2]:
+			for kind: String in ["poses", "4x4", "bust"]:
+				art_ok = art_ok and not AvatarOptions.art_path({"outfit": outfit, "hair_style": i}, kind).is_empty()
+	t.check("painted_hair_art_all_styles", art_ok
+		and AvatarOptions.art_path({"outfit": 2, "hair_style": 0}, "poses").contains("/armor/")
+		and AvatarOptions.art_path({"outfit": 1, "hair_style": 0}, "poses").contains("/robe/"))
+	screen.set_choice("outfit", 0)
+	screen.set_choice("hair_style", 5)
+	var stage_tex := screen.get_stage_texture()
+	var hero := AvatarOptions.to_profile("Teste", screen.get_selection())
+	t.check("martial_art_in_preview_and_profile", stage_tex != null and stage_tex.resource_path.ends_with("hair_tranca_poses.png")
+		and String(hero["battle_sheet"]).ends_with("hair_tranca_4x4.png"))
+	var masks_ok := true
+	for i: int in AvatarOptions.HAIR_STYLES.size():
+		for outfit: int in [0, 1, 2]:
+			for kind: String in ["poses", "4x4", "bust"]:
+				var art := load(AvatarOptions.art_path({"outfit": outfit, "hair_style": i}, kind)) as Texture2D
+				masks_ok = masks_ok and HairTint.has_mask(art)
+	t.check("hair_masks_all_painted_art", masks_ok)
+	screen.set_choice("hair_color", 2)
+	var portrait := screen.get_node("%PortraitPreview") as TextureRect
+	var tint_mat := portrait.material as ShaderMaterial
+	t.check("hair_tint_applied_in_creation", tint_mat != null
+		and tint_mat.get_shader_parameter("hair_color") == AvatarOptions.HAIR_COLORS[2]["color"])
+	var tinted := AvatarOptions.to_profile("Teste", screen.get_selection())
+	t.check("hair_tint_from_profile", AvatarOptions.profile_hair_tint(tinted) == AvatarOptions.HAIR_COLORS[2]["color"]
+		and AvatarOptions.profile_hair_tint({"hair_color": "ruivo"}).a == 0.0)
+	HairTint.apply_2d(portrait, portrait.texture, Color(0, 0, 0, 0))
+	t.check("hair_tint_cleared_procedural", portrait.material == null)
 	screen.queue_free()
 	await t.get_tree().process_frame
 	print("PROTAGONIST_CREATION_PASS")

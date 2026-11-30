@@ -97,6 +97,7 @@ func _build_sprite(p_flip_h: bool) -> void:
 	var target_h: float = 1.65 if unit.class_data.grid_slots >= 2 else 1.25
 	_sprite.pixel_size = target_h / maxf(frame_h, 1.0)
 	_sprite.position = Vector3(0.0, target_h * 0.5, 0.0)
+	HairTint.apply_3d(_sprite, unit.appearance_hair_color if unit.appearance_sheet != null else Color(0, 0, 0, 0))
 	add_child(_sprite)
 
 

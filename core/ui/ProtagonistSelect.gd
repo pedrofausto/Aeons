@@ -167,11 +167,28 @@ func _refresh() -> void:
 		var entry: Dictionary = AvatarOptions.table_for(key)[int(_sel[key])]
 		(_value_labels[key] as Label).text = String(entry["name"])
 	_texture = AvatarComposer.compose(_sel)
-	_preview.set_avatar(_texture)
-	var face := AtlasTexture.new()
-	face.atlas = _texture
-	face.region = AvatarComposer.face_region(_sel)
-	_portrait.texture = face
+	var poses_path := AvatarOptions.art_path(_sel, "poses")
+	if poses_path.is_empty():
+		_preview.set_avatar(_texture)
+		_preview.set_hair_tint(Color(0, 0, 0, 0))
+		HairTint.apply_2d(_portrait, null, Color(0, 0, 0, 0))
+		var face := AtlasTexture.new()
+		face.atlas = _texture
+		face.region = AvatarComposer.face_region(_sel)
+		_portrait.texture = face
+		return
+	# Arte pintada: quadro 0 (parado) da tira de poses, 256 px com pés em y=244.
+	_preview.set_avatar(load(poses_path) as Texture2D, 244.0, 214.0, Rect2(0, 0, 256, 256))
+	_portrait.texture = load(AvatarOptions.art_path(_sel, "bust")) as Texture2D
+	var hair := AvatarOptions.HAIR_COLORS[int(_sel["hair_color"])]["color"] as Color
+	_preview.set_hair_tint(hair)
+	HairTint.apply_2d(_portrait, _portrait.texture, hair)
+
+
+## Textura mostrada no palco 2.5D (arte pintada ou avatar procedural).
+func get_stage_texture() -> Texture2D:
+	var p := AvatarOptions.art_path(_sel, "poses")
+	return (load(p) as Texture2D) if not p.is_empty() else _texture
 
 
 func _on_start_pressed() -> void:

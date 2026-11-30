@@ -108,7 +108,7 @@ fazem *clamp* e emitem `world_state_changed`.
 | `act_records` | Dictionary | `act_id → {protagonist, final_alignment, final_popular_support, final_doctrine, flags, faction_trust, false_defeat, + EraConfig.act_record_fields}` (`record_act_completion` mescla) |
 | `false_defeats` | Array[String] | ids das derrotas falsas vividas (`act2_montsegur_pyre`); `containment_level()` = 1 + tamanho |
 | `essence_lucidity` | int | 0..100 (inicia em 50; oculta até o Ato V; ajustada por `ArchonTrialBridge.apply_choice()` e serializada por `SaveSerializer`) |
-| `protagonist_profile` | Dictionary | perfil da criação (`AvatarOptions.to_profile`): `name`, `silhouette_id` (= índice do gênero, compat.), `gender` (`masculino`/`feminino`/`androgino`), `hair_style` (7 ids), `hair_color`, `eye_color` (nome: `Verde`/`Azul`/`Castanho`), `outfit` (`artista_marcial`/`robe_general`/`armadura_completa`), `outfit_color`, `victory_pose` (nome), `appearance` (índices para `AvatarComposer`). **Só estética — nunca altera atributos.** |
+| `protagonist_profile` | Dictionary | perfil da criação (`AvatarOptions.to_profile`): `name`, `silhouette_id` (= índice do gênero, compat.), `gender` (`masculino`/`feminino`/`androgino`), `hair_style` (7 ids), `hair_color`, `eye_color` (nome: `Verde`/`Azul`/`Castanho`), `outfit` (`artista_marcial`/`robe_general`/`armadura_completa`), `outfit_color`, `victory_pose` (nome), `appearance` (índices para `AvatarComposer`), `battle_sheet` (caminho da sheet 4×4 pintada do estilo escolhido de qualquer um dos 3 trajes, ou `""`; vira `UnitInstance.appearance_sheet` do líder no Ato I). **Só estética — nunca altera atributos.** |
 
 Transição de ato: **`EssenceState.archive_act_and_reset_visible(act_id)`** = `record_act(act_id)` + reset do visível +
 próxima era (não existe `EraManager`). Sem próximo ato configurado, a Derrota Falsa chama só `record_act` e mostra
@@ -159,7 +159,7 @@ atributo, **por golpe**) · `morale_power: int = 0` · `element: String = ""` (�
 `class_data` · `unit_name` · `level` · `experience` (100 por nível) · `alignment` · `charisma` · `slot: int`
 (**0..2 frente, 3..5 trás**) · `is_leader` · `hp = -1` / `morale = -1` (−1 = cheio ao iniciar) ·
 `equipped_weapon: ItemData` · `equipped_armor: ItemData` (`get_charisma()` e getters de atributos somam bônus) ·
-`appearance_sheet: Texture2D` (aditivo; sheet 4×4 própria que substitui a da classe em batalha — ex.: protagonista do ato; só cosmético, salva como caminho em `appearance`; `get_anim_sheet()` devolve ela ou `class_data.anim_sheet_4x4`).
+`appearance_sheet: Texture2D` (aditivo; sheet 4×4 própria que substitui a da classe em batalha — ex.: protagonista do ato; só cosmético, salva como caminho em `appearance`; `get_anim_sheet()` devolve ela ou `class_data.anim_sheet_4x4`) · `appearance_hair_color: Color` (aditivo; alfa 0 = cor original; recolore o cabelo da `appearance_sheet` via `HairTint` + `<sheet>_hairmask.png`; salvo como `hair_color`).
 
 ### 4.4 `SquadData`
 `squad_id` · `display_name` · `faction` · `units: Array[UnitInstance]` · `current_node_id` · `fatigue (0..100)` ·
