@@ -175,6 +175,18 @@ def keep_main_figure(img, min_share=0.08):
     return out
 
 
+def despill_magenta(img):
+    """Arte gerada sobre magenta: tira o tom lilás que vaza nas bordas e em metais."""
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, a = px[x, y]
+            e = min(r, b) - g
+            if a and e > 0:
+                px[x, y] = (r - e, g, b - e, a)
+    return img
+
+
 def _ellipse_mask(img):
     """Recorte oval (arte sem fundo liso, ex.: retrato pintado do Demiurgo)."""
     from PIL import ImageDraw
@@ -210,6 +222,8 @@ def debug_sheet(manifest, path):
 def build(entry):
     frame, from_inbox = load_frame(entry)
     frame = remove_background(frame, entry.get("bg_tol", 60))
+    if entry.get("despill"):
+        frame = despill_magenta(frame)
     box = entry.get("bust") if not from_inbox else None
     if from_inbox:
         box = frame.getchannel("A").getbbox() or (0, 0, frame.width, frame.height)

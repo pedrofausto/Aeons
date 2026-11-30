@@ -44,6 +44,7 @@ func _ready() -> void:
 	if ResourceLoader.exists(BACKGROUND_PATH):
 		%Backdrop.texture = load(BACKGROUND_PATH) as Texture2D
 		%Backdrop.visible = true
+		%BackdropBase.visible = true
 		$StormBackdrop.visible = false
 	_flatten(self)
 	_refresh()

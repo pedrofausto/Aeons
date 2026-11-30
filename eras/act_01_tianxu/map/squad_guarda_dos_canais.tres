@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://eras/act_01_tianxu/classes/nubing_crossbow.tres" id="5_nubing"]
 [ext_resource type="Resource" path="res://eras/act_01_tianxu/classes/fangshi.tres" id="6_fangshi"]
 
+[ext_resource type="Texture2D" path="res://eras/act_01_tianxu/art/characters/protagonist/sheet_protagonist_act01_4x4.png" id="9_protagonist_sheet"]
+
 [sub_resource type="Resource" id="unit_0"]
 script = ExtResource("1_unit")
 class_data = ExtResource("4_ji")
@@ -25,6 +27,7 @@ level = 3
 alignment = 60
 slot = 1
 is_leader = true
+appearance_sheet = ExtResource("9_protagonist_sheet")
 
 [sub_resource type="Resource" id="unit_2"]
 script = ExtResource("1_unit")

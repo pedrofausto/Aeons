@@ -17,6 +17,8 @@ const STAT_PER_LEVEL: int = 2
 @export var is_leader: bool = false
 @export var hp: int = -1                     # -1 = cheio ao iniciar
 @export var morale: int = -1
+## Visual próprio (sheet 4×4) que substitui o da classe — ex.: protagonista do ato. Só cosmético.
+@export var appearance_sheet: Texture2D
 
 @export_group("Equipamentos")
 @export var equipped_weapon: ItemData
@@ -35,6 +37,11 @@ static func create(cls: UnitClassData, p_name: String, p_level: int, p_slot: int
 	unit.charisma = p_charisma
 	unit.reset_vitals()
 	return unit
+
+
+## Sheet 4×4 usada em batalha: a aparência própria da unidade ou a da classe.
+func get_anim_sheet() -> Texture2D:
+	return appearance_sheet if appearance_sheet != null else (class_data.anim_sheet_4x4 if class_data else null)
 
 
 func ensure_vitals() -> void:

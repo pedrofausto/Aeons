@@ -81,7 +81,7 @@ func _build_sprite(p_flip_h: bool) -> void:
 	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	_sprite.shaded = false
 	_sprite.flip_h = p_flip_h
-	var tex: Texture2D = unit.class_data.anim_sheet_4x4
+	var tex: Texture2D = unit.get_anim_sheet()
 	if tex != null:
 		_has_sheet = true; _sheet_cols = 4; _sheet_rows = 4
 	elif unit.class_data.class_id in ["fubing", "nubing_crossbow"]:

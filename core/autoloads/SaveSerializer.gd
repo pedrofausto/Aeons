@@ -34,6 +34,7 @@ static func _serialize_squad(squad: SquadData) -> Dictionary:
 			"is_leader": u.is_leader, "hp": u.hp, "morale": u.morale,
 			"weapon": u.equipped_weapon.resource_path if u.equipped_weapon else "",
 			"armor": u.equipped_armor.resource_path if u.equipped_armor else "",
+			"appearance": u.appearance_sheet.resource_path if u.appearance_sheet else "",
 		})
 	return {
 		"squad_id": squad.squad_id, "display_name": squad.display_name,
@@ -91,6 +92,8 @@ static func _restore_squad(sd: Dictionary) -> SquadData:
 			u.equipped_weapon = load(String(d["weapon"])) as ItemData
 		if not String(d.get("armor", "")).is_empty():
 			u.equipped_armor = load(String(d["armor"])) as ItemData
+		if ResourceLoader.exists(String(d.get("appearance", ""))):
+			u.appearance_sheet = load(String(d["appearance"])) as Texture2D
 		sq.units.append(u)
 	return sq
 

@@ -3,8 +3,19 @@
 [ext_resource type="Script" path="res://core/ui/ProtagonistSelect.gd" id="1_sel"]
 [ext_resource type="Script" path="res://core/ui/StormBackdrop.gd" id="2_storm"]
 [ext_resource type="Script" path="res://core/ui/avatar/AvatarPreview25D.gd" id="3_prev"]
+[ext_resource type="Script" path="res://core/ui/MedievalFrame.gd" id="4_frame"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.045, 0.04, 0.84)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rule"]
+color = Color(0.70, 0.55, 0.30, 0.45)
+grow_begin = -6.0
+grow_end = -6.0
 
 [node name="ProtagonistSelect" type="Control"]
 layout_mode = 3
@@ -25,6 +36,18 @@ grow_vertical = 2
 script = ExtResource("2_storm")
 calm_mode = true
 
+[node name="BackdropBase" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.035, 1)
+
 [node name="Backdrop" type="TextureRect" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -35,7 +58,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-modulate = Color(0.78, 0.78, 0.82, 1)
+modulate = Color(0.75, 0.75, 0.82, 0.42)
 expand_mode = 1
 stretch_mode = 6
 
@@ -52,7 +75,7 @@ offset_right = 300.0
 offset_bottom = 172.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
@@ -121,6 +144,10 @@ theme_override_font_sizes/font_size = 13
 text = "Criação de Protagonista"
 horizontal_alignment = 1
 
+[node name="TitleRule" type="HSeparator" parent="Panel/Margin/Columns/FormColumn"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_rule")
+
 [node name="NameRow" type="HBoxContainer" parent="Panel/Margin/Columns/FormColumn"]
 layout_mode = 2
 theme_override_constants/separation = 8
@@ -157,6 +184,10 @@ autowrap_mode = 3
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="ButtonsRule" type="HSeparator" parent="Panel/Margin/Columns/FormColumn"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_rule")
+
 [node name="Buttons" type="HBoxContainer" parent="Panel/Margin/Columns/FormColumn"]
 layout_mode = 2
 theme_override_constants/separation = 10
@@ -179,3 +210,9 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(130, 24)
 layout_mode = 2
 text = "Iniciar Crônica"
+
+[node name="Frame" type="Control" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_frame")
+divider_x = 218.0

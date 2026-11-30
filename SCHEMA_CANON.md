@@ -158,7 +158,8 @@ atributo, **por golpe**) · `morale_power: int = 0` · `element: String = ""` (�
 ### 4.3 `UnitInstance`
 `class_data` · `unit_name` · `level` · `experience` (100 por nível) · `alignment` · `charisma` · `slot: int`
 (**0..2 frente, 3..5 trás**) · `is_leader` · `hp = -1` / `morale = -1` (−1 = cheio ao iniciar) ·
-`equipped_weapon: ItemData` · `equipped_armor: ItemData` (`get_charisma()` e getters de atributos somam bônus).
+`equipped_weapon: ItemData` · `equipped_armor: ItemData` (`get_charisma()` e getters de atributos somam bônus) ·
+`appearance_sheet: Texture2D` (aditivo; sheet 4×4 própria que substitui a da classe em batalha — ex.: protagonista do ato; só cosmético, salva como caminho em `appearance`; `get_anim_sheet()` devolve ela ou `class_data.anim_sheet_4x4`).
 
 ### 4.4 `SquadData`
 `squad_id` · `display_name` · `faction` · `units: Array[UnitInstance]` · `current_node_id` · `fatigue (0..100)` ·
@@ -184,7 +185,7 @@ Interlúdios nunca se sobrepõem: pedidos durante outro interlúdio/batalha entr
 Identidade (`act_number`, `era_title`, `window_title`, `ui_theme`, `palette_shader`, `reality_layer`, `interlude_style`) ·
 vocabulário (`resource_label`, `hp_label`, `morale_label`, `alignment_label`, `support_label`, `doctrine_label`,
 `day_label`, `time_of_day_labels`, `order_labels`, `outcome_labels` e todas as mensagens de UI `*_message`/`promotion_*`) ·
-paleta (`color_*`) · interlúdio (`interlude_backdrop`, `dialogue_*`, `dialogue_portraits: Dictionary` = `speaker_id → Texture2D`, `dissolve_interlude_shader`) · regras
+paleta (`color_*`) · interlúdio (`interlude_backdrop`, `dialogue_*`, `dialogue_portraits: Dictionary` = `speaker_id → Texture2D` (chave reservada `protagonist` = retrato do protagonista do ato, padrão do slot esquerdo), `dissolve_interlude_shader`) · regras
 (`enable_siege_water_rule`, `enable_offmap_artillery`, `enable_network_hack`) · conteúdo (`map_nodes`, `unit_classes`,
 `starting_squads`, `enemy_patrols`, `encounter_tables`, `item_catalog`, `max_roaming_squads`) · XP (`xp_per_victory`,
 `xp_per_defeat`, `xp_per_level_gap`) · `victory_text` · clímax (`protagonist_name`, `climax_timelines` — tocadas em

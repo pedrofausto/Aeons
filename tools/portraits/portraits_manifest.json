@@ -320,6 +320,106 @@
     175,
     129
    ]
+  },
+  {
+   "id": "protagonist_act01",
+   "source": "eras/act_01_tianxu/art/characters/variations/var_act01_male_black_topknot.jpg",
+   "grid": [
+    1,
+    1
+   ],
+   "frame": 0,
+   "out": "eras/act_01_tianxu/art/portraits/dlg_protagonist_act01.png",
+   "bust": [
+    690,
+    20,
+    1230,
+    560
+   ],
+   "flip": true,
+   "size": 192,
+   "bg_tol": 140,
+   "despill": true
+  },
+  {
+   "id": "protagonist_act02",
+   "source": "eras/act_02_occitania/art/characters/variations/var_act02_male_auburn_wavy.jpg",
+   "grid": [
+    1,
+    1
+   ],
+   "frame": 0,
+   "out": "eras/act_02_occitania/art/portraits/dlg_protagonist_act02.png",
+   "bust": [
+    680,
+    20,
+    1160,
+    500
+   ],
+   "flip": true,
+   "size": 192,
+   "bg_tol": 140,
+   "despill": true
+  },
+  {
+   "id": "protagonist_act03",
+   "source": "eras/act_03_ash_and_steel/art/characters/variations/var_act03_male_blonde_crop.jpg",
+   "grid": [
+    1,
+    1
+   ],
+   "frame": 0,
+   "out": "eras/act_03_ash_and_steel/art/portraits/dlg_protagonist_act03.png",
+   "bust": [
+    760,
+    20,
+    1280,
+    540
+   ],
+   "flip": true,
+   "size": 192,
+   "bg_tol": 140,
+   "despill": true
+  },
+  {
+   "id": "protagonist_act04",
+   "source": "eras/act_04_modern/art/characters/variations/var_act04_male_brown_spiky.jpg",
+   "grid": [
+    1,
+    1
+   ],
+   "frame": 0,
+   "out": "eras/act_04_modern/art/portraits/dlg_protagonist_act04.png",
+   "bust": [
+    760,
+    25,
+    1250,
+    515
+   ],
+   "flip": false,
+   "size": 192,
+   "bg_tol": 140,
+   "despill": true
+  },
+  {
+   "id": "protagonist_act05",
+   "source": "eras/act_05_technocracy/art/characters/variations/var_act05_male_silver_ponytail.jpg",
+   "grid": [
+    1,
+    1
+   ],
+   "frame": 0,
+   "out": "eras/act_05_technocracy/art/portraits/dlg_protagonist_act05.png",
+   "bust": [
+    640,
+    25,
+    1160,
+    545
+   ],
+   "flip": false,
+   "size": 192,
+   "bg_tol": 140,
+   "despill": true
   }
  ]
 }

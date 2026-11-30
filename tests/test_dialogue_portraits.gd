@@ -22,7 +22,18 @@ const PORTRAITS: Dictionary = {
 	"res://eras/act_05_technocracy/art/portraits/dlg_sabaoth.png": 192,
 	"res://eras/act_05_technocracy/art/portraits/dlg_adonin.png": 192,
 	"res://eras/act_05_technocracy/art/portraits/dlg_sabbede.png": 192,
+	"res://eras/act_01_tianxu/art/portraits/dlg_protagonist_act01.png": 192,
+	"res://eras/act_02_occitania/art/portraits/dlg_protagonist_act02.png": 192,
+	"res://eras/act_03_ash_and_steel/art/portraits/dlg_protagonist_act03.png": 192,
+	"res://eras/act_04_modern/art/portraits/dlg_protagonist_act04.png": 192,
+	"res://eras/act_05_technocracy/art/portraits/dlg_protagonist_act05.png": 192,
 }
+const PROTAGONIST_SHEETS: Array[String] = [
+	"res://eras/act_01_tianxu/art/characters/protagonist/sheet_protagonist_act01_4x4.png",
+	"res://eras/act_02_occitania/art/characters/protagonist/sheet_protagonist_act02_4x4.png",
+	"res://eras/act_03_ash_and_steel/art/characters/protagonist/sheet_protagonist_act03_4x4.png",
+	"res://eras/act_05_technocracy/art/characters/protagonist/sheet_protagonist_act05_4x4.png",
+]
 
 
 func run(t: Node) -> void:
@@ -55,6 +66,21 @@ func run(t: Node) -> void:
 	var boss := load("res://eras/act_01_tianxu/map/boss_chancellor_gao.tres") as ArchonBossData
 	t.check("boss_dialogue_portrait_wired", boss != null and boss.dialogue_portrait_texture != null)
 
+	var sheets_ok := true
+	for path: String in PROTAGONIST_SHEETS:
+		var sheet := load(path) as Texture2D if ResourceLoader.exists(path) else null
+		sheets_ok = sheets_ok and sheet != null and sheet.get_width() == 1024 and sheet.get_height() == 1024
+	t.check("protagonist_sheets_4x4", sheets_ok)
+	var hero: UnitInstance = era.starting_squads[0].get_leader()
+	t.check("protagonist_leader_appearance", hero != null and hero.get_anim_sheet() == hero.appearance_sheet
+		and hero.appearance_sheet.resource_path.ends_with("sheet_protagonist_act01_4x4.png"))
+	var plain := UnitInstance.create(youxia, "x", 1, 0)
+	t.check("appearance_fallback_class_sheet", plain.get_anim_sheet() == youxia.anim_sheet_4x4)
+	var saved := SaveSerializer._serialize_squad(era.starting_squads[0])
+	var back := SaveSerializer._restore_squad(saved)
+	t.check("appearance_survives_save", back.get_leader() != null
+		and back.get_leader().appearance_sheet == hero.appearance_sheet)
+
 	var stage := DialoguePortraitStage.new()
 	t.get_tree().root.add_child(stage)
 	await t.get_tree().process_frame
@@ -63,6 +89,11 @@ func run(t: Node) -> void:
 	var ignored := not stage.handle_signal("effect|alignment=5", era)
 	t.check("portrait_signal_shows_and_activates", handled and ignored
 		and stage.get_portrait("right") != null and stage.get_active() == "right")
+	WorldState.player_squads.clear()
+	WorldState.player_squads.append(era.starting_squads[0].clone())
+	stage.setup_defaults(era, null)
+	t.check("protagonist_portrait_default_left", stage.get_portrait("left") != null
+		and stage.get_portrait("left").resource_path.ends_with("dlg_protagonist_act01.png"))
 	stage.handle_signal("portrait|slot=left|id=youxia", era)
 	var left := stage.get_node("LeftSlot") as TextureRect
 	var right := stage.get_node("RightSlot") as TextureRect

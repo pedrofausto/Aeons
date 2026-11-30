@@ -39,13 +39,13 @@ func setup(p_unit: UnitInstance, p_faction_color: Color, p_flip_h: bool = false)
 	faction_color = p_faction_color
 	_hp = unit.hp
 	_morale = unit.morale
-	var tex: Texture2D = unit.class_data.anim_sheet_4x4 if unit.class_data.anim_sheet_4x4 != null else unit.class_data.sprite_texture
+	var tex: Texture2D = unit.get_anim_sheet() if unit.get_anim_sheet() != null else unit.class_data.sprite_texture
 	if tex != null:
 		_sprite = Sprite2D.new()
 		_sprite.texture = tex
 		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_sprite.flip_h = p_flip_h
-		_has_sheet = unit.class_data.anim_sheet_4x4 != null
+		_has_sheet = unit.get_anim_sheet() != null
 		var frame_sz: Vector2 = tex.get_size() / 4.0 if _has_sheet else tex.get_size()
 		if _has_sheet:
 			_sprite.hframes = 4

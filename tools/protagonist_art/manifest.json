@@ -1,0 +1,37 @@
+{
+ "note": "Sheets 5x5 dos protagonistas (fundo magenta) -> 4x4 do jogo. rows/cols escolhem quais linhas/colunas da origem viram parado/corrida/ataque/dano.",
+ "sheets": [
+  {
+   "id": "act01",
+   "source": "eras/act_01_tianxu/art/characters/variations/sheet_5x5_act01_male_black_topknot.jpg",
+   "out": "eras/act_01_tianxu/art/characters/protagonist/sheet_protagonist_act01_4x4.png",
+   "rows": [0, 1, 2, 3],
+   "cols": [0, 1, 2, 3],
+   "poses_row": 4
+  },
+  {
+   "id": "act02",
+   "source": "eras/act_02_occitania/art/characters/variations/sheet_5x5_act02_male_auburn_wavy.jpg",
+   "out": "eras/act_02_occitania/art/characters/protagonist/sheet_protagonist_act02_4x4.png",
+   "rows": [0, 1, 2, 3],
+   "cols": [0, 1, 2, 3],
+   "poses_row": 4
+  },
+  {
+   "id": "act03",
+   "source": "eras/act_03_ash_and_steel/art/characters/variations/sheet_5x5_act03_male_blonde_crop.jpg",
+   "out": "eras/act_03_ash_and_steel/art/characters/protagonist/sheet_protagonist_act03_4x4.png",
+   "rows": [0, 1, 2, 3],
+   "cols": [0, 1, 2, 3],
+   "poses_row": 4
+  },
+  {
+   "id": "act05",
+   "source": "eras/act_05_technocracy/art/characters/variations/sheet_5x5_act05_male_silver_ponytail.jpg",
+   "out": "eras/act_05_technocracy/art/characters/protagonist/sheet_protagonist_act05_4x4.png",
+   "rows": [0, 1, 2, 3],
+   "cols": [0, 1, 2, 3],
+   "poses_row": 4
+  }
+ ]
+}

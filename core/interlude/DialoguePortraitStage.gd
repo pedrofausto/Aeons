@@ -38,8 +38,10 @@ func configure(era: EraConfig) -> void:
 func setup_defaults(era: EraConfig, node_data: MapNodeData) -> void:
 	configure(era)
 	var leader: UnitInstance = WorldState.player_squads[0].get_leader() if not WorldState.player_squads.is_empty() else null
-	if leader != null and leader.class_data != null:
-		show_portrait("left", leader.class_data.get_dialogue_portrait())
+	var hero := resolve_portrait("protagonist", era)  # retrato HD do protagonista do ato
+	if hero == null and leader != null and leader.class_data != null:
+		hero = leader.class_data.get_dialogue_portrait()
+	show_portrait("left", hero)
 	if node_data != null:
 		show_portrait("right", node_data.location_npc_portrait)
 	set_active("left" if get_portrait("right") == null else "right")
