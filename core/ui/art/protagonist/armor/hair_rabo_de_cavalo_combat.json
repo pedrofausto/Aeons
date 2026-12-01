@@ -1,0 +1,60 @@
+{
+ "frame": 256,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "loop": true
+  },
+  "guard": {
+   "row": 1,
+   "frames": 3,
+   "loop": true
+  },
+  "run": {
+   "row": 2,
+   "frames": 6,
+   "loop": true
+  },
+  "attack": {
+   "row": 3,
+   "frames": 8,
+   "loop": false
+  },
+  "special": {
+   "row": 4,
+   "frames": 9,
+   "loop": false
+  },
+  "hit": {
+   "row": 5,
+   "frames": 3,
+   "loop": false
+  },
+  "defeat": {
+   "row": 6,
+   "frames": 6,
+   "loop": false
+  },
+  "dodge": {
+   "row": 7,
+   "frames": 4,
+   "loop": false
+  },
+  "cast": {
+   "row": 8,
+   "frames": 3,
+   "loop": false
+  },
+  "jump": {
+   "row": 9,
+   "frames": 7,
+   "loop": false
+  },
+  "victory": {
+   "row": 10,
+   "frames": 6,
+   "loop": false
+  }
+ }
+}
