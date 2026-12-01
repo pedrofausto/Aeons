@@ -16,7 +16,8 @@ const BODIES: Array[Dictionary] = [
 	{"height": 87, "head_rx": 4.4, "shoulder": 9.3, "chest": 8.4, "waist": 6.2, "hip": 7.0, "limb": 1.4, "neck": 2.0, "bust": 0},
 ]
 
-## Curto, Espetado + 5 variações longas = 7 estilos.
+## Curto, Espetado + 5 variações longas = 7 estilos (tabela completa: índices salvos e avatar
+## procedural dependem dela; o que a criação oferece é só o que está em PROFILES).
 const HAIR_STYLES: Array[Dictionary] = [
 	{"id": "curto", "name": "Curto"},
 	{"id": "espetado", "name": "Espetado"},
@@ -36,6 +37,20 @@ const HAIR_COLORS: Array[Dictionary] = [
 	{"id": "branco", "name": "Branco Neve", "color": Color(0.93, 0.92, 0.89)},
 ]
 
+## Perfis oferecidos na criação: traje → penteados com arte pintada limpa (busto, poses, sheet 4×4
+## e máscara de cabelo conferidos com a cor travada). 16 perfis. Os demais pares (ex.: Armadura de
+## Batalha + Rabo de Cavalo) têm arquivos em core/ui/art/protagonist/, mas defeitos de arte.
+const PROFILES: Dictionary = {
+	"artista_marcial": ["curto", "rabo_de_cavalo", "coque", "tranca", "meio_preso"],
+	"robe_general": ["curto", "longo_solto", "rabo_de_cavalo", "coque", "tranca"],
+	"armadura_completa": ["curto", "espetado", "longo_solto", "tranca"],
+	"hanfu_jade": ["curto", "meio_preso"],
+}
+
+## Cor do cabelo travada em Preto Corvo (índice em HAIR_COLORS): a arte pintada nasce de cabelo escuro
+## e a recoloração por máscara só fica limpa nesse tom. A tabela completa segue valendo para saves antigos.
+const LOCKED_HAIR_COLOR := 0
+
 const EYE_COLORS: Array[Dictionary] = [
 	{"id": "verde", "name": "Verde", "color": Color(0.20, 0.62, 0.30)},
 	{"id": "azul", "name": "Azul", "color": Color(0.22, 0.46, 0.88)},
@@ -46,6 +61,7 @@ const OUTFITS: Array[Dictionary] = [
 	{"id": "artista_marcial", "name": "Artista Marcial"},
 	{"id": "robe_general", "name": "Robe de General"},
 	{"id": "armadura_completa", "name": "Armadura de Batalha"},
+	{"id": "hanfu_jade", "name": "Hanfu de Jade"},
 ]
 
 const OUTFIT_COLORS: Array[Dictionary] = [
@@ -97,10 +113,40 @@ static func sanitize(sel: Dictionary) -> Dictionary:
 	return out
 
 
+## Índices de HAIR_STYLES oferecidos para o traje (índice em OUTFITS), na ordem da tabela.
+static func hair_indices_for(outfit: int) -> Array[int]:
+	var ids: Array = PROFILES.get(String(OUTFITS[clampi(outfit, 0, OUTFITS.size() - 1)]["id"]), [])
+	var out: Array[int] = []
+	for i: int in HAIR_STYLES.size():
+		if String(HAIR_STYLES[i]["id"]) in ids:
+			out.append(i)
+	return out
+
+
+## Seleção dentro dos perfis oferecidos: cor do cabelo travada e, se o penteado não existe para o
+## traje, o primeiro penteado dele (trocar de traje mantém o penteado quando ele também existe lá).
+static func constrain(sel: Dictionary) -> Dictionary:
+	var s := sanitize(sel)
+	s["hair_color"] = LOCKED_HAIR_COLOR
+	var hairs := hair_indices_for(int(s["outfit"]))
+	if not hairs.is_empty() and not hairs.has(int(s["hair_style"])):
+		s["hair_style"] = hairs[0]
+	return s
+
+
+## Perfis oferecidos (traje × penteado) como seleções mínimas {"outfit", "hair_style"}.
+static func offered_profiles() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for o: int in OUTFITS.size():
+		for h: int in hair_indices_for(o):
+			out.append({"outfit": o, "hair_style": h})
+	return out
+
+
 ## Arte pintada por traje (tools/protagonist_art/build_hair_variants.py):
 ## <ART_ROOT><pasta>/hair_<id>_{poses,4x4,bust}.png. Traje sem pasta usa o avatar procedural.
 const ART_ROOT := "res://core/ui/art/protagonist/"
-const ART_DIRS: Dictionary = {"artista_marcial": "martial", "armadura_completa": "armor", "robe_general": "robe"}
+const ART_DIRS: Dictionary = {"artista_marcial": "martial", "armadura_completa": "armor", "robe_general": "robe", "hanfu_jade": "jade"}
 
 ## Caminho da arte pintada para a seleção ("" se o traje não tiver arte). kind: poses|4x4|bust.
 static func art_path(sel: Dictionary, kind: String) -> String:
@@ -124,7 +170,7 @@ static func profile_hair_tint(profile: Dictionary) -> Color:
 
 ## Perfil gravado em EssenceState.protagonist_profile (aditivo; chaves antigas preservadas).
 static func to_profile(p_name: String, sel: Dictionary) -> Dictionary:
-	var s := sanitize(sel)
+	var s := constrain(sel)
 	return {
 		"name": p_name,
 		"silhouette_id": s["gender"],
@@ -143,7 +189,7 @@ static func to_profile(p_name: String, sel: Dictionary) -> Dictionary:
 ## Recupera a seleção de um perfil salvo (vazio → padrão).
 static func from_profile(profile: Dictionary) -> Dictionary:
 	if profile.get("appearance") is Dictionary:
-		return sanitize(profile["appearance"] as Dictionary)
+		return constrain(profile["appearance"] as Dictionary)
 	var s := default_selection()
 	s["gender"] = int(profile.get("silhouette_id", 0))
-	return sanitize(s)
+	return constrain(s)

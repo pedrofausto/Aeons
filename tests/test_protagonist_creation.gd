@@ -1,13 +1,14 @@
 extends RefCounted
 ## Criação de protagonista: 3 gêneros × 7 cabelos × 3 trajes × 4 posturas compõem
 ## um avatar válido; cada opção altera a pré-visualização; perfil é gravado de forma aditiva.
+## A tela oferece só os 16 perfis (traje × penteado) com arte limpa e a cor do cabelo é travada.
 
 const SCENE := "res://core/ui/ProtagonistSelect.tscn"
 
 
 func run(t: Node) -> void:
 	t.check("avatar_tables_sizes", AvatarOptions.GENDERS.size() == 3 and AvatarOptions.HAIR_STYLES.size() == 7
-		and AvatarOptions.EYE_COLORS.size() == 3 and AvatarOptions.OUTFITS.size() == 3)
+		and AvatarOptions.EYE_COLORS.size() == 3 and AvatarOptions.OUTFITS.size() == 4)
 	var eye_names: Array[String] = []
 	for e: Dictionary in AvatarOptions.EYE_COLORS:
 		eye_names.append(String(e["name"]))
@@ -61,37 +62,64 @@ func run(t: Node) -> void:
 	t.check("protagonist_profile_additive", profile.has("name") and profile.has("silhouette_id")
 		and profile.has("eye_color") and profile.has("victory_pose") and profile["gender"] == "feminino"
 		and profile["outfit"] == "armadura_completa" and AvatarOptions.from_profile(profile) == AvatarOptions.sanitize(screen.get_selection()))
+	var offered := AvatarOptions.offered_profiles()
 	var art_ok := true
-	for i: int in AvatarOptions.HAIR_STYLES.size():
-		for outfit: int in [0, 1, 2]:
-			for kind: String in ["poses", "4x4", "bust"]:
-				art_ok = art_ok and not AvatarOptions.art_path({"outfit": outfit, "hair_style": i}, kind).is_empty()
-	t.check("painted_hair_art_all_styles", art_ok
+	for prof: Dictionary in offered:
+		for kind: String in ["poses", "4x4", "bust"]:
+			art_ok = art_ok and not AvatarOptions.art_path(prof, kind).is_empty()
+	t.check("offered_profiles_have_painted_art", offered.size() == 16 and art_ok
 		and AvatarOptions.art_path({"outfit": 2, "hair_style": 0}, "poses").contains("/armor/")
 		and AvatarOptions.art_path({"outfit": 1, "hair_style": 0}, "poses").contains("/robe/"))
 	screen.set_choice("outfit", 0)
 	screen.set_choice("hair_style", 5)
 	var stage_tex := screen.get_stage_texture()
 	var hero := AvatarOptions.to_profile("Teste", screen.get_selection())
+	t.check("jade_offers_only_clean_styles", str(AvatarOptions.hair_indices_for(3)) == "[0, 6]"
+		and AvatarOptions.art_path({"outfit": 3, "hair_style": 3}, "4x4").contains("/jade/")
+		and AvatarOptions.art_path({"outfit": 3, "hair_style": 5}, "4x4").is_empty())
 	t.check("martial_art_in_preview_and_profile", stage_tex != null and stage_tex.resource_path.ends_with("hair_tranca_poses.png")
 		and String(hero["battle_sheet"]).ends_with("hair_tranca_4x4.png"))
 	var masks_ok := true
-	for i: int in AvatarOptions.HAIR_STYLES.size():
-		for outfit: int in [0, 1, 2]:
-			for kind: String in ["poses", "4x4", "bust"]:
-				var art := load(AvatarOptions.art_path({"outfit": outfit, "hair_style": i}, kind)) as Texture2D
-				masks_ok = masks_ok and HairTint.has_mask(art)
-	t.check("hair_masks_all_painted_art", masks_ok)
-	screen.set_choice("hair_color", 2)
+	for prof: Dictionary in offered:
+		for kind: String in ["poses", "4x4", "bust"]:
+			var art := load(AvatarOptions.art_path(prof, kind)) as Texture2D
+			masks_ok = masks_ok and HairTint.has_mask(art)
+	t.check("hair_masks_all_offered_profiles", masks_ok)
+	screen.set_choice("hair_color", 2)  # travada: a escolha volta para Preto Corvo
+	t.check("hair_color_locked", int(screen.get_selection()["hair_color"]) == AvatarOptions.LOCKED_HAIR_COLOR
+		and AvatarOptions.HAIR_COLORS[AvatarOptions.LOCKED_HAIR_COLOR]["id"] == "preto")
 	var portrait := screen.get_node("%PortraitPreview") as TextureRect
 	var tint_mat := portrait.material as ShaderMaterial
 	t.check("hair_tint_applied_in_creation", tint_mat != null
-		and tint_mat.get_shader_parameter("hair_color") == AvatarOptions.HAIR_COLORS[2]["color"])
+		and tint_mat.get_shader_parameter("hair_color") == AvatarOptions.HAIR_COLORS[0]["color"])
 	var tinted := AvatarOptions.to_profile("Teste", screen.get_selection())
-	t.check("hair_tint_from_profile", AvatarOptions.profile_hair_tint(tinted) == AvatarOptions.HAIR_COLORS[2]["color"]
-		and AvatarOptions.profile_hair_tint({"hair_color": "ruivo"}).a == 0.0)
+	t.check("hair_tint_from_profile", AvatarOptions.profile_hair_tint(tinted) == AvatarOptions.HAIR_COLORS[0]["color"]
+		and tinted["hair_color"] == "preto" and AvatarOptions.profile_hair_tint({"hair_color": "ruivo"}).a == 0.0)
 	HairTint.apply_2d(portrait, portrait.texture, Color(0, 0, 0, 0))
 	t.check("hair_tint_cleared_procedural", portrait.material == null)
+
+	# Cabelo oferecido depende do traje; trocar de traje mantém o penteado quando ele existe lá.
+	screen.set_choice("outfit", 3)
+	screen.set_choice("hair_style", 6)
+	var jade_hairs := screen.get_hair_option_names()
+	t.check("jade_hair_options", jade_hairs.size() == 2 and jade_hairs[0] == "Curto" and jade_hairs[1] == "Meio-Preso")
+	screen.set_choice("outfit", 2)  # Armadura não tem Meio-Preso: cai no primeiro penteado dela
+	var armor_sel := screen.get_selection()
+	t.check("outfit_change_adjusts_hair", int(armor_sel["hair_style"]) == 0 and screen.get_hair_option_names().size() == 4)
+	screen.set_choice("outfit", 0)
+	screen.set_choice("hair_style", 4)
+	screen.set_choice("outfit", 1)  # Coque existe no Manto: mantém
+	t.check("outfit_change_keeps_hair_when_offered", int(screen.get_selection()["hair_style"]) == 4)
+	var random_ok := true
+	for _n: int in 40:
+		screen.randomize_selection()
+		var rsel := screen.get_selection()
+		random_ok = random_ok and AvatarOptions.hair_indices_for(int(rsel["outfit"])).has(int(rsel["hair_style"])) \
+			and int(rsel["hair_color"]) == AvatarOptions.LOCKED_HAIR_COLOR
+	t.check("randomize_stays_in_offered_profiles", random_ok)
+	var legacy := AvatarOptions.from_profile({"appearance": {"outfit": 1, "hair_style": 1, "hair_color": 2}})
+	t.check("legacy_profile_constrained", int(legacy["outfit"]) == 1 and int(legacy["hair_style"]) == 0
+		and int(legacy["hair_color"]) == 0)
 	screen.queue_free()
 	await t.get_tree().process_frame
 	print("PROTAGONIST_CREATION_PASS")

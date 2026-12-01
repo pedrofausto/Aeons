@@ -1,7 +1,8 @@
 class_name ProtagonistSelect
 extends Control
-## Criação do protagonista: gênero (masculino, feminino, andrógino), cabelo (7 estilos),
-## cor do cabelo, olhos (verde/azul/castanho), traje (3) e sua cor, e postura de vitória.
+## Criação do protagonista: gênero (masculino, feminino, andrógino), traje (4) e cabelo, olhos
+## (verde/azul/castanho), cor do traje e postura de vitória. O cabelo oferecido depende do traje
+## (AvatarOptions.PROFILES: 16 perfis com arte pintada limpa) e sua cor é fixa em Preto Corvo.
 ## A pré-visualização 2.5D (AvatarPreview25D) atualiza a cada escolha.
 ## Puramente estético: nenhuma opção altera atributos.
 
@@ -11,7 +12,6 @@ const SWATCH_KEYS: Array[String] = ["hair_color", "eye_color", "outfit_color"]
 const ROWS: Array[Dictionary] = [
 	{"key": "gender", "label": "Gênero", "kind": "buttons"},
 	{"key": "hair_style", "label": "Cabelo", "kind": "option"},
-	{"key": "hair_color", "label": "Cor do cabelo", "kind": "swatches"},
 	{"key": "eye_color", "label": "Olhos", "kind": "swatches"},
 	{"key": "outfit", "label": "Traje", "kind": "buttons"},
 	{"key": "outfit_color", "label": "Cor do traje", "kind": "swatches"},
@@ -21,6 +21,7 @@ const ROWS: Array[Dictionary] = [
 var _sel: Dictionary = AvatarOptions.default_selection()
 var _controls: Dictionary = {}     # key → Array[Button] ou OptionButton
 var _value_labels: Dictionary = {}  # key → Label com o nome da opção atual
+var _option_maps: Dictionary = {}   # key de OptionButton → índices da tabela na ordem dos itens
 var _texture: ImageTexture
 
 @onready var _name_input: LineEdit = %NameInput
@@ -30,6 +31,7 @@ var _texture: ImageTexture
 
 
 func _ready() -> void:
+	_sel = AvatarOptions.constrain(_sel)
 	if not EssenceState.protagonist_profile.is_empty():
 		_sel = AvatarOptions.from_profile(EssenceState.protagonist_profile)
 		_name_input.text = String(EssenceState.protagonist_profile.get("name", _name_input.text))
@@ -68,7 +70,16 @@ func set_choice(key: String, idx: int) -> void:
 	if not _sel.has(key):
 		return
 	_sel[key] = clampi(idx, 0, AvatarOptions.table_for(key).size() - 1)
+	_sel = AvatarOptions.constrain(_sel)  # cor do cabelo travada; trocar de traje ajusta o penteado
 	_refresh()
+
+
+## Nomes dos penteados oferecidos para o traje atual, na ordem do seletor.
+func get_hair_option_names() -> Array[String]:
+	var out: Array[String] = []
+	for i: int in AvatarOptions.hair_indices_for(int(_sel["outfit"])):
+		out.append(String(AvatarOptions.HAIR_STYLES[i]["name"]))
+	return out
 
 
 func get_selection() -> Dictionary:
@@ -82,6 +93,9 @@ func get_preview_texture() -> ImageTexture:
 func randomize_selection() -> void:
 	for key: String in _sel.keys():
 		_sel[key] = randi() % AvatarOptions.table_for(key).size()
+	var hairs := AvatarOptions.hair_indices_for(int(_sel["outfit"]))  # sorteia entre os oferecidos
+	_sel["hair_style"] = hairs[randi() % hairs.size()]
+	_sel = AvatarOptions.constrain(_sel)
 	_refresh()
 
 
@@ -101,9 +115,9 @@ func _build_row(key: String, label_text: String, kind: String) -> void:
 			var opt := OptionButton.new()
 			opt.add_theme_font_size_override("font_size", 9)
 			opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			for entry: Variant in table:
-				opt.add_item(String(entry) if entry is String else String((entry as Dictionary)["name"]))
-			opt.item_selected.connect(func(i: int) -> void: set_choice(key, i))
+			# itens preenchidos em _refresh (o cabelo muda com o traje)
+			opt.item_selected.connect(func(i: int) -> void:
+				set_choice(key, int((_option_maps[key] as Array)[i])))
 			box.add_child(opt)
 			_controls[key] = opt
 		"buttons":
@@ -147,12 +161,31 @@ func _swatch_icon(col: Color, selected: bool) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
+## Índices da tabela que o seletor oferece (cabelo: só os penteados do traje atual).
+func _option_indices(key: String) -> Array[int]:
+	if key == "hair_style":
+		return AvatarOptions.hair_indices_for(int(_sel["outfit"]))
+	var out: Array[int] = []
+	for i: int in AvatarOptions.table_for(key).size():
+		out.append(i)
+	return out
+
+
 func _refresh() -> void:
 	for key: String in _controls.keys():
 		var ctrl: Variant = _controls[key]
 		var idx := int(_sel[key])
 		if ctrl is OptionButton:
-			(ctrl as OptionButton).select(idx)
+			var opt := ctrl as OptionButton
+			var indices := _option_indices(key)
+			if _option_maps.get(key) != indices:
+				_option_maps[key] = indices
+				opt.clear()
+				var table := AvatarOptions.table_for(key)
+				for i: int in indices:
+					var entry: Variant = table[i]
+					opt.add_item(String(entry) if entry is String else String((entry as Dictionary)["name"]))
+			opt.select(indices.find(idx))
 		else:
 			var btns: Array = ctrl as Array
 			for i: int in btns.size():
