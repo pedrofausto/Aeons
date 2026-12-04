@@ -1,0 +1,3 @@
+# Intermediarios gerados (JSON de pixels por variacao) e cache: refeitos pelos scripts gen_s4*.py
+*.json
+__pycache__/
