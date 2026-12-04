@@ -32,6 +32,7 @@ const PROTAGONIST_SHEETS: Array[String] = [
 	"res://eras/act_01_tianxu/art/characters/protagonist/sheet_protagonist_act01_4x4.png",
 	"res://eras/act_02_occitania/art/characters/protagonist/sheet_protagonist_act02_4x4.png",
 	"res://eras/act_03_ash_and_steel/art/characters/protagonist/sheet_protagonist_act03_4x4.png",
+	"res://eras/act_04_modern/art/characters/protagonist/sheet_protagonist_act04_4x4.png",
 	"res://eras/act_05_technocracy/art/characters/protagonist/sheet_protagonist_act05_4x4.png",
 ]
 

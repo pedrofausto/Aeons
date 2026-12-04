@@ -130,7 +130,6 @@
    "frame": 0,
    "size": 192,
    "bg_tol": 40,
-   "flip": true,
    "out": "eras/act_02_occitania/art/portraits/dlg_abade_arnaut.png",
    "bust": [
     48,

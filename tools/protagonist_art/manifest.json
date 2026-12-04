@@ -26,6 +26,14 @@
    "poses_row": 4
   },
   {
+   "id": "act04",
+   "source": "eras/act_04_modern/art/characters/variations/sheet_5x5_act04_male_brown_spiky.jpg",
+   "out": "eras/act_04_modern/art/characters/protagonist/sheet_protagonist_act04_4x4.png",
+   "rows": [0, 1, 2, 3],
+   "cols": [0, 1, 2, 3],
+   "poses_row": 4
+  },
+  {
    "id": "act05",
    "source": "eras/act_05_technocracy/art/characters/variations/sheet_5x5_act05_male_silver_ponytail.jpg",
    "out": "eras/act_05_technocracy/art/characters/protagonist/sheet_protagonist_act05_4x4.png",

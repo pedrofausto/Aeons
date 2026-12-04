@@ -46,9 +46,10 @@ static func load_regions(dir: String) -> Dictionary:
 ## Cria os props como billboards (Y fixo) filhos de `parent`. Devolve quantos foram criados.
 static func spawn(parent: Node3D, dir: String) -> int:
 	var regions := load_regions(dir)
+	var layout: Array = regions.get("_layout", LAYOUT) as Array
 	var textures: Dictionary = {}
 	var count := 0
-	for entry: Array in LAYOUT:
+	for entry: Array in layout:
 		var prop := String(entry[0])
 		var rects: Array = regions.get(prop, [])
 		var idx := int(entry[1])
@@ -67,17 +68,18 @@ static func spawn(parent: Node3D, dir: String) -> int:
 		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		spr.shaded = false
 		var h := float(entry[3])
+		var pos := entry[2] as Vector3 if entry[2] is Vector3 else Vector3(float(entry[2][0]), float(entry[2][1]), float(entry[2][2]))
 		spr.pixel_size = h / maxf(float(r[3]), 1.0)
-		spr.position = (entry[2] as Vector3) + Vector3(0, h * 0.5, 0)
+		spr.position = pos + Vector3(0, h * 0.5, 0)
 		spr.name = "Prop_%s_%d" % [prop, count]
 		parent.add_child(spr)
-		var light_col := entry[4] as Color
+		var light_col := entry[4] as Color if entry[4] is Color else Color(float(entry[4][0]), float(entry[4][1]), float(entry[4][2]), float(entry[4][3]))
 		if light_col.a > 0.0:
 			var light := OmniLight3D.new()
 			light.light_color = Color(light_col.r, light_col.g, light_col.b)
 			light.light_energy = 1.1
 			light.omni_range = 4.2
-			light.position = (entry[2] as Vector3) + Vector3(0, h * 0.75, 0)
+			light.position = pos + Vector3(0, h * 0.75, 0)
 			parent.add_child(light)
 		count += 1
 	return count
