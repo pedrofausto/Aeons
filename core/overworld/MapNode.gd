@@ -10,6 +10,7 @@ var faction: String = "neutral"
 var world_scale: float = 1.0
 var _label: Label
 var _sprite: Sprite2D
+var targeted: bool = false   # mira do teclado (SquadCommander)
 
 
 func setup(p_data: MapNodeData, p_faction: String) -> void:
@@ -52,6 +53,11 @@ func set_faction(p_faction: String) -> void:
 	queue_redraw()
 
 
+func set_targeted(value: bool) -> void:
+	targeted = value
+	queue_redraw()
+
+
 func contains_point(world_point: Vector2) -> bool:
 	return world_point.distance_to(position) <= BASE_HIT_RADIUS * world_scale
 
@@ -63,6 +69,8 @@ func _draw() -> void:
 	var color: Color = era.color_for_faction(faction) if era else Color.GRAY
 	var s: float = world_scale
 	var rad: float = BASE_RADIUS * s
+	if targeted:
+		draw_arc(Vector2.ZERO, rad + 6.0 * s, 0.0, TAU, 32, Color(1.0, 0.9, 0.35), 2.5 * s)
 	if _sprite != null:
 		draw_circle(Vector2(0.0, 9.0 * s), 12.0 * s, Color(0, 0, 0, 0.38))
 		draw_arc(Vector2(0.0, 9.0 * s), 12.0 * s, 0.0, TAU, 24, color, 1.5 * s)

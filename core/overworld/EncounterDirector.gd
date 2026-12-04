@@ -73,6 +73,8 @@ func _on_battle_closed(result: Dictionary) -> void:
 			_ally_token.teleport_to(retreat, map.nodes[retreat].position)
 		if _ally_token.squad.is_annihilated():
 			_ally_token.squad.rest(30)
+	if is_instance_valid(_foe_token) and not _foe_token.is_queued_for_deletion():
+		map.disengage(_ally_token, _foe_token)  # sem reengate em laço com o mesmo inimigo
 	active_battle.queue_free()
 	active_battle = null
 	_set_map_visible(true)

@@ -107,7 +107,8 @@ Persiste nos 5 atos até o clímax do Ato V: `completed_acts`, `alignment_histor
 ## 6. Combate 3×2 (`CombatResolver.gd` e `TurnBattleSession.gd`)
 
 Todo esquadrão usa uma grade **3×2** (3 espaços frontais `0..2`, 3 traseiros `3..5`). Unidades colossais (`grid_slots = 2`, ex.: *Tarasca*) ocupam a coluna inteira.
-- **Execução por fileira e turnos:** ordem determinada por `agility` (desempate determinístico por slot/lado). `CombatResolver` executa batalhas automáticas determinísticas; `TurnBattleSession` permite controle interativo turno a turno (escolher golpe frontal/traseiro, Poupar, Defender e alvo inimigo por clique/toque).
+- **Execução por fileira e turnos:** ordem determinada por `agility` (desempate determinístico por slot/lado). `CombatResolver` executa batalhas automáticas determinísticas; `TurnBattleSession` permite controle interativo turno a turno (escolher golpe frontal/traseiro, Poupar, Defender e alvo inimigo por clique/toque ou teclado).
+- **Barras de turno por batalhão (`BattleGauge`):** cada lado tem uma barra 0→100 que enche em tempo real; quem enche age com todas as unidades vivas (ordem de `agility`) e volta a 0; as barras param durante a fase (espera ativa). Aliado: `(14 + agilidade média) × (0,75 + 0,25 × moral média)` pontos/s; inimigo: `12 + 3,5 × nível médio + 0,4 × agilidade média` (nível alto = barra rápida). Rodada = 2 fases; veneno a cada rodada; tempo esgotado após 6 rodadas. As barras só começam a encher depois do primeiro clique/Enter (`BattleTurnController`); com `step_seconds = 0` (testes/instantâneo) o tempo salta direto para a próxima barra cheia.
 - **Duas condições de vitória por batalha:**
   1. **Aniquilação (HP = 0):** favorecida pela **Linha Revolucionária** (`doctrine > 0`); reduz `alignment` se o inimigo tiver nível muito inferior.
   2. **Rendição por Moral (Moral = 0):** favorecida pela **Linha Pacifista** (`doctrine < 0`), poupa vidas e eleva `popular_support`.

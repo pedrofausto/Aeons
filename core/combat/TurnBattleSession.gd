@@ -1,9 +1,11 @@
 class_name TurnBattleSession
 extends RefCounted
-## Sessão de combate por turnos (3x2) com escolha de ação e alvo por personagem.
+## Sessão de combate por turnos (3x2) com barras de turno (BattleGauge): o batalhão cuja barra enche
+## age com todas as unidades (ordem de agilidade); o jogador escolhe ação e alvo de cada uma das suas.
 ## Reutiliza SkillMath, CombatTargeting, TacticalOrder e CombatResolver sem duplicar fórmulas.
 
-const MAX_MANUAL_ROUNDS: int = 6
+const MAX_MANUAL_ROUNDS: int = 6   # rodada = 2 fases (barras cheias); 12 fases → tempo esgotado
+const PHASES_PER_ROUND: int = 2
 
 var squads: Dictionary = {}
 var player_side: String = "attacker"
@@ -11,10 +13,13 @@ var state: Dictionary = {}
 var orders: Dictionary = {"attacker": TacticalOrder.Order.NONE, "defender": TacticalOrder.Order.NONE}
 var turn_order: Array[Dictionary] = []
 var round_index: int = 1
-var cursor: int = 0
 var round_started: bool = false
 var current_actor_ref: Dictionary = {}
 var result: Dictionary = {}
+var gauge := BattleGauge.new()
+var active_side: String = ""                 # lado em fase (barra cheia); "" = barras enchendo
+var phase_queue: Array[Dictionary] = []      # unidades do lado ativo que ainda vão agir
+var phase_count: int = 0
 
 
 func setup(p_attacker: SquadData, p_defender: SquadData, p_player_side: String = "attacker",
@@ -28,10 +33,36 @@ func setup(p_attacker: SquadData, p_defender: SquadData, p_player_side: String =
 			unit.ensure_vitals()
 	turn_order = CombatResolver._build_turn_order(p_attacker, p_defender)
 	round_index = 1
-	cursor = 0
 	round_started = false
 	current_actor_ref = {}
 	result = {}
+	gauge.setup(squads, player_side)
+	active_side = ""
+	phase_queue.clear()
+	phase_count = 0
+
+
+## Barras enchendo (nenhum lado em fase nem ator do jogador esperando): a UI anima com tick().
+func needs_fill() -> bool:
+	return not is_finished() and active_side.is_empty() and current_actor_ref.is_empty()
+
+
+## Enche as barras em tempo real; devolve o lado que acabou de encher ("" se nenhum).
+func tick(delta: float) -> String:
+	if not needs_fill():
+		return ""
+	var side := gauge.tick(delta)
+	if not side.is_empty():
+		_start_phase(side)
+	return side
+
+
+func _start_phase(side: String) -> void:
+	active_side = side
+	phase_queue.clear()
+	for ref: Dictionary in turn_order:
+		if String(ref["side"]) == side:
+			phase_queue.append(ref)
 
 
 func is_finished() -> bool:
@@ -73,28 +104,27 @@ func get_available_actions(unit: UnitInstance) -> Array[Dictionary]:
 	return actions
 
 
-## Avança turnos automáticos (inimigos, confusos, fim de rodada) até o próximo turno do jogador ou fim da batalha.
-func advance_until_player_turn() -> Array[Dictionary]:
+## Avança a fase atual (inimigos agem, aliados param à espera do jogador) até o próximo turno do jogador,
+## o fim da batalha ou, com `realtime`, até as barras voltarem a encher (a UI anima o enchimento).
+## Sem `realtime` o tempo salta direto até a próxima barra cheia (testes, previsões).
+func advance_until_player_turn(realtime: bool = false) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	current_actor_ref = {}
 	while not is_finished():
-		if round_index > MAX_MANUAL_ROUNDS:
-			_set_finished(events, CombatResolver._timeout_result(squads["attacker"], squads["defender"]))
-			return events
-		if not round_started:
-			orders[player_side] = TacticalOrder.Order.NONE
-			events.append({"type": "round_start", "round": round_index})
-			round_started = true
-		if cursor >= turn_order.size():
-			CombatResolver._tick_poison(squads, state, events)
-			if _check_and_finish(events):
+		if active_side.is_empty():
+			if realtime:
 				return events
-			round_index += 1
-			cursor = 0
-			round_started = false
+			tick(gauge.time_to_next() + 0.0001)
 			continue
-		var actor_ref: Dictionary = turn_order[cursor]
-		cursor += 1
+		if not round_started:
+			orders[active_side] = TacticalOrder.Order.NONE
+			events.append({"type": "round_start", "round": round_index, "side": active_side})
+			round_started = true
+		if phase_queue.is_empty():
+			if _end_phase(events):
+				return events
+			continue
+		var actor_ref: Dictionary = phase_queue.pop_front()
 		var side: String = actor_ref["side"]
 		var actor: UnitInstance = (squads[side] as SquadData).units[int(actor_ref["index"])]
 		if not actor.can_act():
@@ -109,6 +139,24 @@ func advance_until_player_turn() -> Array[Dictionary]:
 		if _check_and_finish(events):
 			return events
 	return events
+
+
+## Fecha a fase: barra do lado zera, veneno a cada rodada (2 fases), tempo esgotado após MAX_MANUAL_ROUNDS.
+func _end_phase(events: Array[Dictionary]) -> bool:
+	gauge.reset(active_side)
+	events.append({"type": "phase_end", "side": active_side})
+	active_side = ""
+	round_started = false
+	phase_count += 1
+	if phase_count % PHASES_PER_ROUND == 0:
+		CombatResolver._tick_poison(squads, state, events)
+		if _check_and_finish(events):
+			return true
+		round_index += 1
+	if round_index > MAX_MANUAL_ROUNDS:
+		_set_finished(events, CombatResolver._timeout_result(squads["attacker"], squads["defender"]))
+		return true
+	return false
 
 
 ## Executa a ação escolhida pelo jogador (com `target_index` opcional para alvos únicos).

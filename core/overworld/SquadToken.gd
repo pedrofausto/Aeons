@@ -24,6 +24,15 @@ func setup(p_squad: SquadData, start_position: Vector2) -> void:
 	var era: EraConfig = WorldState.era_config
 	world_scale = 2.0 if (era != null and era.map_canvas_size.x > 1000.0) else 1.0
 	position = start_position + _offset()
+	refresh_look()
+
+
+## Sprite do capitão e nome do batalhão (refeito quando o capitão ou o nome mudam: SquadManagerPanel).
+func refresh_look() -> void:
+	for old: Node in [_sprite, _label]:
+		if old != null:
+			old.queue_free()
+	_sprite = null
 	z_index = 20 if squad != null and squad.is_airborne() else 0
 	var leader: UnitInstance = squad.get_leader() if squad != null else null
 	if leader != null and leader.class_data != null and leader.class_data.sprite_texture != null:
