@@ -20,6 +20,7 @@ var captured_nodes: Dictionary = {}          # node_id -> faction_id
 var era_config: EraConfig
 var day_count: int = 1
 var player_squads: Array[SquadData] = []
+var reserve_units: Array[UnitInstance] = []   # Reserva de unidades fora dos batalhões (SquadRoster)
 var active_flags: Dictionary = {}            # Flags locais (eventos já disparados etc.)
 var act_echoes: Array[String] = []           # Escolhas marcantes do ato (arquivadas ao fim do ato)
 var time_of_day: String = "day"              # "day" | "night" (afeta patrulhas e encontros)
@@ -65,6 +66,7 @@ func reset_visible(next_act: int) -> void:
 	captured_nodes.clear()
 	day_count = 1
 	player_squads.clear()
+	reserve_units.clear()
 	active_flags.clear()
 	act_echoes.clear()
 	time_of_day = "day"

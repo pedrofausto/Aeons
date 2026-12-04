@@ -18,6 +18,7 @@ signal promote_pressed
 @onready var _enter_button: Button = %EnterButton
 @onready var _options_panel: OptionsPanel = %OptionsPanel
 @onready var _save_modal: SaveLoadModal = %SaveLoadModal
+var squad_panel: SquadManagerPanel   # "Batalhões" (tecla B): organização dos batalhões e da reserva
 
 
 func _ready() -> void:
@@ -37,7 +38,35 @@ func _ready() -> void:
 	promotion_panel.promoted.connect(func(_u: UnitInstance, _c: UnitClassData) -> void: refresh())
 	equipment_panel.equipment_changed.connect(func(_u: UnitInstance) -> void: refresh())
 	EventBus.pause_toggled.connect(func(_p: bool) -> void: refresh())
+	squad_panel = SquadManagerPanel.new()
+	add_child(squad_panel)
+	squad_panel.roster_changed.connect(refresh)
+	var squads_btn := Button.new()
+	squads_btn.name = "SquadsButton"
+	squads_btn.text = "⚑ Batalhões (B)"
+	squads_btn.custom_minimum_size = Vector2(0, 32)
+	add_child(squads_btn)
+	squads_btn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	squads_btn.offset_left = -360
+	squads_btn.offset_right = -254
+	squads_btn.offset_top = -42
+	squads_btn.offset_bottom = -10
+	squads_btn.pressed.connect(_open_squads)
 	refresh()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_B:
+		_open_squads()
+		get_viewport().set_input_as_handled()
+
+
+func _open_squads() -> void:
+	var map := get_tree().current_scene as OverworldMap
+	if map != null and map._director.is_busy():
+		return
+	squad_panel.theme = theme
+	squad_panel.toggle()
 
 
 func refresh() -> void:
@@ -54,6 +83,9 @@ func refresh() -> void:
 		era.support_label, WorldState.popular_support,
 		era.doctrine_label, WorldState.doctrine]
 	_pause_label.visible = WorldState.is_paused
+	var started: bool = map != null and map.commander.first_order_given
+	_pause_label.text = "❚❚ PAUSA TÁTICA — Espaço para retomar · clique no batalhão e depois no destino" if started \
+		else "❚❚ Dê a primeira ordem: clique no batalhão e depois no destino (ou Tab, setas e Enter)"
 	_debug_button.visible = OS.is_debug_build() and not era.next_era_config.is_empty()
 	_pause_button.text = "▶" if WorldState.is_paused else "❚❚"
 	_promote_button.visible = WorldState.player_squads.any(

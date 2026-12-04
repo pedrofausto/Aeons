@@ -36,6 +36,10 @@ SETS = {
     "robe": ("eras/act_01_tianxu/art/characters/variations/hair_variants_robe_8x.png",
              ["coque_longo", "rabo_de_cavalo", "curto", "meio_preso",
               "longo_solto", "tranca", "espetado", "coque"]),
+    # Hanfu de Jade: 4 células numa só linha, células de 384×585 (abaixo, sprites de ação grandes,
+    # fora do recorte por enquanto).
+    "jade": ("eras/act_01_tianxu/art/characters/variations/hair_variants_jade_4x.png",
+             ["coque_longo", "meio_preso", "curto", "rabo_de_cavalo"], 585),
 }
 OUT_ROOT = ROOT / "core/ui/art/protagonist"
 CELL = (384, 512)
@@ -104,9 +108,12 @@ def render(src_px, comps):
 
 
 def main():
+    global CELL
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else list(SETS)
     for set_id in only:
-        build_set(set_id, *SETS[set_id])
+        source, ids, *height = SETS[set_id]
+        CELL = (384, height[0] if height else 512)
+        build_set(set_id, source, ids)
 
 
 def build_set(set_id, source, cell_ids):
@@ -141,7 +148,8 @@ def build_set(set_id, source, cell_ids):
         for r, row in enumerate(SHEET_ROWS):
             for c, idx in enumerate(row):
                 sheet.alpha_composite(cells[idx], (c * FRAME, r * FRAME))
-        sheet.save(out_dir / f"hair_{hair_id}_4x4.png")
+        if not (out_dir / f"hair_{hair_id}_combat.json").exists():  # senão: build_combat_sequences
+            sheet.save(out_dir / f"hair_{hair_id}_4x4.png")
         print(f"OK {set_id}/{hair_id:<15} {len(frames)} poses")
 
 

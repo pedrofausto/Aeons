@@ -23,7 +23,7 @@ static func compose_image(s: Dictionary) -> PixelCanvas:
 	var hair_style := int(s["hair_style"])
 	var hair := AvatarOptions.HAIR_COLORS[int(s["hair_color"])]["color"] as Color
 	var eyes := AvatarOptions.EYE_COLORS[int(s["eye_color"])]["color"] as Color
-	var outfit := int(s["outfit"])
+	var outfit := int(s["outfit"]) if int(s["outfit"]) < 3 else 0  # hanfu de jade: corte do artista marcial
 	var cloth := AvatarOptions.OUTFIT_COLORS[int(s["outfit_color"])]["color"] as Color
 	var c := PixelCanvas.new(AvatarRig.FRAME_W, AvatarRig.FRAME_H)
 	AvatarHairPainter.paint_back(c, rig, hair_style, hair)

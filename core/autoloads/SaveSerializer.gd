@@ -21,7 +21,14 @@ static func serialize_world() -> Dictionary:
 		"unlocked_classes": WorldState.unlocked_classes, "siege": WorldState.siege,
 		"liberation_methods": WorldState.liberation_methods,
 		"faction_trust": WorldState.faction_trust, "inventory": inv, "player_squads": squads_arr,
+		"reserve_units": _serialize_squad(_reserve_as_squad())["units"],
 	}
+
+
+static func _reserve_as_squad() -> SquadData:
+	var sq := SquadData.new()
+	sq.units.assign(WorldState.reserve_units)
+	return sq
 
 
 static func _serialize_squad(squad: SquadData) -> Dictionary:
@@ -68,6 +75,7 @@ static func restore_world(w: Dictionary) -> void:
 	WorldState.player_squads.clear()
 	for sd: Variant in w.get("player_squads", []):
 		WorldState.player_squads.append(_restore_squad(sd as Dictionary))
+	WorldState.reserve_units.assign(_restore_squad({"units": w.get("reserve_units", [])}).units)
 	WorldState._notify()
 
 

@@ -1,26 +1,27 @@
 class_name ProtagonistSelect
 extends Control
-## Criação do protagonista: gênero (masculino, feminino, andrógino), cabelo (7 estilos),
-## cor do cabelo, olhos (verde/azul/castanho), traje (3) e sua cor, e postura de vitória.
+## Criação do protagonista: gênero (masculino/feminino), traje (4), penteado, cor do cabelo (preto/marrom),
+## olhos (verde/azul/castanho) e postura de vitória. Penteados por gênero + traje vêm de
+## AvatarOptions.MODELS (arte pintada v2, cores já pintadas: sem recoloração em tempo real).
 ## A pré-visualização 2.5D (AvatarPreview25D) atualiza a cada escolha.
 ## Puramente estético: nenhuma opção altera atributos.
 
 ## Fundo da tela (arte do guerreiro solitário); sem o arquivo, fica a tempestade animada.
 const BACKGROUND_PATH := "res://core/ui/art/backgrounds/protagonist_creation_bg.jpg"
-const SWATCH_KEYS: Array[String] = ["hair_color", "eye_color", "outfit_color"]
+const SWATCH_KEYS: Array[String] = ["hair_color", "eye_color"]
 const ROWS: Array[Dictionary] = [
 	{"key": "gender", "label": "Gênero", "kind": "buttons"},
+	{"key": "outfit", "label": "Traje", "kind": "buttons"},
 	{"key": "hair_style", "label": "Cabelo", "kind": "option"},
 	{"key": "hair_color", "label": "Cor do cabelo", "kind": "swatches"},
 	{"key": "eye_color", "label": "Olhos", "kind": "swatches"},
-	{"key": "outfit", "label": "Traje", "kind": "buttons"},
-	{"key": "outfit_color", "label": "Cor do traje", "kind": "swatches"},
 	{"key": "pose", "label": "Postura", "kind": "option"},
 ]
 
 var _sel: Dictionary = AvatarOptions.default_selection()
 var _controls: Dictionary = {}     # key → Array[Button] ou OptionButton
 var _value_labels: Dictionary = {}  # key → Label com o nome da opção atual
+var _option_maps: Dictionary = {}   # key → índices da tabela na ordem dos itens/botões
 var _texture: ImageTexture
 
 @onready var _name_input: LineEdit = %NameInput
@@ -30,6 +31,7 @@ var _texture: ImageTexture
 
 
 func _ready() -> void:
+	_sel = AvatarOptions.constrain(_sel)
 	if not EssenceState.protagonist_profile.is_empty():
 		_sel = AvatarOptions.from_profile(EssenceState.protagonist_profile)
 		_name_input.text = String(EssenceState.protagonist_profile.get("name", _name_input.text))
@@ -68,7 +70,16 @@ func set_choice(key: String, idx: int) -> void:
 	if not _sel.has(key):
 		return
 	_sel[key] = clampi(idx, 0, AvatarOptions.table_for(key).size() - 1)
+	_sel = AvatarOptions.constrain(_sel)  # trocar de gênero/traje ajusta o penteado
 	_refresh()
+
+
+## Nomes dos penteados oferecidos para o traje atual, na ordem do seletor.
+func get_hair_option_names() -> Array[String]:
+	var out: Array[String] = []
+	for i: int in AvatarOptions.offered_indices("hair_style", _sel):
+		out.append(String(AvatarOptions.HAIR_STYLES[i]["name"]))
+	return out
 
 
 func get_selection() -> Dictionary:
@@ -80,8 +91,10 @@ func get_preview_texture() -> ImageTexture:
 
 
 func randomize_selection() -> void:
-	for key: String in _sel.keys():
-		_sel[key] = randi() % AvatarOptions.table_for(key).size()
+	for key: String in ["gender", "outfit", "hair_color", "eye_color", "outfit_color", "pose", "hair_style"]:
+		var ok := AvatarOptions.offered_indices(key, _sel)  # cabelo por último: depende de gênero e traje
+		_sel[key] = ok[randi() % ok.size()]
+	_sel = AvatarOptions.constrain(_sel)
 	_refresh()
 
 
@@ -101,14 +114,15 @@ func _build_row(key: String, label_text: String, kind: String) -> void:
 			var opt := OptionButton.new()
 			opt.add_theme_font_size_override("font_size", 9)
 			opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			for entry: Variant in table:
-				opt.add_item(String(entry) if entry is String else String((entry as Dictionary)["name"]))
-			opt.item_selected.connect(func(i: int) -> void: set_choice(key, i))
+			# itens preenchidos em _refresh (o cabelo muda com o traje)
+			opt.item_selected.connect(func(i: int) -> void:
+				set_choice(key, int((_option_maps[key] as Array)[i])))
 			box.add_child(opt)
 			_controls[key] = opt
 		"buttons":
 			var btns: Array[Button] = []
-			for i: int in table.size():
+			_option_maps[key] = AvatarOptions.offered_indices(key, _sel)
+			for i: int in _option_maps[key]:
 				var b := Button.new()
 				b.text = String((table[i] as Dictionary)["name"])
 				b.add_theme_font_size_override("font_size", 8)
@@ -120,7 +134,8 @@ func _build_row(key: String, label_text: String, kind: String) -> void:
 			_controls[key] = btns
 		"swatches":
 			var sws: Array[Button] = []
-			for i: int in table.size():
+			_option_maps[key] = AvatarOptions.offered_indices(key, _sel)
+			for i: int in _option_maps[key]:
 				var b := Button.new()
 				b.custom_minimum_size = Vector2(20, 16)
 				b.toggle_mode = true
@@ -147,17 +162,31 @@ func _swatch_icon(col: Color, selected: bool) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
+## Índices da tabela que o seletor oferece (cabelo: só os penteados do gênero + traje atuais).
+func _option_indices(key: String) -> Array[int]:
+	return AvatarOptions.offered_indices(key, _sel)
+
+
 func _refresh() -> void:
 	for key: String in _controls.keys():
 		var ctrl: Variant = _controls[key]
 		var idx := int(_sel[key])
 		if ctrl is OptionButton:
-			(ctrl as OptionButton).select(idx)
+			var opt := ctrl as OptionButton
+			var indices := _option_indices(key)
+			if _option_maps.get(key) != indices:
+				_option_maps[key] = indices
+				opt.clear()
+				var table := AvatarOptions.table_for(key)
+				for i: int in indices:
+					var entry: Variant = table[i]
+					opt.add_item(String(entry) if entry is String else String((entry as Dictionary)["name"]))
+			opt.select(indices.find(idx))
 		else:
 			var btns: Array = ctrl as Array
 			for i: int in btns.size():
 				var b := btns[i] as Button
-				var on := i == idx
+				var on := int((_option_maps[key] as Array)[i]) == idx
 				b.set_pressed_no_signal(on)
 				if key in SWATCH_KEYS:
 					b.icon = b.get_meta("icon_on" if on else "icon_off") as Texture2D
@@ -170,8 +199,6 @@ func _refresh() -> void:
 	var poses_path := AvatarOptions.art_path(_sel, "poses")
 	if poses_path.is_empty():
 		_preview.set_avatar(_texture)
-		_preview.set_hair_tint(Color(0, 0, 0, 0))
-		HairTint.apply_2d(_portrait, null, Color(0, 0, 0, 0))
 		var face := AtlasTexture.new()
 		face.atlas = _texture
 		face.region = AvatarComposer.face_region(_sel)
@@ -180,9 +207,6 @@ func _refresh() -> void:
 	# Arte pintada: quadro 0 (parado) da tira de poses, 256 px com pés em y=244.
 	_preview.set_avatar(load(poses_path) as Texture2D, 244.0, 214.0, Rect2(0, 0, 256, 256))
 	_portrait.texture = load(AvatarOptions.art_path(_sel, "bust")) as Texture2D
-	var hair := AvatarOptions.HAIR_COLORS[int(_sel["hair_color"])]["color"] as Color
-	_preview.set_hair_tint(hair)
-	HairTint.apply_2d(_portrait, _portrait.texture, hair)
 
 
 ## Textura mostrada no palco 2.5D (arte pintada ou avatar procedural).

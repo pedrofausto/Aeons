@@ -80,7 +80,8 @@ res://
 | `era_config` | EraConfig | era ativa |
 | `day_count` | int | ≥ 1 |
 | `time_of_day` | String | `"day"` / `"night"` |
-| `player_squads` | Array[SquadData] | |
+| `player_squads` | Array[SquadData] | batalhões do jogador (até `SquadRoster.MAX_SQUADS` = 6; formados/dissolvidos pelo painel Batalhões) |
+| `reserve_units` | Array[UnitInstance] | reserva de unidades fora dos batalhões (`SquadRoster`; até 24; zerada em `reset_visible`; salva como `reserve_units`, lista de unidades no formato de `player_squads[].units`) |
 | `active_flags` | Dictionary | `flag → bool` (locais do ato) |
 | `act_echoes` | Array[String] | arquivados no EssenceState ao fim do ato |
 | `completed_interludes` | Array[String] | caminhos de `.dtl` já vividos |
@@ -108,7 +109,7 @@ fazem *clamp* e emitem `world_state_changed`.
 | `act_records` | Dictionary | `act_id → {protagonist, final_alignment, final_popular_support, final_doctrine, flags, faction_trust, false_defeat, + EraConfig.act_record_fields}` (`record_act_completion` mescla) |
 | `false_defeats` | Array[String] | ids das derrotas falsas vividas (`act2_montsegur_pyre`); `containment_level()` = 1 + tamanho |
 | `essence_lucidity` | int | 0..100 (inicia em 50; oculta até o Ato V; ajustada por `ArchonTrialBridge.apply_choice()` e serializada por `SaveSerializer`) |
-| `protagonist_profile` | Dictionary | perfil da criação (`AvatarOptions.to_profile`): `name`, `silhouette_id` (= índice do gênero, compat.), `gender` (`masculino`/`feminino`/`androgino`), `hair_style` (7 ids), `hair_color`, `eye_color` (nome: `Verde`/`Azul`/`Castanho`), `outfit` (`artista_marcial`/`robe_general`/`armadura_completa`), `outfit_color`, `victory_pose` (nome), `appearance` (índices para `AvatarComposer`), `battle_sheet` (caminho da sheet 4×4 pintada do estilo escolhido de qualquer um dos 3 trajes, ou `""`; vira `UnitInstance.appearance_sheet` do líder no Ato I). **Só estética — nunca altera atributos.** |
+| `protagonist_profile` | Dictionary | perfil da criação (`AvatarOptions.to_profile`): `name`, `silhouette_id` (= índice do gênero, compat.), `gender` (`masculino`/`feminino`; `androgino` só em saves antigos, ajustado para `masculino` ao reabrir), `hair_style` (8 ids na tabela, o 8º é `coque_longo` = Coque Alto; a criação oferece só os pares de `AvatarOptions.MODELS`: 11 modelos gênero × traje × penteado), `hair_color` (`preto`/`castanho`; arquivo `preto`/`marrom`), `eye_color` (nome: `Verde`/`Azul`/`Castanho`), `outfit` (`artista_marcial`/`robe_general`/`armadura_completa`/`hanfu_jade`), `outfit_color`, `victory_pose` (nome), `appearance` (índices para `AvatarComposer`), `battle_sheet` (sheet 4×4 pintada v2 `core/ui/art/protagonist_v2/<gênero>/<modelo>/<cabelo>_<olhos>_4x4.png`, ou `""`; vira `UnitInstance.appearance_sheet` do líder no Ato I; sheets v2 não recolorem: `profile_hair_tint` = alfa 0), `portrait` (busto v2 192×192, aditivo). **Só estética — nunca altera atributos.** |
 
 Transição de ato: **`EssenceState.archive_act_and_reset_visible(act_id)`** = `record_act(act_id)` + reset do visível +
 próxima era (não existe `EraManager`). Sem próximo ato configurado, a Derrota Falsa chama só `record_act` e mostra

@@ -12,6 +12,8 @@ var _rows: Array[HBoxContainer] = []
 var _hp_bars: Array[ProgressBar] = []
 var _mor_bars: Array[ProgressBar] = []
 var _names: Array[Label] = []
+var _gauge: ProgressBar
+var _gauge_fill: StyleBoxFlat
 
 
 func setup(p_squad: SquadData, title_prefix: String, is_enemy: bool) -> void:
@@ -30,6 +32,11 @@ func setup(p_squad: SquadData, title_prefix: String, is_enemy: bool) -> void:
 	title.text = "%s: %s" % [title_prefix, p_squad.display_name if p_squad else ""]
 	title.add_theme_font_size_override("font_size", 8)
 	vbox.add_child(title)
+	_gauge = _make_bar(Color(0.95, 0.78, 0.3), 100, 0)  # barra de turno do batalhão (BattleGauge)
+	_gauge.custom_minimum_size = Vector2(150, 5)
+	_gauge.tooltip_text = "Barra de turno: cheia = o batalhão age"
+	_gauge_fill = _gauge.get_theme_stylebox("fill") as StyleBoxFlat
+	vbox.add_child(_gauge)
 	if p_squad == null:
 		return
 	for i: int in p_squad.units.size():
@@ -82,3 +89,15 @@ func sync(active_idx: int = -1, highlight_targets: bool = false) -> void:
 			Color(1.0, 0.88, 0.3) if i == active_idx else (
 			Color(1.0, 0.45, 0.4) if (highlight_targets and _is_enemy) else Color(0.92, 0.92, 0.9)))
 		_names[i].add_theme_color_override("font_color", col)
+
+
+## Barra de turno (0..1); `acting` acende a barra enquanto o batalhão age.
+func set_gauge(ratio: float, acting: bool) -> void:
+	if _gauge == null:
+		return
+	_gauge.value = clampf(ratio, 0.0, 1.0) * 100.0
+	_gauge_fill.bg_color = Color(1.0, 0.95, 0.55) if acting else Color(0.95, 0.78, 0.3)
+
+
+func get_gauge_value() -> float:
+	return _gauge.value if _gauge != null else 0.0

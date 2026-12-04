@@ -16,6 +16,8 @@ var cartography: Dictionary = {}
 var edge_index: Dictionary = {}
 var world_scale: float = 1.0
 var _day_timer: float = 0.0
+var commander := SquadCommander.new()
+var _disengaged: Dictionary = {}   # pares aliado|inimigo recém-saídos de batalha: sem nova colisão até se afastarem
 
 @onready var _roads: Node2D = %Roads
 @onready var _nodes_root: Node2D = %Nodes
@@ -41,6 +43,8 @@ func _ready() -> void:
 	_hud.pause_pressed.connect(toggle_pause)
 	_hud.debug_transition_pressed.connect(_on_debug_transition)
 	danger_meter.ambush_triggered.connect(func(tok: SquadToken, _e: Dictionary) -> void: danger_meter.spawn_ambush_if_ready(self, tok))
+	commander.setup(self)
+	add_child(commander)
 	_director.setup(self)
 	spawner.setup(self)
 	siege_rule.setup(self)
@@ -85,7 +89,7 @@ func _build_map(era: EraConfig) -> void:
 		spawn_token(squad)
 	for token: SquadToken in tokens:
 		if token.is_player():
-			_select(token)
+			commander.select(token)
 			break
 
 func spawn_token(squad: SquadData) -> SquadToken:
@@ -99,9 +103,12 @@ func spawn_token(squad: SquadData) -> SquadToken:
 func _unhandled_input(event: InputEvent) -> void:
 	if _is_busy():
 		return
-	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_SPACE:
-		toggle_pause()
-		get_viewport().set_input_as_handled()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if (event as InputEventKey).keycode == KEY_SPACE:
+			toggle_pause()
+			get_viewport().set_input_as_handled()
+		elif commander.handle_key(event as InputEventKey):
+			get_viewport().set_input_as_handled()
 	elif camera != null and camera.handle_input(event):
 		get_viewport().set_input_as_handled()
 	else:
@@ -111,31 +118,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event is InputEventScreenTouch and not (event as InputEventScreenTouch).pressed:
 			click_pos = (event as InputEventScreenTouch).position
 		if click_pos.x >= 0.0 and (camera == null or not camera.was_dragging()):
-			_handle_click(camera.screen_to_world(click_pos) if camera else click_pos)
+			commander.handle_click(camera.screen_to_world(click_pos) if camera else click_pos)
 			get_viewport().set_input_as_handled()
 
-func toggle_pause() -> void:
+func toggle_pause() -> void:  # Espaço/botão: antes da 1ª ordem o SquadCommander mantém o mundo parado
 	if not _is_busy():
-		WorldState.set_paused(not WorldState.is_paused)
+		commander.toggle_pause()
 
-func _handle_click(point: Vector2) -> void:
-	for token: SquadToken in tokens:
-		if token.is_player() and token.contains_point(point):
-			_select(token)
-			return
-	for node_id: String in nodes:
-		if (nodes[node_id] as MapNode).contains_point(point) and selected_token:
-			if selected_token.squad.current_node_id == node_id and not selected_token.is_moving() and WorldState.get_node_faction(node_id) == "player":
-				_director.open_location(node_id)
-			elif order_move(selected_token, node_id) and WorldState.is_paused:
-				WorldState.set_paused(false)
-			return
-
-func _select(token: SquadToken) -> void:
-	if selected_token:
-		selected_token.selected = false
-	selected_token = token
-	token.selected = true
+func open_location(node_id: String) -> void:
+	_director.open_location(node_id)
 
 func order_move(token: SquadToken, target_id: String) -> bool:
 	var origin: String = token.path[0] if token.is_moving() else token.squad.current_node_id
@@ -176,7 +167,6 @@ func step(delta: float) -> void:
 		_day_timer -= seconds_per_day
 		_on_new_day()
 
-
 func _on_new_day() -> void:
 	WorldState.advance_day()
 	WorldState.change_resources(get_daily_net_income())
@@ -201,9 +191,20 @@ func _check_collisions() -> void:
 		if not ally.is_player():
 			continue
 		for foe: SquadToken in tokens:
-			if foe.squad.faction == "enemy" and ally.get_anchor().distance_to(foe.get_anchor()) <= dist_limit:
+			if foe.squad.faction != "enemy":
+				continue
+			var pair := "%d|%d" % [ally.get_instance_id(), foe.get_instance_id()]
+			var dist := ally.get_anchor().distance_to(foe.get_anchor())
+			if _disengaged.has(pair):  # sem reengate em laço logo após a batalha (travava o mapa)
+				if dist > dist_limit * 1.6:
+					_disengaged.erase(pair)
+				continue
+			if dist <= dist_limit:
 				_director.start_battle(ally, foe)
 				return
+
+func disengage(ally: SquadToken, foe: SquadToken) -> void:  # EncounterDirector, ao fechar a batalha
+	_disengaged["%d|%d" % [ally.get_instance_id(), foe.get_instance_id()]] = true
 
 func _on_token_arrived(token: SquadToken, node_id: String) -> void:
 	if not token.is_player() or WorldState.get_node_faction(node_id) == "player":

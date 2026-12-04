@@ -89,21 +89,24 @@ func run(t: Node) -> void:
 		and WorldState.get_node_faction("forte_regencia") == "enemy"
 		and WorldState.get_node_faction("hanmen_pass") == "neutral" and WorldState.get_node_faction("hanmen_gate") == "enemy")
 	t.check("overworld_starts_paused", WorldState.is_paused)
-
 	var space := InputEventKey.new()
 	space.keycode = KEY_SPACE
 	space.pressed = true
 	Input.parse_input_event(space)
 	await t.get_tree().process_frame
-	t.check("overworld_space_unpauses", not WorldState.is_paused)
-
+	t.check("overworld_waits_first_order", WorldState.is_paused and not map.commander.first_order_given)
 	var ally: SquadToken = map.selected_token
 	var patrol: SquadToken = null
 	for token: SquadToken in map.tokens:
 		if token.squad.is_patrol():
 			patrol = token
 	t.check("overworld_player_selected", ally != null and ally.is_player() and patrol != null)
-	t.check("overworld_order_move", map.order_move(ally, "aldeia_terracos") and ally.path == ["aldeia_terracos"])
+	t.check("overworld_order_move", map.commander.issue_order(ally, "aldeia_terracos") and ally.path == ["aldeia_terracos"] and not WorldState.is_paused)
+	map.toggle_pause()
+	var paused_after_order := WorldState.is_paused
+	Input.parse_input_event(space)
+	await t.get_tree().process_frame
+	t.check("overworld_space_toggles_after_first_order", paused_after_order and not WorldState.is_paused)
 	var patrol_start: Vector2 = patrol.position
 	_simulate(map, 3.0)
 	t.check("patrol_marches", patrol.position != patrol_start)
