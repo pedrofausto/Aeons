@@ -47,9 +47,14 @@ func _build_flat_platform() -> void:
 	floor_mesh.mesh = box
 	floor_mesh.position = Vector3(0.0, -0.12, 0.0)
 	var mat := StandardMaterial3D.new()
+	var props := BattleProps25D.props_dir(WorldState.era_config)
+	var mosaic: Texture2D = BattleProps25D.floor_texture(props) if not props.is_empty() else null
 	var floor_tex_path := "res://eras/act_01_tianxu/art/battle_25d/props/stone_floor_tiles.png"
 	var floor_norm_path := "res://eras/act_01_tianxu/art/battle_25d/props/stone_floor_tiles_n.png"
-	if ResourceLoader.exists(floor_tex_path):
+	if mosaic != null:  # lajotas do atlas montadas sem vãos (props da era)
+		mat.albedo_texture = mosaic
+		mat.uv1_scale = Vector3(1.0, 1.0, 1.0)
+	elif ResourceLoader.exists(floor_tex_path):
 		mat.albedo_texture = load(floor_tex_path) as Texture2D
 		if ResourceLoader.exists(floor_norm_path):
 			mat.normal_enabled = true
@@ -70,6 +75,8 @@ func _build_flat_platform() -> void:
 	trim_mat.albedo_color = Color(0.2, 0.18, 0.16)
 	trim.material_override = trim_mat
 	add_child(trim)
+	if not props.is_empty() and BattleProps25D.spawn(self, props) > 0:
+		return  # props pintados da era no lugar das lanternas de caixa
 	for corner: Vector3 in [Vector3(4.55, 0.0, 3.05), Vector3(-4.55, 0.0, 3.05),
 			Vector3(4.55, 0.0, -3.05), Vector3(-4.55, 0.0, -3.05)]:
 		_spawn_corner_lantern(corner)

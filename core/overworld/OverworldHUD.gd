@@ -83,6 +83,9 @@ func refresh() -> void:
 		era.support_label, WorldState.popular_support,
 		era.doctrine_label, WorldState.doctrine]
 	_pause_label.visible = WorldState.is_paused
+	var started: bool = map != null and map.commander.first_order_given
+	_pause_label.text = "❚❚ PAUSA TÁTICA — Espaço para retomar · clique no batalhão e depois no destino" if started \
+		else "❚❚ Dê a primeira ordem: clique no batalhão e depois no destino (ou Tab, setas e Enter)"
 	_debug_button.visible = OS.is_debug_build() and not era.next_era_config.is_empty()
 	_pause_button.text = "▶" if WorldState.is_paused else "❚❚"
 	_promote_button.visible = WorldState.player_squads.any(

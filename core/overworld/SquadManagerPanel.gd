@@ -14,9 +14,9 @@ var _msg: Label
 
 func _ready() -> void:
 	visible = false
-	custom_minimum_size = Vector2(520, 300)
+	custom_minimum_size = Vector2(520, 0)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(508, 288)
+	scroll.custom_minimum_size = Vector2(508, 250)  # cabe a grade + reserva curta; reserva longa rola
 	add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -25,6 +25,13 @@ func _ready() -> void:
 
 
 func open() -> void:
+	var sb := StyleBoxFlat.new()  # fundo opaco (o do tema é textura translúcida: o mapa vazava atrás do texto)
+	sb.bg_color = Color(0.09, 0.075, 0.06)
+	sb.border_color = Color(0.78, 0.62, 0.32)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.set_content_margin_all(7)
+	add_theme_stylebox_override("panel", sb)
 	_unit = null
 	_msg = null
 	var map := _map()

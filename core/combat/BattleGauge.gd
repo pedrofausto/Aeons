@@ -13,6 +13,7 @@ const ENEMY_BASE: float = 12.0
 const ENEMY_PER_LEVEL: float = 3.5
 const ENEMY_PER_AGILITY: float = 0.4
 const MIN_RATE: float = 6.0
+const SPEED: float = 1.6             # ritmo geral (medido no jogo: 1,0 dava ~4 s até o 1º turno; 1,6 ≈ 2,4 s)
 
 var values: Dictionary = {"attacker": 0.0, "defender": 0.0}
 var rates: Dictionary = {"attacker": 20.0, "defender": 20.0}
@@ -47,7 +48,7 @@ static func rate_for(squad: SquadData, is_player: bool) -> float:
 		rate = (PLAYER_BASE + PLAYER_PER_AGILITY * agi) * (0.75 + 0.25 * morale_pct)
 	else:
 		rate = ENEMY_BASE + ENEMY_PER_LEVEL * lvl + ENEMY_PER_AGILITY * agi
-	return maxf(MIN_RATE, rate)
+	return maxf(MIN_RATE, rate) * SPEED
 
 
 ## Avança o tempo; devolve o lado que encheu ("" se nenhum).
