@@ -144,6 +144,15 @@ func run(t: Node) -> void:
 		and int(legacy["eye_color"]) == 0 and not AvatarOptions.art_path(legacy, "bust").is_empty())
 	screen.queue_free()
 	await t.get_tree().process_frame
+	WorldState.current_act = 1
+	var prologue := (load("res://core/ui/ActPrologueScreen.tscn") as PackedScene).instantiate()
+	t.add_child(prologue)
+	await t.get_tree().process_frame
+	prologue.call("_finish_typing")
+	prologue.call("_on_next_pressed")
+	t.check("act1_prologue_slides", prologue.get("_slides").size() == 4 and int(prologue.get("_slide_idx")) == 1)
+	prologue.queue_free()
+	await t.get_tree().process_frame
 	print("PROTAGONIST_CREATION_PASS")
 
 

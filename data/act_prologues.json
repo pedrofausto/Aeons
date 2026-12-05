@@ -1,0 +1,25 @@
+{
+  "1": {
+    "title": "ATO I · O IMPÉRIO DE TIANXU",
+    "subtitle": "VALES DE NANLU — CRISE DO SELO DE FERRO",
+    "backdrop": "res://eras/act_01_tianxu/art/environments/bg_linhai_canals.png",
+    "slides": [
+      {
+        "heading": "I. O Trono Vazio em Tiandu",
+        "body": "Em Tiandu, o trono pertence a um menino de nove anos, isolado no Palácio Interno. Desde a morte do velho imperador, o Chanceler Gao Shen governa com o Selo de Ferro: afastou os letrados da corte e substituiu a lei dos ritos pela punição coletiva."
+      },
+      {
+        "heading": "II. O Sal, o Ferro e a Fome",
+        "body": "Para custear a Muralha de Beisha, a Regência estatizou as salinas de Dongwan e as minas de Qingshan. Após três anos de seca, o tributo de arroz virou trabalho forçado, e a defesa das fronteiras passou a exércitos privados — como o do General Wei Bo, em Hanmen."
+      },
+      {
+        "heading": "III. O Choque das Escolas",
+        "body": "Cinco projetos incompatíveis disputam o Mandato do Céu. Os legalistas de Gao Shen exigem ordem pela força; os letrados confucionistas temem que a queda da corte destrua o império; e, nas estepes de Beisha, o Khan Batu-Ordo pressiona a fronteira por pastagens e grãos."
+      },
+      {
+        "heading": "IV. A Resistência Dividida",
+        "body": "Até a oposição está rachada: pacifistas de Pengming buscam poupar vidas; os moístas e Youxia de Mestre Shen defendem justiça austera; e os radicais do Lótus de Cinza clamam por insurreição. Nos canais de Linhai, cabe a ti decidir quanta ruína é aceitável para erguer uma nova ordem."
+      }
+    ]
+  }
+}

@@ -224,4 +224,4 @@ func _on_start_pressed() -> void:
 		WorldState.reset_visible(1)
 		var start_era: String = ProjectSettings.get_setting(WorldState.START_ERA_SETTING, "res://eras/act_01_tianxu/EraConfig_Act01.tres")
 		WorldState.load_era(start_era)
-	get_tree().change_scene_to_file("res://core/overworld/OverworldMap.tscn")
+	get_tree().change_scene_to_file("res://core/ui/ActPrologueScreen.tscn")
