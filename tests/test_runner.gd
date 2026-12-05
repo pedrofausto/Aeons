@@ -19,6 +19,7 @@ const SUITES: Array[String] = [
 	"res://tests/test_protagonist_creation.gd",
 	"res://tests/test_dialogue_portraits.gd",
 	"res://tests/test_battalions.gd",
+	"res://tests/test_marco1.gd",
 ]
 
 var passed: int = 0
