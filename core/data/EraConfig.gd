@@ -3,6 +3,8 @@ extends Resource
 ## Tema UI, paleta, vocabulário, regras extras e lista de nós/unidades de uma era.
 
 @export var act_number: int = 1
+@export var era_slug: String = ""                      # pasta da era, ex.: "act_01_tianxu"
+@export var is_virtual_layer: bool = false            # camada virtual (Atos IV–V)
 @export var era_title: String = ""
 @export var window_title: String = ""
 @export var ui_theme: Theme

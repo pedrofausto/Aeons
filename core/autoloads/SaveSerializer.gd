@@ -113,6 +113,7 @@ static func serialize_essence() -> Dictionary:
 		"completed_acts": EssenceState.completed_acts, "alignment_history": EssenceState.alignment_history,
 		"doctrine_history": EssenceState.doctrine_history, "philosophical_echoes": EssenceState.philosophical_echoes,
 		"aeon_resistance_flags": EssenceState.aeon_resistance_flags,
+		"aeon_resistance_score": EssenceState.aeon_resistance_score,
 		"ephemeral_meetings_seen": EssenceState.ephemeral_meetings_seen,
 		"act_records": EssenceState.act_records, "false_defeats": EssenceState.false_defeats,
 		"echo_values": EssenceState.echo_values, "decisions": EssenceState.decisions,
@@ -129,6 +130,7 @@ static func restore_essence(e: Dictionary) -> void:
 	EssenceState.doctrine_history = (e.get("doctrine_history", {}) as Dictionary).duplicate(true)
 	EssenceState.philosophical_echoes.assign(e.get("philosophical_echoes", []))
 	EssenceState.aeon_resistance_flags.assign(e.get("aeon_resistance_flags", []))
+	EssenceState.aeon_resistance_score = int(e.get("aeon_resistance_score", EssenceState.aeon_resistance_flags.size()))
 	EssenceState.ephemeral_meetings_seen.assign(e.get("ephemeral_meetings_seen", []))
 	EssenceState.act_records = (e.get("act_records", {}) as Dictionary).duplicate(true)
 	EssenceState.false_defeats.assign(e.get("false_defeats", []))

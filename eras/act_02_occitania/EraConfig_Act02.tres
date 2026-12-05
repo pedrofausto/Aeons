@@ -71,6 +71,7 @@
 script = ExtResource("1_era")
 dialogue_portraits = {"abade_arnaut": ExtResource("dlg_portrait"), "protagonist": ExtResource("dlg_protagonist"), "aimeric": ExtResource("dlg_protagonist")}
 act_number = 2
+era_slug = "act_02_occitania"
 era_title = "Cidadela de Carcassonne"
 window_title = "Occitânia — Cidadela de Carcassonne"
 ui_theme = ExtResource("2_theme")

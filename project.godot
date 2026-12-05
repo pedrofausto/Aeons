@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 EventBus="*res://core/autoloads/EventBus.gd"
+EraManager="*res://core/autoloads/EraManager.gd"
 WorldState="*res://core/autoloads/WorldState.gd"
 EssenceState="*res://core/autoloads/EssenceState.gd"
 SaveSystem="*res://core/autoloads/SaveSystem.gd"

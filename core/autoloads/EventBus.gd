@@ -20,6 +20,9 @@ signal interlude_finished(timeline_path: String)
 
 # --- Estado e Eras ---
 signal world_state_changed()
+signal alignment_changed(value: int)   # 0..100, depois do clamp
+signal support_changed(value: int)     # 0..100
+signal doctrine_changed(value: int)    # -100..+100
 signal era_loaded(config: EraConfig)
 signal era_transition(from_act: int, to_act: int)
 signal player_squad_formed(squad: SquadData)   # Recruta sem vaga na grade forma um esquadrão próprio

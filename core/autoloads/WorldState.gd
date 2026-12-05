@@ -40,19 +40,20 @@ func _ready() -> void:
 		load_era(start_path)
 
 
-## Carrega o EraConfig ativo e aplica o Theme de UI. O motor não muda; só os dados.
+## Carrega o EraConfig do caminho e entrega ao EraManager (Theme, título, sinais).
 func load_era(config_path: String) -> EraConfig:
 	var config := load(config_path) as EraConfig
 	if config == null:
 		push_error("WorldState: EraConfig inválido em '%s'" % config_path)
 		return null
-	era_config = config
-	current_act = config.act_number
-	get_tree().root.theme = config.ui_theme
-	get_window().title = "Aeons"
-	EventBus.era_loaded.emit(config)
+	EraManager.load_era(config)
 	_notify()
 	return config
+
+
+## "Novo jogo" limpo para o jogador no início de um ato (mesmo reset da Derrota Falsa).
+func reset_for_new_act(act_number: int) -> void:
+	reset_visible(act_number)
 
 
 ## Limpa o estado visível (chamado na "Derrota Falsa").
@@ -104,16 +105,19 @@ func change_alignment(delta: int) -> void:
 	alignment = clampi(alignment + delta, 0, 100)
 	for squad: SquadData in player_squads:
 		squad.change_alignment(delta)
+	EventBus.alignment_changed.emit(alignment)
 	_notify()
 
 
 func change_support(delta: int) -> void:
 	popular_support = clampi(popular_support + delta, 0, 100)
+	EventBus.support_changed.emit(popular_support)
 	_notify()
 
 
 func change_doctrine(delta: int) -> void:
 	doctrine = clampi(doctrine + delta, -100, 100)
+	EventBus.doctrine_changed.emit(doctrine)
 	_notify()
 
 

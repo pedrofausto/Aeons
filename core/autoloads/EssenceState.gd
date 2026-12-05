@@ -6,6 +6,7 @@ var alignment_history: Dictionary = {}   # act_id -> final_alignment
 var doctrine_history: Dictionary = {}    # act_id -> final_doctrine
 var philosophical_echoes: Array[String] = [] # Ex: ["protected_pengming_charts", "spared_deserters"]
 var aeon_resistance_flags: Array[String] = []   # Rupturas de autonomia (ex.: proteger mapas proibidos)
+var aeon_resistance_score: int = 0              # +1 por ruptura nova (add_resistance_flag)
 var ephemeral_meetings_seen: Array[String] = [] # Encontros únicos do Ato V (nunca se repetem)
 var act_records: Dictionary = {}                # act_id -> {protagonist, final_*, flags, false_defeat}
 var false_defeats: Array[String] = []           # Ex.: "act1_tiandu_eclipse", "act2_montsegur_pyre"
@@ -65,6 +66,22 @@ func has_decision(key: String) -> bool:
 func add_resistance_flag(flag: String) -> void:
 	if flag not in aeon_resistance_flags:
 		aeon_resistance_flags.append(flag)
+		aeon_resistance_score += 1
+
+
+## Arquiva em silêncio os eixos finais de um ato a partir de um nó com o contrato do WorldState
+## (alignment, popular_support, doctrine). Mescla em act_records; não toca no estado visível.
+func archive_act_outcome(act_id: int, world_state: Node) -> void:
+	record_act_completion(act_id, {
+		"final_alignment": int(world_state.get("alignment")),
+		"final_popular_support": int(world_state.get("popular_support")),
+		"final_doctrine": int(world_state.get("doctrine")),
+	})
+
+
+## Eco filosófico (philosophical_echoes) ou eco com valor (echo_values) já registrado.
+func has_echo(flag_id: String) -> bool:
+	return flag_id in philosophical_echoes or echo_values.has(flag_id)
 
 
 func mark_ephemeral_meeting(meeting_id: String) -> void:
@@ -75,6 +92,7 @@ func mark_ephemeral_meeting(meeting_id: String) -> void:
 func reset_all() -> void:
 	completed_acts.clear()
 	aeon_resistance_flags.clear()
+	aeon_resistance_score = 0
 	decisions.clear()
 	act_records.clear()
 	echo_values.clear()

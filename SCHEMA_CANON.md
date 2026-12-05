@@ -65,7 +65,12 @@ res://
 `pause_toggled(is_paused)` · `tick_advanced(day)` · `time_of_day_changed(time_of_day)` · `node_captured(node_id, faction_id)` ·
 `battle_requested(ally_squad, enemy_squad, context)` · `battle_ended(result)` · `interlude_requested(timeline_path, node_id)` ·
 `interlude_choice_applied(effects)` · `interlude_finished(timeline_path)` · `world_state_changed()` · `era_loaded(config)` ·
-`era_transition(from_act, to_act)` · `player_squad_formed(squad)` (recruta sem vaga forma esquadrão próprio; o `EncounterDirector` cria o token).
+`era_transition(from_act, to_act)` · `alignment_changed(value)` · `support_changed(value)` · `doctrine_changed(value)` (emitidos por `change_alignment/support/doctrine` depois do clamp) · `player_squad_formed(squad)` (recruta sem vaga forma esquadrão próprio; o `EncounterDirector` cria o token).
+
+### 3.1b `EraManager` — era ativa (registrado antes do `WorldState`)
+`active_era: EraConfig` (somente leitura; fonte única = `WorldState.era_config`) · `load_era(config: EraConfig)` grava
+`WorldState.era_config`/`current_act`, aplica `ui_theme` na raiz, título `"Aeons"`, emite `EventBus.era_loaded(config)` e o
+sinal próprio `era_loaded(era_id: int)`. `WorldState.load_era(path)` carrega o `.tres` e delega para cá.
 
 ### 3.2 `WorldState` — estado visível do ato (reiniciado na Derrota Falsa)
 | Campo | Tipo | Faixa / valores |
@@ -93,7 +98,7 @@ res://
 
 **Mutação só pelas funções** (`change_alignment/support/doctrine/resources`, `capture_node`, `set_flag`, `add_echo`,
 `apply_effects`, `set_siege`, `add_item/consume_item`, `unlock_class`, `set_time_of_day`, `advance_day`) — elas
-fazem *clamp* e emitem `world_state_changed`.
+fazem *clamp* e emitem `world_state_changed`. `reset_for_new_act(act_number)` = `reset_visible` ("novo jogo" limpo do ato).
 
 ### 3.3 `EssenceState` — memória oculta (persiste nos 5 atos; nunca na UI dos Atos I–IV)
 | Campo | Tipo | Uso |
@@ -103,6 +108,7 @@ fazem *clamp* e emitem `world_state_changed`.
 | `doctrine_history` | Dictionary | `act_id → doctrine final` |
 | `philosophical_echoes` | Array[String] | ecos de escolhas (vindos de `act_echoes`) |
 | `aeon_resistance_flags` | Array[String] | anomalias/rupturas descobertas |
+| `aeon_resistance_score` | int | +1 por flag nova em `add_resistance_flag`; salvo (saves antigos: tamanho de `aeon_resistance_flags`) |
 | `ephemeral_meetings_seen` | Array[String] | encontros únicos do Ato V |
 | `decisions` | Dictionary | `chave → bool`, **gravada uma única vez** (`record_decision`) |
 | `echo_values` | Dictionary | ecos com valor, `chave → String`, **primeiro registro vale** (`record_echo`/`get_echo`) |
@@ -112,7 +118,9 @@ fazem *clamp* e emitem `world_state_changed`.
 | `protagonist_profile` | Dictionary | perfil da criação (`AvatarOptions.to_profile`): `name`, `silhouette_id` (= índice do gênero, compat.), `gender` (`masculino`/`feminino`; `androgino` só em saves antigos, ajustado para `masculino` ao reabrir), `hair_style` (8 ids na tabela, o 8º é `coque_longo` = Coque Alto; a criação oferece só os pares de `AvatarOptions.MODELS`: 11 modelos gênero × traje × penteado), `hair_color` (`preto`/`castanho`; arquivo `preto`/`marrom`), `eye_color` (nome: `Verde`/`Azul`/`Castanho`), `outfit` (`artista_marcial`/`robe_general`/`armadura_completa`/`hanfu_jade`), `outfit_color`, `victory_pose` (nome), `appearance` (índices para `AvatarComposer`), `battle_sheet` (sheet 4×4 pintada v2 `core/ui/art/protagonist_v2/<gênero>/<modelo>/<cabelo>_<olhos>_4x4.png`, ou `""`; vira `UnitInstance.appearance_sheet` do líder no Ato I; sheets v2 não recolorem: `profile_hair_tint` = alfa 0), `portrait` (busto v2 192×192, aditivo). **Só estética — nunca altera atributos.** |
 
 Transição de ato: **`EssenceState.archive_act_and_reset_visible(act_id)`** = `record_act(act_id)` + reset do visível +
-próxima era (não existe `EraManager`). Sem próximo ato configurado, a Derrota Falsa chama só `record_act` e mostra
+próxima era (via `WorldState.load_era` → `EraManager.load_era`). Funções do Marco 1: `archive_act_outcome(act_id,
+world_state: Node)` (mescla só os eixos finais em `act_records`, sem tocar no visível) · `has_echo(flag_id) -> bool`
+(`philosophical_echoes` ou `echo_values`). Sem próximo ato configurado, a Derrota Falsa chama só `record_act` e mostra
 `EraConfig.chronicle_end_text` (flag `chronicle_closed`). Módulo: `core/overworld/FalseDefeat.gd`.
 
 ### 3.4 Extensão planejada (ainda não implementada): medidores de era
@@ -182,8 +190,13 @@ Moral" se modela com `honor_rule` (ex.: o rito de paz da Tarasca). Em runtime (n
 `map_icon: Texture2D` · `location_backdrop: Texture2D` · `location_npc_sprite: Texture2D` · `location_npc_portrait: Texture2D` (retrato de diálogo do guardião local; opcional).
 Interlúdios nunca se sobrepõem: pedidos durante outro interlúdio/batalha entram na fila do `EncounterDirector`.
 
+### 4.5b `CityData` (Marco 1; ainda não lido pelo mapa)
+`node_id` · `display_name` · `province_name` · `node_type: NodeType` (CITY, FORTRESS, PORT, SERVER_NODE, LATENCY_RIFT) ·
+`daily_resource_yield` · `initial_faction` · `starting_popular_support` (0..100) · `liberation_dialogic_timeline` (`.dtl`).
+O mapa jogável continua em `MapNodeData`; mapeamento: `province_name` ≈ `region_id`, `daily_resource_yield` ≈ `gold_per_tick`.
+
 ### 4.6 `EraConfig`
-Identidade (`act_number`, `era_title`, `window_title`, `ui_theme`, `palette_shader`, `reality_layer`, `interlude_style`) ·
+Identidade (`act_number`, `era_slug` (pasta da era, ex.: `act_01_tianxu`), `is_virtual_layer` (Atos IV–V), `era_title`, `window_title`, `ui_theme`, `palette_shader`, `reality_layer`, `interlude_style`) ·
 vocabulário (`resource_label`, `hp_label`, `morale_label`, `alignment_label`, `support_label`, `doctrine_label`,
 `day_label`, `time_of_day_labels`, `order_labels`, `outcome_labels` e todas as mensagens de UI `*_message`/`promotion_*`) ·
 paleta (`color_*`) · interlúdio (`interlude_backdrop`, `dialogue_*`, `dialogue_portraits: Dictionary` = `speaker_id → Texture2D` (chave reservada `protagonist` = retrato do protagonista do ato, padrão do slot esquerdo), `dissolve_interlude_shader`) · regras

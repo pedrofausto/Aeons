@@ -73,6 +73,7 @@
 script = ExtResource("1_era")
 dialogue_portraits = {"gao_shen": ExtResource("dlg_portrait"), "protagonist": ExtResource("dlg_protagonist")}
 act_number = 1
+era_slug = "act_01_tianxu"
 era_title = "Vales de Nanlu"
 window_title = "Tianxu — Vales de Nanlu"
 ui_theme = ExtResource("2_theme")
