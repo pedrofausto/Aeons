@@ -32,6 +32,7 @@ regras_de_sigilo_narrativo:
 | **Exportação Web** | *Single-threaded* WebAssembly + OGG Vorbis | Evita restrições de `SharedArrayBuffer` (COOP/COEP) no GitHub Pages / itch.io. |
 | **Tamanho de Script** | Máximo de **250 linhas** por arquivo `.gd` | Reduz regressões e mantém separação limpa por responsabilidade. |
 | **Dados vs. Código** | Nunca *hardcode* nomes, atributos ou diálogos em `.gd` | Tudo carregado de `.tres`, `.dtl` ou `.json` em `res://eras/act_XX/`. |
+| **Tipagem & UI Pura** | Tipagem estrita (`class_name`, tipos em funções, `@export`) e zero cálculo na UI | Scripts `.gd` tipados facilitam edição; a UI nunca calcula dano, alinhamento ou moral — apenas lê `WorldState` e escuta `EventBus`. |
 | **Comunicação** | Signals ou Autoloads (`EventBus.gd`, `WorldState.gd`) | Evita referências circulares entre cenas. |
 | **Sigilo Narrativo** | Separação física `Lore_Simulacros/` vs `Lore_Aeons_Verdade/` | Diálogos dos Atos I–IV leem apenas `Lore_Simulacros/`. |
 | **Execução de Testes** | Regra em [`AGENTS.md`](AGENTS.md): **aguardar autorização explícita** | Só rodar `tests/run_tests.sh` ou `~/bin/godot-opengl3 --path . --quit-after 60` quando autorizado pelo usuário. |
@@ -61,12 +62,14 @@ res://
 ├── project.godot                    # gl_compatibility, Autoloads registrados
 ├── core/                            # MOTOR FIXO (nunca contém conteúdo específico de uma era)
 │   ├── autoloads/
-│   │   ├── EventBus.gd              # Sinais globais desacoplados
+│   │   ├── EventBus.gd              # Sinais globais desacoplados (inclui alignment/support/doctrine_changed)
+│   │   ├── EraManager.gd            # Era ativa (active_era = WorldState.era_config), Theme, era_loaded(era_id)
 │   │   ├── WorldState.gd            # Estado visível do ato atual
 │   │   ├── EssenceState.gd          # Memória OCULTA persistida entre os 5 atos
 │   │   ├── AudioDirector.gd         # [Planejado] Camadas sincronizadas (.ogg)
-│   │   └── SaveSystem.gd            # [Planejado] Serialização separando WorldState e EssenceState
-│   ├── data/                        # Classes Resource (.gd) usadas por todas as eras
+│   │   └── SaveSystem.gd            # Serialização (SaveSerializer) separando WorldState e EssenceState
+│   ├── main_boot.tscn/.gd           # Verificação do Marco 1 (imprime MARCO1_PASS; não é a cena principal)
+│   ├── data/                        # Classes Resource (.gd) usadas por todas as eras (+ CityData do Marco 1)
 │   │   ├── EraConfig.gd             # Tema UI, paleta, regras extras, trilhas [Planejado], nós/unidades
 │   │   ├── UnitClassData.gd         # 6 arquétipos + Mítico, ações frente/trás, promoções, sprite_frames [Planejado]
 │   │   ├── UnitInstance.gd          # Estado individual (HP, Moral, XP, Alinhamento, Classe, Equipamentos)
@@ -85,7 +88,7 @@ res://
 │   ├── act_03_ash_and_steel/        # Grandes Guerras (arte inicial staged; motor Ato III planejado)
 │   ├── act_04_modern/               # Era Moderna / Recursos (arte inicial staged)
 │   └── act_05_technocracy/          # Tecnocracia Cibernética (arte inicial staged)
-└── tests/                           # Suíte local (no .gitignore): TestRunner.tscn + test_*.gd
+└── tests/                           # Suíte versionada (CI godot-ci.yml): TestRunner.tscn + test_*.gd
 ```
 
 ---
